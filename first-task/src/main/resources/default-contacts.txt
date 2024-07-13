@@ -1,2 +1,19 @@
-Some Person;8909111999222;some@example.com
-Some1 Person1;999222333;some1@example.com
+User-BPL7;+77663775006;1GdcKxm8NI@somemail.xyz
+User-Rp8d;+73313040398;qccdKs9Wpi@somemail.xyz
+User-tESK;+76542679055;oR4k3djroI@somemail.xyz
+User-LE6b;+73750130488;<incorrect_email>
+User-mKBO;+76037455616;6MX2hKlmE6@somemail.xyz
+User-rQJc;+78954466693;3Phi1PxfDA@somemail.xyz
+User-loDo;+74634854621;huZJPOuKCc@somemail.xyz
+User-H3vW;+72103378028;Viy3hM6NQB@somemail.xyz
+User-QDG9;<incorrect_phone>;OssQexw670@somemail.xyz
+User-eBlM;+72272433429;YMkZGa0Z9h@somemail.xyz
+User-c0wb;+72392890021;hKNKR9XMM8@somemail.xyz
+User-s3aU;+77840815956;ehf7xboHVh@somemail.xyz
+User-kRjI;+72921388264;3KCJvb8rTz@somemail.xyz
+<wrong_number_of_props>;
+;;
+User-AE6m;+72786188871;0mT0Aditur@somemail.xyz
+;;[Empty username]
+User-KwDC;+74327947743;5yOoI7tsn3@somemail.xyz
+User-H0Pm;+79237749307;tLcXkxfSCd@somemail.xyz
