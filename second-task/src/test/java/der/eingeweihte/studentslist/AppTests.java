@@ -1,10 +1,11 @@
-package com.example.skillboxsecondtask;
+package der.eingeweihte.studentslist;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class SkillboxSecondTaskApplicationTests {
+class AppTests
+{
 
     @Test
     void contextLoads() {
