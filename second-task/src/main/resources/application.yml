@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: Students list
+  profiles:
+    active:
+#      - console-logging
+      - file-logging
+  shell:
+    interactive:
+      enabled: true
+    script:
+      enabled: true
+    command:
+      version:
+        enabled: false
+    config:
+      location: ./logs
+    history:
+      name: commands-history.log
+
+app:
+  load-default-students:
+    active: true
+    filepath: ./students.data
