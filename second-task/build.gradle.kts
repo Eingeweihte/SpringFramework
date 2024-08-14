@@ -12,7 +12,6 @@ version = "0.0.1-SNAPSHOT"
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(21)
-        sourceCompatibility = JavaVersion.VERSION_17
     }
 }
 
@@ -30,6 +29,7 @@ extra["springShellVersion"] = "3.3.1"
 
 dependencies {
     implementation("org.springframework.shell:spring-shell-starter")
+    implementation("de.vandermeer:asciitable:0.3.2")
     compileOnly("org.projectlombok:lombok")
     annotationProcessor("org.projectlombok:lombok")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
@@ -48,7 +48,7 @@ dependencyManagement {
 tasks.withType<Test> {
     useJUnitPlatform()
     jvmArgs = listOf("-Xshare:off")  // Suppress OpenJDK warn while running 'Task :testClasses':
-                                     //     Sharing is only supported for bootloader classes
+                                     //     "Sharing is only supported for bootloader classes"
 }
 
 springBoot {
@@ -56,10 +56,27 @@ springBoot {
 }
 
 tasks.named<BootJar>("bootJar") {
-    destinationDirectory.set(file(getLayout().buildDirectory.dir("artifacts")))
-    archiveFileName.set("students-list-${archiveVersion.get()}.${archiveExtension.get()}")
+    destinationDirectory.set(
+        file(
+            getLayout().buildDirectory.dir("artifacts")
+        )
+    )
+    archiveFileName.set(
+        "students-list-${archiveVersion.get()}.${archiveExtension.get()}"
+    )
 }
 
 tasks.getByName<Jar>("jar") {
     enabled = false
+}
+
+tasks.create<Copy>("initDefaultFiles") {
+    from(".") {
+        include("*.sss", "*.data")
+    }
+    into("build/artifacts")
+}
+
+tasks.getByName("build") {
+    finalizedBy("initDefaultFiles")
 }
