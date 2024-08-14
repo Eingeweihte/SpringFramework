@@ -1,0 +1,78 @@
+<configuration>
+  <timestamp key="TIMESTAMP" datePattern="dd-MM-yyyy--hh-mm-ss-mm"/>
+
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+      <level>TRACE</level>
+    </filter>
+    <encoder>
+      <pattern>
+        %blue(%d{HH:mm:ss.SSS}) %cyan([%thread]) %highlight(%-5level) %magenta(%logger{36}) - %highlight(%msg%n)
+      </pattern>>
+    </encoder>
+  </appender>
+
+  <appender name="DEBUG_FILE" class="der.eingeweihte.studentslist.logging.LazyFileAppender">
+    <file>${application.home:-.}/logs/debug/${TIMESTAMP}.log</file>
+    <filter class="ch.qos.logback.classic.filter.LevelFilter">
+      <level>DEBUG</level>
+      <onMatch>ACCEPT</onMatch>
+    </filter>
+    <filter class="ch.qos.logback.classic.filter.LevelFilter">
+      <level>INFO</level>
+      <onMatch>ACCEPT</onMatch>
+    </filter>
+    <filter class="ch.qos.logback.classic.filter.LevelFilter">
+      <level>WARN</level>
+      <onMatch>DENY</onMatch>
+    </filter>
+    <filter class="ch.qos.logback.classic.filter.LevelFilter">
+      <level>ERROR</level>
+      <onMatch>DENY</onMatch>
+    </filter>
+    <encoder>
+      <pattern>
+        %d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n
+      </pattern>
+    </encoder>
+  </appender>
+
+  <appender name="ERROR_FILE" class="der.eingeweihte.studentslist.logging.LazyFileAppender">
+    <file>${application.home:-.}/logs/error/${TIMESTAMP}.log</file>
+    <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+      <level>WARN</level>
+    </filter>
+    <encoder>
+      <pattern>
+        %d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n
+      </pattern>
+    </encoder>
+  </appender>
+
+  <appender name="ASYNC_CONSOLE" class="ch.qos.logback.classic.AsyncAppender">
+    <appender-ref ref="CONSOLE" />
+  </appender>
+
+  <appender name="ASYNC_DEBUG_FILE" class="ch.qos.logback.classic.AsyncAppender">
+    <appender-ref ref="DEBUG_FILE" />
+  </appender>
+
+  <appender name="ASYNC_ERROR_FILE" class="ch.qos.logback.classic.AsyncAppender">
+    <appender-ref ref="ERROR_FILE" />
+  </appender>
+
+  <springProfile name="file-logging">
+    <logger name="der.eingeweihte.studentslist">
+      <appender-ref ref="ASYNC_DEBUG_FILE" />
+      <appender-ref ref="ASYNC_ERROR_FILE" />
+    </logger>
+  </springProfile>
+
+  <springProfile name="console-logging">
+    <logger name="der.eingeweihte.studentslist">
+      <appender-ref ref="ASYNC_CONSOLE" />
+    </logger>
+  </springProfile>
+
+  <statusListener class="ch.qos.logback.core.status.NopStatusListener" />
+</configuration>
