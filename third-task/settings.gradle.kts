@@ -1,1 +1,1 @@
-rootProject.name = "skillbox-third-task"
+rootProject.name = "contacts"
