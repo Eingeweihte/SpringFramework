@@ -1,3 +1,19 @@
 spring:
   application:
     name: contacts
+  autoconfigure:  # DBMS connection unnecessary yet
+    exclude: org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+server:
+  error:
+    include-path: always
+    include-message: always
+    include-exception: true
+    include-stacktrace: always
+  address: 0.0.0.0
+  port: 8080

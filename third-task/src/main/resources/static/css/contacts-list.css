@@ -1,0 +1,52 @@
+table {
+    table-layout: auto;
+    width: 800px;
+}
+
+th {
+    border: 1px solid darkslategray;
+    border-radius: 6px;
+}
+
+tr.table-header > th {
+    border-bottom: 6px solid darkslategray;
+    background-image: linear-gradient(
+            45deg, rgba(255, 100, 102, 0.4), rgba(244, 94, 255, 0.4)
+    );
+}
+
+th.with-button {
+    border: unset;
+    border-radius: unset;
+}
+
+button.list {
+    height: 20px;
+    width: 20px;
+    border: 1px solid darkslategray;
+    border-radius: 20%;
+}
+
+button.list.edit {
+    background-color: rgba(244, 94, 255, 0.4);
+}
+
+button.list.edit:after {
+    content: "✎";
+    position: relative;
+    left: -2.5px;
+    top: -1px;
+    display: inline-block;
+    transform: rotate(90deg);
+}
+
+button.list.remove {
+    background-color: rgba(255, 100, 102, 0.4);
+}
+
+button.list.remove:after {
+    content: "✖";
+    position: relative;
+    left: -2.5px;
+    top: -2px;
+}

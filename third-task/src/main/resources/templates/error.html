@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!--suppress ThymeleafVariablesResolveInspection -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Error</title>
+    <link rel="stylesheet" th:href="@{/css/error.css}">
+  </head>
+  <body>
+    <div class="error">
+      <h1 th:text="|${status} - ${error}|" />
+      <h3 th:text="${timestamp}" />
+      <p>
+        A problem with you request
+        [<span th:text="${path}" class="monospace" />]<span th:text="|: ${message}|" />
+      </p>
+      <form th:action="@{~/}" method="get">
+        <button type="submit" class="form return">↩ Return</button>
+      </form>
+      <hr>
+      <div class="error trace" th:text="${trace}"></div>
+    </div>
+  </body>
+</html>

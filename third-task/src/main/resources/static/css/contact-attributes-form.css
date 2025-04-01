@@ -1,0 +1,73 @@
+@import "import/body.css";
+
+form#contact-props-form, form#return-form {
+    width: 300px;
+    justify-items: center;
+}
+
+div.attributes-form {
+    width: fit-content;
+    justify-items: center;
+}
+
+div.attributes-form.form {
+    position: relative;
+    padding-bottom: 4em;
+}
+
+div.attributes-form.attribute {
+    justify-items: baseline;
+    width: 100%;
+    padding-bottom: 8px;
+}
+
+div.attributes-form.input {
+    width: 100%;
+}
+
+label {
+    font: menu;
+    font-size: 0.7em;
+}
+
+input[type="text"] {
+    width: calc(100% - 10px);
+    background-color: white;
+    padding-block: 2px;
+    padding-inline: 4px;
+    border: none;
+    border-bottom: 2px solid darkslategray;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-bottom: 2px solid black;
+    border-radius: 6px;
+}
+
+button.form {
+    height: 30px;
+    width: 90px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 18px;
+    color: darkslategrey;
+    border: 1px solid darkslategray;
+    border-radius: 5px;
+    top: 235px;
+}
+
+button.form.save {
+    background-image: linear-gradient(
+            135deg, rgba(3, 255, 82, 0.4), rgba(4, 255, 255, 0.4)
+    );
+    position: absolute;
+    left: 0;
+}
+
+button.form.return {
+    background-image: linear-gradient(
+            135deg, rgba(255, 150, 3, 0.4), rgba(161, 0, 0, 0.4)
+    );
+    position: absolute;
+    right: 0;
+}

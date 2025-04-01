@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Contacts</title>
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+  </head>
+  <body>
+    <div class="index">
+      <form th:action="@{/contact/new}" method="get">
+        <input type="submit" id="new-contact" value="✆ New">
+      </form>
+      <div th:replace="~{fragments/contacts-list.html :: contacts-list}"></div>
+    </div>
+  </body>
+</html>

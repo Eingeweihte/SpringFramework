@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Contacts list fragment</title>
+  </head>
+  <body>
+    <div th:fragment="contacts-list" class="list">
+      <link rel="stylesheet" th:href="@{/css/contacts-list.css}">
+      <table>
+        <tr class="table-header">
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+        </tr>
+        <!--/*@thymesVar id="contact" type="der.eingeweihte.contacts.dto.Contact"*/-->
+        <tr th:each="contact : ${contacts}">
+          <th th:text="${contact.firstname}"></th>
+          <th th:text="${contact.lastname}"></th>
+          <th th:text="${contact.email}"></th>
+          <th th:text="${contact.phone}"></th>
+          <th class="with-button">
+            <form th:action="@{~/contact/edit/{id}(id=${contact.id})}" method="get">
+              <button type="submit" class="list edit" title="Edit contact"></button>
+            </form>
+          </th>
+          <th class="with-button">
+            <form th:action="@{~/contact/delete/{id}(id=${contact.id})}" method="get">
+              <button type="submit" class="list remove" title="Delete contact"></button>
+            </form>
+          </th>
+        </tr>
+      </table>
+    </div>
+  </body>
+</html>

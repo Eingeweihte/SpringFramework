@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Contacts</title>
+    <link rel="stylesheet" th:href="@{/css/contact-attributes-form.css}">
+  </head>
+  <body>
+    <div class="attributes-form">
+      <div class="attributes-form">
+        <h1 th:text="|${header}:|">Contact:</h1>
+        <div class="attributes-form form">
+          <form th:action="${action}" method="post" th:object="${contact}" id="contact-props-form">
+            <div class="attributes-form attribute">
+              <div class="attributes-form label">
+                <label for="firstname">Firstname:</label>
+              </div>
+              <div class="attributes-form input">
+                <input type="text" id="firstname" name="firstname" placeholder="Jon" required th:value="*{firstname}">
+              </div>
+            </div>
+            <div class="attributes-form attribute">
+              <div class="attributes-form label">
+                <label for="lastname">Lastname:</label>
+              </div>
+              <div class="attributes-form input">
+                <input type="text" id="lastname" name="lastname" placeholder="Dough" required th:value="*{lastname}">
+              </div>
+            </div>
+            <div class="attributes-form attribute">
+              <div class="attributes-form label">
+                <label for="email">Email:</label>
+              </div>
+              <div class="attributes-form input">
+                <input type="text" id="email" name="email" placeholder="mail@example.com" required th:value="*{email}">
+              </div>
+            </div>
+            <div class="attributes-form attribute">
+              <div class="attributes-form label">
+                <label for="phone">Phone:</label>
+              </div>
+              <div class="attributes-form input">
+                <input type="text" id="phone" name="phone" placeholder="+79876543219" required th:value="*{phone}">
+              </div>
+            </div>
+          </form>
+          <form th:action="@{~/}" method="get" id="return-form"></form>
+          <button type="submit" class="form save" form="contact-props-form">☑ Save</button>
+          <button type="submit" class="form return" form="return-form">↩ Return</button>
+        </div>
+      </div>
+      <div th:insert="~{fragments/contacts-list.html :: contacts-list}"></div>
+    </div>
+  </body>
+</html>

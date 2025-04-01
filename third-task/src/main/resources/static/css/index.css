@@ -1,0 +1,20 @@
+@import "import/body.css";
+
+div.index {
+    width: fit-content;
+}
+
+input#new-contact {
+    height: 30px;
+    width: 80px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 18px;
+    color: darkslategrey;
+    border: 1px solid darkslategray;
+    border-radius: 5px;
+    background-image: linear-gradient(
+            -45deg, rgba(120, 255, 67, 0.4), rgba(255, 92, 247, 0.4)
+    );
+    margin-left: 2px;
+    margin-bottom: 5px;
+}
