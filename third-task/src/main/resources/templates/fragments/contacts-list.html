@@ -15,6 +15,7 @@
           <th>Phone</th>
         </tr>
         <!--/*@thymesVar id="contact" type="der.eingeweihte.contacts.dto.Contact"*/-->
+        <!--/*@thymesVar id="contacts" type="java.util.Collection"*/-->
         <tr th:each="contact : ${contacts}">
           <th th:text="${contact.firstname}"></th>
           <th th:text="${contact.lastname}"></th>

@@ -15,7 +15,7 @@ public class DefaultContactsService implements ContactsService<Contact, UUID>
 {
     private static final Pattern NAME_PATTERN = Pattern.compile("^[a-zA-Z0-9_-]+$");
     private static final Pattern EMAIL_PATTERN = Pattern.compile("^[.a-z0-9]+@[a-z0-9]+.[a-z]+$");
-    private static final Pattern PHONE_PATTERN = Pattern.compile("^\\+?[0-9]{11}$");
+    private static final Pattern PHONE_PATTERN = Pattern.compile("^\\+?\\d{11}$");
 
     private final ContactsRepository<Contact, UUID> contactsRepository;
 
