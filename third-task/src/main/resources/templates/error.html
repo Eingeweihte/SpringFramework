@@ -12,9 +12,9 @@
       <h3 th:text="${timestamp}" />
       <p>
         A problem with you request
-        [<span th:text="${path}" class="monospace" />]<span th:text="|: ${message}|" />
+        <span th:text="|[${path}]|" class="monospace" /><span th:text="|: ${message}|" />
       </p>
-      <form th:action="@{~/}" method="get">
+      <form th:action="${cause} ?: '/'" method="get">
         <button type="submit" class="form return">↩ Return</button>
       </form>
       <hr>

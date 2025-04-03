@@ -49,16 +49,7 @@ public class DefaultContactsService implements ContactsService<Contact, UUID>
     public void updateContact(UUID id, Contact contact) throws ContactsServiceException
     {
         validateContact(contact);
-
-        if (contactsRepository.getContactById(id).isEmpty())
-        {
-            addContact(contact);
-        }
-        else
-        {
-            contact.setId(id);
-            contactsRepository.updateContact(contact);
-        }
+        contactsRepository.updateContact(contact);
     }
 
     @Override

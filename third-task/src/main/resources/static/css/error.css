@@ -19,7 +19,7 @@ div.error.trace {
 
 button.form.return {
     height: 30px;
-    width: 90px;
+    width: fit-content;
     font-family: 'Roboto', sans-serif;
     font-size: 18px;
     color: darkslategrey;
