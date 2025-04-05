@@ -50,7 +50,7 @@ public class ContactsController
     @GetMapping("/contact/edit/{id}")
     public String editContactForm(@PathVariable UUID id, Model model) throws NoResourceFoundException
     {
-        var contact = getContactIfExistsOrThrow(id);
+        var contact = getContactIfExistsOrThrow(id, HttpMethod.GET);
         var header = String.format(
             "Edit contact '%s %s'",
             contact.getFirstname(), contact.getLastname()
@@ -64,29 +64,29 @@ public class ContactsController
         return "contact-attributes-form";
     }
 
-    @RequestMapping(value = "/contact/edit/{id}", method = { RequestMethod.PUT, RequestMethod.POST })
+    @PostMapping(value = "/contact/edit/{id}")
     public String editContact(@PathVariable UUID id, @ModelAttribute Contact contact) throws NoResourceFoundException
     {
-        getContactIfExistsOrThrow(id);
+        getContactIfExistsOrThrow(id, HttpMethod.POST);
         contactsService.updateContact(id, contact);
 
         return REDIRECT_TO_INDEX;
     }
 
-    @RequestMapping(value = "/contact/delete/{id}", method = { RequestMethod.DELETE, RequestMethod.GET })
+    @GetMapping(value = "/contact/delete/{id}")
     public String deleteContact(@PathVariable UUID id) throws NoResourceFoundException
     {
-        getContactIfExistsOrThrow(id);
+        getContactIfExistsOrThrow(id, HttpMethod.GET);
         contactsService.deleteContact(id);
 
         return REDIRECT_TO_INDEX;
     }
 
-    private Contact getContactIfExistsOrThrow(UUID id) throws NoResourceFoundException
+    private Contact getContactIfExistsOrThrow(UUID id, HttpMethod method) throws NoResourceFoundException
     {
         var optContact = contactsService.getContactById(id);
         if (optContact.isEmpty())
-            throw new NoResourceFoundException(HttpMethod.GET, "Contact with id " + id + " not found");
+            throw new NoResourceFoundException(method, "Contact with id " + id + " not found");
 
         return optContact.get();
     }

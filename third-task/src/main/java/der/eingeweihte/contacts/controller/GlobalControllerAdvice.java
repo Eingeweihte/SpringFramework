@@ -4,6 +4,7 @@ import der.eingeweihte.contacts.exception.ContactsServiceException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
@@ -39,6 +40,16 @@ public class GlobalControllerAdvice
     {
         return getErrorModelAndView(ex, NOT_FOUND, request, response)
                    .addObject("message", "Nothing found by your request");
+    }
+
+    @ExceptionHandler({ HttpRequestMethodNotSupportedException.class })
+    public ModelAndView handleMethodNotAllowedExceptions(
+        Exception ex,
+        HttpServletRequest request,
+        HttpServletResponse response
+    )
+    {
+        return getErrorModelAndView(ex, METHOD_NOT_ALLOWED, request, response);
     }
 
     @ExceptionHandler(Exception.class)
