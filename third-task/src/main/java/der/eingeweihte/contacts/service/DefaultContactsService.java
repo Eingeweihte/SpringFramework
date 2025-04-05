@@ -36,13 +36,13 @@ public class DefaultContactsService implements ContactsService<Contact, UUID>
     @Override
     public Optional<Contact> getContactById(UUID id)
     {
-        return contactsRepository.getContactById(id);
+        return contactsRepository.getContact(id);
     }
 
     @Override
     public List<Contact> getContacts()
     {
-        return contactsRepository.getContacts();
+        return contactsRepository.getAllContacts();
     }
 
     @Override

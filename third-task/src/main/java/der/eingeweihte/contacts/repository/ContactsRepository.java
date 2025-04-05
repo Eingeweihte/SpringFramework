@@ -12,11 +12,13 @@ public interface ContactsRepository<T, I>
 
     void addAllContacts(Collection<T> contacts) throws ContactsRepositoryException;
 
-    Optional<T> getContactById(I id) throws ContactsRepositoryException;
+    Optional<T> getContact(I id) throws ContactsRepositoryException;
 
-    List<T> getContacts() throws ContactsRepositoryException;
+    List<T> getAllContacts() throws ContactsRepositoryException;
 
     void updateContact(T contact) throws ContactsRepositoryException;
 
     void deleteContact(I id) throws ContactsRepositoryException;
+
+    void deleteAllContacts() throws ContactsRepositoryException;
 }

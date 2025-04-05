@@ -27,13 +27,13 @@ public class InMemoryRepository implements ContactsRepository<Contact, UUID>
     }
 
     @Override
-    public Optional<Contact> getContactById(UUID id)
+    public Optional<Contact> getContact(UUID id)
     {
         return Optional.ofNullable(contacts.get(id));
     }
 
     @Override
-    public List<Contact> getContacts()
+    public List<Contact> getAllContacts()
     {
         return contacts.values().stream().toList();
     }
@@ -48,6 +48,12 @@ public class InMemoryRepository implements ContactsRepository<Contact, UUID>
     public void deleteContact(UUID id) throws ContactsRepositoryException
     {
         contacts.remove(id);
+    }
+
+    @Override
+    public void deleteAllContacts()
+    {
+        contacts.clear();
     }
 
     @PostConstruct
