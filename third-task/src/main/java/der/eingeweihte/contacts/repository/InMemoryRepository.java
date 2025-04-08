@@ -3,11 +3,13 @@ package der.eingeweihte.contacts.repository;
 import der.eingeweihte.contacts.dto.Contact;
 import der.eingeweihte.contacts.exception.ContactsRepositoryException;
 import jakarta.annotation.PostConstruct;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
 
 import java.util.*;
 
 @Repository
+@Slf4j
 public class InMemoryRepository implements ContactsRepository<Contact, UUID>
 {
     private final Map<UUID, Contact> contacts = new HashMap<>();
@@ -15,6 +17,8 @@ public class InMemoryRepository implements ContactsRepository<Contact, UUID>
     @Override
     public void addContact(Contact contact)
     {
+        log.debug("addContact(Contact): contact={}", contact);
+
         contact.setId(UUID.randomUUID());
         contacts.put(contact.getId(), contact);
     }
@@ -22,6 +26,8 @@ public class InMemoryRepository implements ContactsRepository<Contact, UUID>
     @Override
     public void addAllContacts(Collection<Contact> contacts)
     {
+        log.debug("addAllContacts(Collection<Contact>): contacts={}", contacts);
+
         for (var contact : contacts)
             addContact(contact);
     }
@@ -29,36 +35,43 @@ public class InMemoryRepository implements ContactsRepository<Contact, UUID>
     @Override
     public Optional<Contact> getContact(UUID id)
     {
+        log.debug("getContact(UUID): id={}", id);
         return Optional.ofNullable(contacts.get(id));
     }
 
     @Override
     public List<Contact> getAllContacts()
     {
+        log.debug("getAllContacts(): contacts={}", contacts);
         return contacts.values().stream().toList();
     }
 
     @Override
     public void updateContact(Contact contact)
     {
+        log.debug("updateContact(Contact): contact={}", contact);
         contacts.put(contact.getId(), contact);
     }
 
     @Override
     public void deleteContact(UUID id) throws ContactsRepositoryException
     {
+        log.debug("deleteContact(UUID): id={}", id);
         contacts.remove(id);
     }
 
     @Override
     public void deleteAllContacts()
     {
+        log.debug("deleteAllContacts(): contacts={}", contacts);
         contacts.clear();
     }
 
     @PostConstruct
     void postConstruct()
     {
+        log.debug("postConstruct(): Created default contacts");
+
         var list = List.of(
             new Contact(
                 null,

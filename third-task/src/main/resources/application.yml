@@ -23,3 +23,8 @@ server:
     include-stacktrace: always
   address: 0.0.0.0
   port: 8080
+
+logging:
+  level:
+    root: info
+    der.eingeweihte.contacts: debug

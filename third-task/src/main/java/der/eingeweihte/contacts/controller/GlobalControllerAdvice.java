@@ -3,6 +3,7 @@ package der.eingeweihte.contacts.controller;
 import der.eingeweihte.contacts.exception.ContactsServiceException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -18,6 +19,7 @@ import java.time.LocalDateTime;
 import static org.springframework.http.HttpStatus.*;
 
 @ControllerAdvice
+@Slf4j
 public class GlobalControllerAdvice
 {
     @ExceptionHandler({ ContactsServiceException.class })
@@ -27,6 +29,8 @@ public class GlobalControllerAdvice
         HttpServletResponse response
     )
     {
+        log.debug("Caught 'Bad Request' exception - {}: {}", ex.getClass().getSimpleName(), ex.getMessage());
+
         return getErrorModelAndView(ex, BAD_REQUEST, request, response)
                    .addObject("cause", request.getRequestURI());
     }
@@ -38,6 +42,8 @@ public class GlobalControllerAdvice
         HttpServletResponse response
     )
     {
+        log.debug("Caught 'Not Found' exception - {}: {}", ex.getClass().getSimpleName(), ex.getMessage());
+
         return getErrorModelAndView(ex, NOT_FOUND, request, response)
                    .addObject("message", "Nothing found by your request");
     }
@@ -49,12 +55,17 @@ public class GlobalControllerAdvice
         HttpServletResponse response
     )
     {
+        log.debug("Caught 'Method Not Allowed' exception - {}: {}", ex.getClass().getSimpleName(), ex.getMessage());
+
         return getErrorModelAndView(ex, METHOD_NOT_ALLOWED, request, response);
     }
 
     @ExceptionHandler(Exception.class)
     public ModelAndView handleExceptions(Exception ex, HttpServletRequest request, HttpServletResponse response)
     {
+        log.debug("Caught unexpected exception - {}: {}", ex.getClass().getSimpleName(), ex.getMessage());
+        log.error("Caught unexpected exception: {}", ex.getClass().getSimpleName(), ex);
+
         return getErrorModelAndView(ex, INTERNAL_SERVER_ERROR, request, response);
     }
 
