@@ -76,14 +76,16 @@ public class DefaultContactsService implements ContactsService<Contact, UUID>
         if (!PHONE_PATTERN.matcher(contact.getPhone()).matches())
             list.add("'phone'");
 
-        String msg = String.format(
-            "%s %s %s invalid",
-            list.size() > 1 ? "Attributes:" : "Attribute",
-            String.join(", ", list),
-            list.size() > 1 ? "are" : "is"
-        );
-
         if (!list.isEmpty())
-            throw new ContactsServiceException(msg);
+        {
+            throw new ContactsServiceException(
+                String.format(
+                    "%s %s %s invalid",
+                    list.size() > 1 ? "Attributes:" : "Attribute",
+                    String.join(", ", list),
+                    list.size() > 1 ? "are" : "is"
+                )
+            );
+        }
     }
 }
