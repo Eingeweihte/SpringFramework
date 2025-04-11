@@ -9,6 +9,9 @@ import lombok.experimental.FieldNameConstants;
 
 import java.util.UUID;
 
+/**
+ * Default contact DTO. It is used during data transfer operations.
+ */
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @NoArgsConstructor

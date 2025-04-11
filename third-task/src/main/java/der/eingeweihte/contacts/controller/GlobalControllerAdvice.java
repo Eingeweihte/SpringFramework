@@ -18,10 +18,27 @@ import java.time.LocalDateTime;
 
 import static org.springframework.http.HttpStatus.*;
 
+/**
+ * This is the global exception handler responsible for handling error status code responses. It contains several
+ * {@link ExceptionHandler @ExceptionHandler} methods, each designed for specific multitude of exceptions related to the
+ * HTTP status code. These exception-handler methods returns a {@link ModelAndView} instance, which contains a set of
+ * attributes related to the {@code error} view.
+ *
+ * @see #getErrorModelAndView(Exception, HttpStatus, HttpServletRequest, HttpServletResponse)
+ */
 @ControllerAdvice
 @Slf4j
 public class GlobalControllerAdvice
 {
+    /**
+     * Intended for global exception handling, which must be represented as HTTP {@code 400 Bad Request}. <br />
+     * List of such exceptions:
+     * <ul>
+     *   <li>{@link ContactsServiceException}</li>
+     * </ul>
+     *
+     * @return {@link ModelAndView} instance that contains {@code error} view and related attributes.
+     */
     @ExceptionHandler({ ContactsServiceException.class })
     public ModelAndView handleBadRequestExceptions(
         Exception ex,
@@ -35,6 +52,16 @@ public class GlobalControllerAdvice
                    .addObject("cause", request.getRequestURI());
     }
 
+    /**
+     * Intended for global exception handling, which must be represented as HTTP {@code 404 Not Found}. <br />
+     * List of such exceptions:
+     * <ul>
+     *   <li>{@link NoResourceFoundException}</li>
+     *   <li>{@link MethodArgumentTypeMismatchException}</li>
+     * </ul>
+     *
+     * @return {@link ModelAndView} instance that contains {@code error} view and related attributes.
+     */
     @ExceptionHandler({ NoResourceFoundException.class, MethodArgumentTypeMismatchException.class })
     public ModelAndView handleNotFoundExceptions(
         Exception ex,
@@ -48,6 +75,15 @@ public class GlobalControllerAdvice
                    .addObject("message", "Nothing found by your request");
     }
 
+    /**
+     * Intended for global exception handling, which must be represented as HTTP {@code 405 Method Not Allowed}. <br />
+     * List of such exceptions:
+     * <ul>
+     *   <li>{@link HttpRequestMethodNotSupportedException}</li>
+     * </ul>
+     *
+     * @return {@link ModelAndView} instance that contains {@code error} view and related attributes.
+     */
     @ExceptionHandler({ HttpRequestMethodNotSupportedException.class })
     public ModelAndView handleMethodNotAllowedExceptions(
         Exception ex,
@@ -60,6 +96,12 @@ public class GlobalControllerAdvice
         return getErrorModelAndView(ex, METHOD_NOT_ALLOWED, request, response);
     }
 
+    /**
+     * Intended for global exception handling, which must be represented as HTTP {@code 500 Internal Server Error}.
+     * It is the rest of exceptions, which do not match the specific multitudes.
+     *
+     * @return {@link ModelAndView} instance that contains {@code error} view and related attributes.
+     */
     @ExceptionHandler(Exception.class)
     public ModelAndView handleExceptions(Exception ex, HttpServletRequest request, HttpServletResponse response)
     {
@@ -69,6 +111,9 @@ public class GlobalControllerAdvice
         return getErrorModelAndView(ex, INTERNAL_SERVER_ERROR, request, response);
     }
 
+    /**
+     * @return {@link ModelAndView}, which contains set of default attributes related to the {@code error} view.
+     */
     private ModelAndView getErrorModelAndView(
         Exception ex,
         HttpStatus status,

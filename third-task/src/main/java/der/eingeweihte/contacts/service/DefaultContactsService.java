@@ -10,19 +10,71 @@ import org.springframework.stereotype.Service;
 import java.util.*;
 import java.util.regex.Pattern;
 
+/**
+ * It is the {@link Service @Service}, which used as default {@link ContactsService} implementation.
+ */
 @Service
 @RequiredArgsConstructor
 @Slf4j
 public class DefaultContactsService implements ContactsService<Contact, UUID>
 {
+    /**
+     * Both of names must contain at least one letter. Acceptable characters: {@code a-z}, {@code A-Z}, {@code 0-9},
+     * {@code _}, {@code -}. Length conditionally not limited.
+     *
+     * <h6>Examples:</h6>
+     * <ul>
+     *   <li>{@code Anna}</li>
+     *   <li>{@code Dmitry-4}</li>
+     *   <li>{@code Alexey-2_old}</li>
+     *   <li>{@code -}</li>
+     * </ul>
+     */
     private static final Pattern NAME_PATTERN = Pattern.compile("^[\\w-]+$");
+
+    /**
+     * An email address consists of several domain parts. These domain parts accept to use {@code a-z}, {@code 0-9} and
+     * {@code -} characters, and separated via dot ({@code .}) one. The email address must contain at least by one
+     * domain part on the left and on the right beside the {@code @} symbol, then finish with top-level domain
+     * (according to these terms - another domain part). The number of subdomain parts or address length is not
+     * conditionally limited.
+     *
+     * <h6>Examples:</h6>
+     * <ul>
+     *   <li>{@code sokolov@examplemail.org}</li>
+     *   <li>{@code alex.morozoff34@examplemail.com}</li>
+     *   <li>{@code a.b-4.c2.d.e@mail4life.f.g.h-9.xyz-aaa}</li>
+     * </ul>
+     */
     private static final Pattern EMAIL_PATTERN = Pattern.compile(
-        "^[a-z0-9]+(\\.[a-z0-9]+)*+@[a-z0-9]+\\.[a-z]+$"
+        "^[a-z0-9]+([.\\-][a-z0-9]+)*+@[a-z0-9]+([.\\-][a-z0-9]+)*+$"
     );
+
+    /**
+     * A phone number must contain 11 digits and optional plus ({@code +}) character at the start position.
+     *
+     * <h6>Examples:</h6>
+     * <ul>
+     *   <li>{@code +79623456789}</li>
+     *   <li>{@code 89298765432}</li>
+     * </ul>
+     */
     private static final Pattern PHONE_PATTERN = Pattern.compile("^\\+?\\d{11}$");
 
     private final ContactsRepository<Contact, UUID> contactsRepository;
 
+    /**
+     * Performs {@link Contact}'s property validation on related pattern compliance, then delegates call to
+     * {@link ContactsRepository}.
+     *
+     * @param contact a new {@link Contact} instance.
+     *
+     * @throws ContactsServiceException if at least one {@link Contact}'s property doesn't comply with the related
+     *                                  pattern.
+     *
+     * @see ContactsRepository#addContact(Object)
+     * @see #validateContact(Contact)
+     */
     @Override
     public void addContact(Contact contact) throws ContactsServiceException
     {
@@ -32,6 +84,18 @@ public class DefaultContactsService implements ContactsService<Contact, UUID>
         contactsRepository.addContact(contact);
     }
 
+    /**
+     * Performs each {@link Contact}'s property validation on related pattern compliance, then delegates call to
+     * {@link ContactsRepository}.
+     *
+     * @param contacts {@link Collection} of {@link Contact}s.
+     *
+     * @throws ContactsServiceException if at least one {@link Contact}'s property doesn't comply with the related
+     *                                  pattern.
+     *
+     * @see ContactsRepository#addAllContacts(Collection)
+     * @see #validateContact(Contact)
+     */
     @Override
     public void addAllContacts(Collection<Contact> contacts) throws ContactsServiceException
     {
@@ -41,6 +105,17 @@ public class DefaultContactsService implements ContactsService<Contact, UUID>
         contactsRepository.addAllContacts(contacts);
     }
 
+    /**
+     * Just delegates call to {@link ContactsRepository}.
+     *
+     * @param id an {@link UUID} instance.
+     *
+     * @return {@code Optional.ofNullable(Contact)}.
+     *
+     * @see ContactsRepository#getContact(Object)
+     * @see Optional#ofNullable(Object)
+     * @see Contact
+     */
     @Override
     public Optional<Contact> getContactById(UUID id)
     {
@@ -48,6 +123,15 @@ public class DefaultContactsService implements ContactsService<Contact, UUID>
         return contactsRepository.getContact(id);
     }
 
+    /**
+     * Just delegates call to {@link ContactsRepository}.
+     *
+     * @return {@code List<Contact>}, which contains full contact list.
+     *
+     * @see ContactsRepository#getAllContacts()
+     * @see List
+     * @see Contact
+     */
     @Override
     public List<Contact> getContacts()
     {
@@ -55,6 +139,19 @@ public class DefaultContactsService implements ContactsService<Contact, UUID>
         return contactsRepository.getAllContacts();
     }
 
+    /**
+     * Performs {@link Contact}'s property validation on related pattern compliance, then delegates call to
+     * {@link ContactsRepository}.
+     *
+     * @param id      an {@link UUID} instance.
+     * @param contact a {@link Contact} instance.
+     *
+     * @throws ContactsServiceException if at least one {@link Contact}'s property doesn't comply with the related
+     *                                  pattern.
+     *
+     * @see ContactsRepository#updateContact(Object)
+     * @see #validateContact(Contact)
+     */
     @Override
     public void updateContact(UUID id, Contact contact) throws ContactsServiceException
     {
@@ -64,6 +161,13 @@ public class DefaultContactsService implements ContactsService<Contact, UUID>
         contactsRepository.updateContact(contact);
     }
 
+    /**
+     * Just delegates call to {@link ContactsRepository}.
+     *
+     * @param id an {@link UUID} instance.
+     *
+     * @see ContactsRepository#deleteContact(Object)
+     */
     @Override
     public void deleteContact(UUID id)
     {
@@ -71,6 +175,18 @@ public class DefaultContactsService implements ContactsService<Contact, UUID>
         contactsRepository.deleteContact(id);
     }
 
+    /**
+     * It is the contact properties validator. Each property validated with related pattern.
+     *
+     * @param contact an {@link  Contact} instance.
+     *
+     * @throws ContactsServiceException if at least one {@link Contact}'s property doesn't comply with the related
+     *                                  pattern. A list of incorrect properties is included in the exception message.
+     *
+     * @see #NAME_PATTERN
+     * @see #EMAIL_PATTERN
+     * @see #PHONE_PATTERN
+     */
     private void validateContact(Contact contact) throws ContactsServiceException
     {
         log.debug("validateContact(Contact): contact={}", contact);

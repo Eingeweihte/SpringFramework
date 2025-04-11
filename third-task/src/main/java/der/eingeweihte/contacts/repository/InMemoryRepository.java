@@ -8,6 +8,9 @@ import org.springframework.stereotype.Repository;
 
 import java.util.*;
 
+/**
+ * It is the simple in-memory {@link Repository}. It is used as default {@link ContactsRepository} implementation.
+ */
 @Repository
 @Slf4j
 public class InMemoryRepository implements ContactsRepository<Contact, UUID>
@@ -67,6 +70,9 @@ public class InMemoryRepository implements ContactsRepository<Contact, UUID>
         contacts.clear();
     }
 
+    /**
+     * It is fills in repository with default {@link Contact} list.
+     */
     @PostConstruct
     void postConstruct()
     {
