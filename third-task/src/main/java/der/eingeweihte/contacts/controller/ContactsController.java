@@ -224,23 +224,26 @@ public class ContactsController
      */
     private void logRequest(HttpServletRequest request)
     {
-        log.debug(
-            "{} request from [{}] to '{}' with attributes [{}]",
-            request.getMethod(),
-            request.getRemoteAddr(),
-            request.getRequestURI(),
-            request.getParameterMap()
-                .entrySet()
-                .stream()
-                .map(
-                    entry -> entry.getKey() + "=" + Arrays.toString(entry.getValue())
-                )
-                .collect(
-                    Collectors.collectingAndThen(
-                        Collectors.joining(", "),
-                        result -> result.isEmpty() ? "< none >" : result
+        if (log.isDebugEnabled())
+        {
+            log.debug(
+                "{} request from [{}] to '{}' with attributes [{}]",
+                request.getMethod(),
+                request.getRemoteAddr(),
+                request.getRequestURI(),
+                request.getParameterMap()
+                    .entrySet()
+                    .stream()
+                    .map(
+                        entry -> entry.getKey() + "=" + Arrays.toString(entry.getValue())
                     )
-                )
-        );
+                    .collect(
+                        Collectors.collectingAndThen(
+                            Collectors.joining(", "),
+                            result -> result.isEmpty() ? "< none >" : result
+                        )
+                    )
+            );
+        }
     }
 }
