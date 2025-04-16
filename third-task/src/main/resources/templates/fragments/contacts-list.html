@@ -14,23 +14,21 @@
           <th>Email</th>
           <th>Phone</th>
         </tr>
-        <!--/*@thymesVar id="contact" type="der.eingeweihte.contacts.dto.Contact"*/-->
-        <!--/*@thymesVar id="contacts" type="java.util.Collection"*/-->
         <tr th:each="contact : ${contacts}">
-          <th th:text="${contact.firstname}"></th>
-          <th th:text="${contact.lastname}"></th>
-          <th th:text="${contact.email}"></th>
-          <th th:text="${contact.phone}"></th>
-          <th class="with-button">
+          <td th:text="${contact.firstname}"></td>
+          <td th:text="${contact.lastname}"></td>
+          <td th:text="${contact.email}"></td>
+          <td th:text="${contact.phone}"></td>
+          <td class="with-button">
             <form th:action="@{~/contact/edit/{id}(id=${contact.id})}" method="get">
               <button type="submit" class="list edit" title="Edit contact"></button>
             </form>
-          </th>
-          <th class="with-button">
+          </td>
+          <td class="with-button">
             <form th:action="@{~/contact/delete/{id}(id=${contact.id})}" method="get">
               <button type="submit" class="list remove" title="Delete contact"></button>
             </form>
-          </th>
+          </td>
         </tr>
       </table>
     </div>

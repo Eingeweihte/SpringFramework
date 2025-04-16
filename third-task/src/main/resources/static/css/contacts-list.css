@@ -3,9 +3,10 @@ table {
     width: 800px;
 }
 
-th {
+th, td {
     border: 1px solid darkslategray;
     border-radius: 6px;
+    text-align: center;
 }
 
 tr.table-header > th {
@@ -15,9 +16,10 @@ tr.table-header > th {
     );
 }
 
-th.with-button {
+td.with-button {
     border: unset;
     border-radius: unset;
+    width: 25px;
 }
 
 button.list {
