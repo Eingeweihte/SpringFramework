@@ -8,6 +8,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.util.NoSuchElementException;
 import java.util.UUID;
 
 import static org.springframework.http.HttpStatus.*;
@@ -180,14 +181,14 @@ class ContactsControllerTests
             {
                 var contact = new Contact(
                     null,
-                    "Jon",
-                    "Dough",
-                    "mail@example.com",
-                    "+79876543219"
+                    TEST_CONTACT_FIRSTNAME,
+                    TEST_CONTACT_LASTNAME,
+                    TEST_CONTACT_EMAIL,
+                    TEST_CONTACT_PHONE
                 );
                 contactsRepository.addContact(contact);
 
-                var url = "/contact/edit/" + contact.getId();
+                var url = "/contact/edit/" + getValidTestContactId();
                 mockMvc.perform(get(url))
                     .andExpect(status().isOk())
                     .andExpect(view().name("contact-attributes-form"))
@@ -250,7 +251,8 @@ class ContactsControllerTests
                 );
                 contactsRepository.addContact(contact);
 
-                var url = "/contact/edit/" + contact.getId();
+                var validId = getValidTestContactId();
+                var url = "/contact/edit/" + validId;
                 mockMvc.perform(
                         post(url)
                             .param("firstname", "Nebuchadnezzar")
@@ -264,7 +266,7 @@ class ContactsControllerTests
                 boolean isPresent = contactsRepository.getAllContacts()
                                         .stream()
                                         .anyMatch(
-                                            elem -> elem.getId().equals(contact.getId())
+                                            elem -> elem.getId().toString().equals(validId)
                                                         && elem.getFirstname().equals("Nebuchadnezzar")
                                         );
 
@@ -337,20 +339,26 @@ class ContactsControllerTests
             );
             contactsRepository.addContact(contact);
 
-            assertThat(contactWithIdIsPresent(contact.getId())).isTrue();
+            assertThat(testContactIsPresent()).isTrue();
 
-            mockMvc.perform(get("/contact/delete/" + contact.getId()))
+            var url = "/contact/delete/" + getValidTestContactId();
+            mockMvc.perform(get(url))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/"));
 
-            assertThat(contactWithIdIsPresent(contact.getId())).isFalse();
+            assertThat(testContactIsPresent()).isFalse();
         }
 
-        private boolean contactWithIdIsPresent(UUID id)
+        private boolean testContactIsPresent()
         {
             return contactsRepository.getAllContacts()
                        .stream()
-                       .anyMatch(elem -> elem.getId().equals(id));
+                       .anyMatch(
+                           elem -> elem.getFirstname().equals(TEST_CONTACT_FIRSTNAME)
+                                       && elem.getLastname().equals(TEST_CONTACT_LASTNAME)
+                                       && elem.getEmail().equals(TEST_CONTACT_EMAIL)
+                                       && elem.getPhone().equals(TEST_CONTACT_PHONE)
+                       );
         }
 
         @Test
@@ -386,5 +394,21 @@ class ContactsControllerTests
                 .andExpect(model().attributeDoesNotExist("cause"))
                 .andExpect(model().attributeExists("trace"));
         }
+    }
+
+    private String getValidTestContactId() throws NoSuchElementException
+    {
+        return contactsRepository.getAllContacts()
+                   .stream()
+                   .filter(
+                       elem -> elem.getFirstname().equals(TEST_CONTACT_FIRSTNAME)
+                                   && elem.getLastname().equals(TEST_CONTACT_LASTNAME)
+                                   && elem.getEmail().equals(TEST_CONTACT_EMAIL)
+                                   && elem.getPhone().equals(TEST_CONTACT_PHONE)
+                   )
+                   .findAny()
+                   .orElseThrow(NoSuchElementException::new)
+                   .getId()
+                   .toString();
     }
 }
