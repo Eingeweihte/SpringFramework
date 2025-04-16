@@ -10,8 +10,8 @@ spring:
     suffix: .html
   autoconfigure:
     exclude:
-      # Responsible to render errors through an MVC error controller. It does not provide a correct
-      # ModelAndView object while along emulating an endpoint response via MockMvc.
+      # It is responsible to render errors through an MVC error controller. It does not provide a correct ModelAndView
+      # object when emulating an endpoint response using MockMvc.
       - org.springframework.boot.autoconfigure.web.servlet.error.ErrorMvcAutoConfiguration
   datasource:
     url: jdbc:postgresql://localhost:5432/postgres
