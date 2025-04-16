@@ -1,19 +1,25 @@
 spring:
   application:
     name: contacts
+  profiles:
+    # 'in-memory' - use an in-memory hashmap-based repository.
+    active:
   thymeleaf:
     enabled: true
     prefix: classpath:/templates/
     suffix: .html
   autoconfigure:
     exclude:
-      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration  # DBMS connection unnecessary yet
+      # Responsible to render errors through an MVC error controller. It does not provide a correct
+      # ModelAndView object while along emulating an endpoint response via MockMvc.
       - org.springframework.boot.autoconfigure.web.servlet.error.ErrorMvcAutoConfiguration
   datasource:
     url: jdbc:postgresql://localhost:5432/postgres
     username: postgres
     password: postgres
     driver-class-name: org.postgresql.Driver
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
 
 server:
   error:

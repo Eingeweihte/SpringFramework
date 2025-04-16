@@ -1,0 +1,137 @@
+databaseChangeLog:
+
+  # Property set, which specifies the 'UUID' type related to DBMS
+  - property:
+      name: UUID_type
+      value: UUID
+      dbms: postgresql
+  - property:
+      name: UUID_type
+      value: UUID
+      dbms: h2
+
+  # Property set, which specifies the 'get-random-UUID' function related to DBMS
+  - property:
+      name: RAND_UUID_func
+      value: gen_random_uuid()
+      dbms: postgresql
+  - property:
+      name: RAND_UUID_func
+      value: RANDOM_UUID()
+      dbms: h2
+
+  - changeSet:
+      id: 1
+      author: Eingeweihte
+      comment: "Create table 'contacts'"
+      changes:
+        - createTable:
+            tableName: contacts
+            columns:
+              - column:
+                  name: id
+                  type: ${UUID_type}
+                  defaultValueComputed: ${RAND_UUID_func}
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: firstname
+                  type: VARCHAR(60)
+              - column:
+                  name: lastname
+                  type: VARCHAR(60)
+              - column:
+                  name: email
+                  type: VARCHAR(60)
+              - column:
+                  name: phone
+                  type: VARCHAR(12)
+      rollback:
+        - dropTable:
+            tableName: contacts
+
+  - changeSet:
+      id: 2
+      author: Eingeweihte
+      comment: "Fill in repository with default contact list"
+      changes:
+        - insert:
+            tableName: contacts
+            columns:
+              - column:
+                  name: firstname
+                  value: "Anna"
+              - column:
+                  name: lastname
+                  value: "Petrova"
+              - column:
+                  name: email
+                  value: "anna.petrova89@gmail.com"
+              - column:
+                  name: phone
+                  value: "+79264567890"
+        - insert:
+            tableName: contacts
+            columns:
+              - column:
+                  name: firstname
+                  value: "Dmitry"
+              - column:
+                  name: lastname
+                  value: "Sokolov"
+              - column:
+                  name: email
+                  value: "d.sokolov@yandex.ru"
+              - column:
+                  name: phone
+                  value: "+79151234567"
+        - insert:
+            tableName: contacts
+            columns:
+              - column:
+                  name: firstname
+                  value: "Ekaterina"
+              - column:
+                  name: lastname
+                  value: "Vasileva"
+              - column:
+                  name: email
+                  value: "kate.vasileva2001@mail.ru"
+              - column:
+                  name: phone
+                  value: "+79037890123"
+        - insert:
+            tableName: contacts
+            columns:
+              - column:
+                  name: firstname
+                  value: "Alexey"
+              - column:
+                  name: lastname
+                  value: "Morozov"
+              - column:
+                  name: email
+                  value: "alex.morozoff34@gmail.com"
+              - column:
+                  name: phone
+                  value: "+79623456789"
+        - insert:
+            tableName: contacts
+            columns:
+              - column:
+                  name: firstname
+                  value: "Maria"
+              - column:
+                  name: lastname
+                  value: "Kuznetsova"
+              - column:
+                  name: email
+                  value: "mary.kuznetsova92@bk.ru"
+              - column:
+                  name: phone
+                  value: "+79298765432"
+      rollback:
+        - delete:
+            tableName: contacts
+            where: firstname IN ('Anna', 'Dmitry', 'Ekaterina', 'Alexey', 'Maria')

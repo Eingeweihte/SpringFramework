@@ -4,14 +4,19 @@ import der.eingeweihte.contacts.dto.Contact;
 import der.eingeweihte.contacts.exception.ContactsRepositoryException;
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 import java.util.*;
 
 /**
- * It is the simple in-memory {@link Repository}. It is used as default {@link ContactsRepository} implementation.
+ * It is the simple in-memory {@link Repository}. It is used as default {@link ContactsRepository} implementation. <br>
+ * This bean is eligible for registration only if profile 'in-memory' is active.
+ *
+ * @see Profile @Profile
  */
 @Repository
+@Profile("in-memory")
 @Slf4j
 public class InMemoryRepository implements ContactsRepository<Contact, UUID>
 {
