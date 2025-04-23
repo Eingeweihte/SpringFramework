@@ -1,0 +1,45 @@
+databaseChangeLog:
+  - changeSet:
+      id: initial-comments-table
+      author: Eingeweihte
+      comment: "Create table 'comments'"
+      changes:
+        - createTable:
+            tableName: comments
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  defaultValueComputed: gen_random_uuid()
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: text
+                  type: VARCHAR(200)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: creation_date
+                  type: TIMESTAMP
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+              - column:
+                  name: last_modification_date
+                  type: TIMESTAMP
+              - column:
+                  name: news_id
+                  type: UUID
+                  constraints:
+                    foreignKeyName: FK_comments_news_id_ON_news_id
+                    references: news(id)
+              - column:
+                  name: user_id
+                  type: UUID
+                  constraints:
+                    foreignKeyName: FK_comments_user_id_ON_users_id
+                    references: users(id)
+      rollback:
+        - dropTable:
+            tableName: comments

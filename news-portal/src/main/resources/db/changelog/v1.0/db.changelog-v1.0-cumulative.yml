@@ -1,0 +1,14 @@
+# Initialize tables: 'users', 'user_auth_tokens', 'news' and 'comments' in that order
+databaseChangeLog:
+  - include:
+      file: initial-users-table.yml
+      relativeToChangelogFile: true
+  - include:
+      file: initial-user_auth_tokens-table.yml
+      relativeToChangelogFile: true
+  - include:
+      file: initial-news-table.yml
+      relativeToChangelogFile: true
+  - include:
+      file: initial-comments-table.yml
+      relativeToChangelogFile: true

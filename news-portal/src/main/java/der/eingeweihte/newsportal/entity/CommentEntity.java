@@ -1,0 +1,47 @@
+package der.eingeweihte.newsportal.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+import lombok.experimental.FieldDefaults;
+import org.hibernate.annotations.Generated;
+import org.hibernate.generator.EventType;
+
+import java.time.Instant;
+import java.util.UUID;
+
+@Entity
+@Table(name = "comments")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class CommentEntity
+{
+    @Id
+    @Generated(event = EventType.INSERT)
+    @Column(name = "id", insertable = false, updatable = false, nullable = false)
+    UUID id;
+
+    @Column(name = "text", length = 200, nullable = false)
+    String text;
+
+    @Column(name = "creation_date", insertable = false, updatable = false, nullable = false)
+    @Generated(event = EventType.INSERT)
+    Instant creationDate;
+
+    @Column(name = "last_modification_date")
+    @Generated(event = EventType.INSERT)
+    Instant lastModificationDate;
+
+    @ManyToOne
+    @JoinColumn(name = "news_id")
+    @EqualsAndHashCode.Exclude
+    @ToString.Exclude
+    NewsEntity newsPost;
+
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    @EqualsAndHashCode.Exclude
+    @ToString.Exclude
+    UserEntity author;
+}

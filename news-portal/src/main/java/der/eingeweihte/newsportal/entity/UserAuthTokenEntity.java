@@ -1,0 +1,34 @@
+package der.eingeweihte.newsportal.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+import lombok.experimental.FieldDefaults;
+import org.hibernate.annotations.Generated;
+import org.hibernate.generator.EventType;
+
+import java.time.Instant;
+import java.util.UUID;
+
+@Entity
+@Table(name = "user_auth_tokens")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class UserAuthTokenEntity
+{
+    @Id
+    @Generated(event = EventType.INSERT)
+    @Column(name = "token", insertable = false, updatable = false, nullable = false)
+    UUID token;
+
+    @Column(name = "expiry_date")
+    @Generated(event = EventType.INSERT)
+    Instant expiryDate;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    @EqualsAndHashCode.Exclude
+    @ToString.Exclude
+    UserEntity user;
+}

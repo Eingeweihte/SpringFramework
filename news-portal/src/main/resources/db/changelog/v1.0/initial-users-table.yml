@@ -1,0 +1,32 @@
+databaseChangeLog:
+  - changeSet:
+      id: initial-users-table
+      author: Eingeweihte
+      comment: "Create table 'users'"
+      changes:
+        - createTable:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  defaultValueComputed: gen_random_uuid()
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: email
+                  type: VARCHAR(60)
+              - column:
+                  name: username
+                  type: VARCHAR(60)
+              - column:
+                  name: password_hash
+                  type: CHAR(60)
+              - column:
+                  name: registration_date
+                  type: timestamp
+                  defaultValueComputed: now()
+      rollback:
+        - dropTable:
+            tableName: users

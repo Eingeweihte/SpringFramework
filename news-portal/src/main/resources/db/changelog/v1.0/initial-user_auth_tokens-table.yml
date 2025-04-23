@@ -1,0 +1,29 @@
+databaseChangeLog:
+  - changeSet:
+      id: initial-user_auth_tokens-table
+      author: Eingeweihte
+      comment: "Create table 'user_auth_tokens'"
+      changes:
+        - createTable:
+            tableName: user_auth_tokens
+            columns:
+              - column:
+                  name: token
+                  type: UUID
+                  defaultValueComputed: gen_random_uuid()
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: expiry_date
+                  type: TIMESTAMP
+                  defaultValueComputed: now() + INTERVAL '7' DAY
+              - column:
+                  name: user_id
+                  type: UUID
+                  constraints:
+                    foreignKeyName: FK_user_auth_tokens_user_id_ON_users_id
+                    references: users(id)
+      rollback:
+        - dropTable:
+            tableName: user_auth_tokens
