@@ -13,7 +13,6 @@ import java.util.UUID;
 @Table(name = "categories")
 @Data
 @NoArgsConstructor
-@AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class CategoryEntity
 {
@@ -29,4 +28,15 @@ public class CategoryEntity
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
     List<NewsEntity> news;
+
+    public CategoryEntity(String category)
+    {
+        this.category = category;
+    }
+
+    public CategoryEntity(String category, List<NewsEntity> news)
+    {
+        this.category = category;
+        this.news = news;
+    }
 }

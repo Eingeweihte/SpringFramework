@@ -13,7 +13,6 @@ import java.util.UUID;
 @Table(name = "comments")
 @Data
 @NoArgsConstructor
-@AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class CommentEntity
 {
@@ -44,4 +43,11 @@ public class CommentEntity
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
     UserEntity author;
+
+    public CommentEntity(String text, NewsEntity newsPost, UserEntity author)
+    {
+        this.text = text;
+        this.newsPost = newsPost;
+        this.author = author;
+    }
 }

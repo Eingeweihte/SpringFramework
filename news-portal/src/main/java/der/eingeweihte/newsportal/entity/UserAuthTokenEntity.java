@@ -13,7 +13,6 @@ import java.util.UUID;
 @Table(name = "user_auth_tokens")
 @Data
 @NoArgsConstructor
-@AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class UserAuthTokenEntity
 {
@@ -22,7 +21,7 @@ public class UserAuthTokenEntity
     @Column(name = "token", insertable = false, updatable = false, nullable = false)
     UUID token;
 
-    @Column(name = "expiry_date")
+    @Column(name = "expiry_date", insertable = false, updatable = false, nullable = false)
     @Generated(event = EventType.INSERT)
     Instant expiryDate;
 
@@ -31,4 +30,9 @@ public class UserAuthTokenEntity
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
     UserEntity user;
+
+    public UserAuthTokenEntity(UserEntity user)
+    {
+        this.user = user;
+    }
 }

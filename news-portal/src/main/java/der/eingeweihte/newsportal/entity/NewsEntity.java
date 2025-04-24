@@ -14,7 +14,6 @@ import java.util.UUID;
 @Table(name = "news")
 @Data
 @NoArgsConstructor
-@AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class NewsEntity
 {
@@ -53,4 +52,27 @@ public class NewsEntity
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
     Set<CommentEntity> comments;
+
+    public NewsEntity(CategoryEntity category, String header, String body, UserEntity author)
+    {
+        this.category = category;
+        this.header = header;
+        this.body = body;
+        this.author = author;
+    }
+
+    public NewsEntity(
+        CategoryEntity category,
+        String header,
+        String body,
+        UserEntity author,
+        Set<CommentEntity> comments
+    )
+    {
+        this.category = category;
+        this.header = header;
+        this.body = body;
+        this.author = author;
+        this.comments = comments;
+    }
 }

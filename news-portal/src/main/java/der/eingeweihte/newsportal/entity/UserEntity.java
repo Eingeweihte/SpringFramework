@@ -18,7 +18,6 @@ import java.util.UUID;
 @Table(name = "users")
 @Data
 @NoArgsConstructor
-@AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class UserEntity
 {
@@ -61,4 +60,28 @@ public class UserEntity
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
     Set<UserAuthTokenEntity> userAuthToken;
+
+    public UserEntity(String email, String username, String passwordHash)
+    {
+        this.email = email;
+        this.username = username;
+        this.passwordHash = passwordHash;
+    }
+
+    public UserEntity(
+        String email,
+        String username,
+        String passwordHash,
+        Set<NewsEntity> newsPosts,
+        Set<CommentEntity> comments,
+        Set<UserAuthTokenEntity> userAuthToken
+    )
+    {
+        this.email = email;
+        this.username = username;
+        this.passwordHash = passwordHash;
+        this.newsPosts = newsPosts;
+        this.comments = comments;
+        this.userAuthToken = userAuthToken;
+    }
 }
