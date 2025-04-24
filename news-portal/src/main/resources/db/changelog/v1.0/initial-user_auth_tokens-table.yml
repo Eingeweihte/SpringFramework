@@ -24,6 +24,7 @@ databaseChangeLog:
                   constraints:
                     foreignKeyName: FK_user_auth_tokens_user_id_ON_users_id
                     references: users(id)
+                    nullable: false
       rollback:
         - dropTable:
             tableName: user_auth_tokens

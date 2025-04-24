@@ -20,13 +20,19 @@ databaseChangeLog:
               - column:
                   name: username
                   type: VARCHAR(60)
+                  constraints:
+                    nullable: false
               - column:
                   name: password_hash
                   type: CHAR(60)
+                  constraints:
+                    nullable: false
               - column:
                   name: registration_date
                   type: timestamp
                   defaultValueComputed: now()
+                  constraints:
+                    nullable: false
       rollback:
         - dropTable:
             tableName: users

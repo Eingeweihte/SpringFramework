@@ -26,7 +26,7 @@ public class UserAuthTokenEntity
     @Generated(event = EventType.INSERT)
     Instant expiryDate;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
     @EqualsAndHashCode.Exclude
     @ToString.Exclude

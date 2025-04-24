@@ -47,17 +47,17 @@ public class UserEntity
     @Generated(event = EventType.INSERT)
     Instant registrationDate;
 
-    @OneToMany(fetch = FetchType.EAGER, mappedBy = "id")
+    @OneToMany(mappedBy = "author")
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
     Set<NewsEntity> newsPosts;
 
-    @OneToMany(fetch = FetchType.EAGER, mappedBy = "id")
+    @OneToMany(mappedBy = "author")
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
     Set<CommentEntity> comments;
 
-    @OneToMany(fetch = FetchType.EAGER, mappedBy = "token")
+    @OneToMany(mappedBy = "user")
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
     Set<UserAuthTokenEntity> userAuthToken;

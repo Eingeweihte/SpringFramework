@@ -29,8 +29,8 @@ public class CommentEntity
     @Generated(event = EventType.INSERT)
     Instant creationDate;
 
-    @Column(name = "last_modification_date")
-    @Generated(event = EventType.INSERT)
+    @Column(name = "last_modification_date", insertable = false, updatable = false)
+    @Generated(event = EventType.UPDATE)
     Instant lastModificationDate;
 
     @ManyToOne

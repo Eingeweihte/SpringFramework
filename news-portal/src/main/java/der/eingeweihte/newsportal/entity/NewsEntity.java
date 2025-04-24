@@ -19,7 +19,7 @@ import java.util.UUID;
 public class NewsEntity
 {
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
+    @Generated(event = EventType.INSERT)
     @Column(name = "id", insertable = false, updatable = false, nullable = false)
     UUID id;
 
@@ -37,8 +37,8 @@ public class NewsEntity
     @Generated(event = EventType.INSERT)
     Instant creationDate;
 
-    @Column(name = "last_modification_date")
-    @Generated(event = EventType.INSERT)
+    @Column(name = "last_modification_date", insertable = false, updatable = false)
+    @Generated(event = EventType.UPDATE)
     Instant lastModificationDate;
 
     @ManyToOne
@@ -47,7 +47,7 @@ public class NewsEntity
     @ToString.Exclude
     UserEntity author;
 
-    @OneToMany(mappedBy = "id")
+    @OneToMany(mappedBy = "newsPost")
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
     Set<CommentEntity> comments;
