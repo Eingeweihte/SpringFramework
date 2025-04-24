@@ -23,9 +23,11 @@ public class NewsEntity
     @Column(name = "id", insertable = false, updatable = false, nullable = false)
     UUID id;
 
-    @Column(name = "category", length = 20)
-    @Enumerated(EnumType.STRING)
-    Category category;
+    @ManyToOne
+    @JoinColumn(name = "category_id")
+    @EqualsAndHashCode.Exclude
+    @ToString.Exclude
+    CategoryEntity category;
 
     @Column(name = "header", length = 60, nullable = false)
     String header;
@@ -51,18 +53,4 @@ public class NewsEntity
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
     Set<CommentEntity> comments;
-
-    public enum Category
-    {
-        BUSINESS,
-        CRIME,
-        EDUCATION,
-        ENTERTAINMENT,
-        ENVIRONMENT,
-        HEALTH,
-        POLITICS,
-        SCIENCE,
-        SPORTS,
-        TECHNOLOGY
-    }
 }

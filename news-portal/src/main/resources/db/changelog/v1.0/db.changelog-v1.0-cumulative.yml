@@ -1,10 +1,31 @@
-# Initialize tables: 'users', 'user_auth_tokens', 'news' and 'comments' in that order
+# Initialize tables: 'users', 'user_auth_tokens', 'categories', 'news' and 'comments' in that order.
+# Relations of tables:
+#   ┌────────┐
+#   │comments│
+#   └┬─┬─────┘
+#    │┌▽───────────┐
+#    ││    news    │
+#    │└┬──────────┬┘
+#    │┌▽─────────┐│
+#    ││categories││
+#    │└──────────┘│
+#   ┌▽────────────▽─┐
+#   │     users     │
+#   └△──────────────┘
+#   ┌┴───────────────┐
+#   │user_auth_tokens│
+#   └────────────────┘
+# Any ─▷ refers to table's primary key
+
 databaseChangeLog:
   - include:
       file: initial-users-table.yml
       relativeToChangelogFile: true
   - include:
       file: initial-user_auth_tokens-table.yml
+      relativeToChangelogFile: true
+  - include:
+      file: initial-categories-table.yml
       relativeToChangelogFile: true
   - include:
       file: initial-news-table.yml

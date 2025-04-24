@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: initial-categories-table
+      author: Eingeweihte
+      comment: "Create table 'categories'"
+      changes:
+        - createTable:
+            tableName: categories
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  defaultValueComputed: gen_random_uuid()
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: category
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+      rollback:
+        - dropTable:
+            tableName: categories

@@ -15,8 +15,11 @@ databaseChangeLog:
                     primaryKey: true
                     nullable: false
               - column:
-                  name: category
-                  type: VARCHAR(20)
+                  name: category_id
+                  type: UUID
+                  constraints:
+                    foreignKeyName: FK_news_category_id_ON_categories_id
+                    references: categories(id)
               - column:
                   name: header
                   type: VARCHAR(60)
