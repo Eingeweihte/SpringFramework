@@ -1,0 +1,31 @@
+databaseChangeLog:
+  - changeSet:
+      id: initial-functions-and-triggers
+      author: Eingeweihte
+      comment: "Create functions and triggers to autoupdate timestamps"
+      changes:
+
+        # Updates last-modification timestamps.
+        - sqlFile:
+            dbms: postgresql
+            path: update_last_mod_timestamp-function.sql
+            relativeToChangelogFile: true
+        - sqlFile:
+            dbms: postgresql
+            path: update_last_mod_timestamp-trigger.sql
+            relativeToChangelogFile: true
+
+        # Deletes all expired tokens related to the user-id of new-token.
+        - sqlFile:
+            dbms: postgresql
+            path: remove_old_tokens-function.sql
+            relativeToChangelogFile: true
+        - sqlFile:
+            dbms: postgresql
+            path: remove_old_tokens-trigger.sql
+            relativeToChangelogFile: true
+      rollback:
+        - sqlFile:
+            dbms: postgresql
+            path: drop-triggers-and-functions.sql
+            relativeToChangelogFile: true

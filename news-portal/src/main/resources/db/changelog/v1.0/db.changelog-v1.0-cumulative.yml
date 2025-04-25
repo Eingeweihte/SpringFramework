@@ -1,4 +1,5 @@
 # Initialize tables: 'users', 'user_auth_tokens', 'categories', 'news' and 'comments' in that order.
+# Besides that, also initialize related functions and triggers.
 # Relations of tables:
 #   ┌────────┐
 #   │comments│
@@ -15,7 +16,7 @@
 #   ┌┴───────────────┐
 #   │user_auth_tokens│
 #   └────────────────┘
-# Any ─▷ refers to table's primary key
+# Any ─▷ refers to table's primary key.
 
 databaseChangeLog:
   - include:
@@ -32,4 +33,7 @@ databaseChangeLog:
       relativeToChangelogFile: true
   - include:
       file: initial-comments-table.yml
+      relativeToChangelogFile: true
+  - include:
+      file: functions-and-triggers/initial-functions-and-triggers.yml
       relativeToChangelogFile: true
