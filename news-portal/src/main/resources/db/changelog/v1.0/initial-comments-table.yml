@@ -34,6 +34,7 @@ databaseChangeLog:
                   constraints:
                     foreignKeyName: FK_comments_news_id_ON_news_id
                     references: news(id)
+                    deleteCascade: true
               - column:
                   name: user_id
                   type: UUID
