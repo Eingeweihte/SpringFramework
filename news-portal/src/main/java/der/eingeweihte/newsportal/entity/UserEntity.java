@@ -1,17 +1,23 @@
 package der.eingeweihte.newsportal.entity;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
-import lombok.*;
+import jakarta.validation.constraints.Size;
+import lombok.AccessLevel;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
 import lombok.experimental.FieldDefaults;
 import org.hibernate.annotations.Generated;
 import org.hibernate.generator.EventType;
 
 import java.time.Instant;
-import java.util.Set;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -34,9 +40,7 @@ public class UserEntity
     String email;
 
     @Column(name = "username", length = 60, nullable = false)
-    @NotBlank(message = "Attribute 'username' is invalid")
-    @Min(value = 8, message = "Username must have at least 8 characters")
-    @Max(value = 60, message = "Username must have no more than 64 characters")
+    @Size(min = 6, max = 60, message = "Username must have at least 8 and no more than 64 characters")
     String username;
 
     @Column(name = "password_hash", columnDefinition = "bpchar", length = 60, nullable = false)
@@ -49,17 +53,17 @@ public class UserEntity
     @OneToMany(mappedBy = "author")
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
-    Set<NewsEntity> newsPosts;
+    List<NewsEntity> newsPosts;
 
     @OneToMany(mappedBy = "author")
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
-    Set<CommentEntity> comments;
+    List<CommentEntity> comments;
 
     @OneToMany(mappedBy = "user")
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
-    Set<UserAuthTokenEntity> userAuthToken;
+    List<UserAuthTokenEntity> userAuthTokens;
 
     public UserEntity(String email, String username, String passwordHash)
     {
@@ -72,9 +76,9 @@ public class UserEntity
         String email,
         String username,
         String passwordHash,
-        Set<NewsEntity> newsPosts,
-        Set<CommentEntity> comments,
-        Set<UserAuthTokenEntity> userAuthToken
+        List<NewsEntity> newsPosts,
+        List<CommentEntity> comments,
+        List<UserAuthTokenEntity> userAuthTokens
     )
     {
         this.email = email;
@@ -82,6 +86,6 @@ public class UserEntity
         this.passwordHash = passwordHash;
         this.newsPosts = newsPosts;
         this.comments = comments;
-        this.userAuthToken = userAuthToken;
+        this.userAuthTokens = userAuthTokens;
     }
 }

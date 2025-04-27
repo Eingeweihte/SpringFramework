@@ -1,13 +1,23 @@
 package der.eingeweihte.newsportal.entity;
 
-import jakarta.persistence.*;
-import lombok.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import lombok.AccessLevel;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
 import lombok.experimental.FieldDefaults;
 import org.hibernate.annotations.Generated;
 import org.hibernate.generator.EventType;
 
 import java.time.Instant;
-import java.util.Set;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -51,7 +61,7 @@ public class NewsEntity
     @OneToMany(mappedBy = "newsPost")
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
-    Set<CommentEntity> comments;
+    List<CommentEntity> comments;
 
     public NewsEntity(CategoryEntity category, String header, String body, UserEntity author)
     {
@@ -66,7 +76,7 @@ public class NewsEntity
         String header,
         String body,
         UserEntity author,
-        Set<CommentEntity> comments
+        List<CommentEntity> comments
     )
     {
         this.category = category;
