@@ -40,7 +40,7 @@ public interface UserRepository extends JpaRepository<UserEntity, UUID>
     Optional<UserEntity> findByUsername(String username);
 
     @Query("""
-            SELECT new der.eingeweihte.newsportal.dto.user.response.GetUserResponse(
+        SELECT new der.eingeweihte.newsportal.dto.user.response.GetUserResponse(
             CAST(u.id AS STRING) AS id,
             u.username AS username,
             u.email AS email,
