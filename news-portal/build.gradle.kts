@@ -27,6 +27,7 @@ repositories {
 
 val springdocOpenapiStarterWebmvcVersion = "2.8.6"
 val mapstructVersion = "1.6.3"
+val bcryptVersion = "0.10.2"
 
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
@@ -35,6 +36,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-web")
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:$springdocOpenapiStarterWebmvcVersion")
     implementation("org.liquibase:liquibase-core")
+    implementation("at.favre.lib:bcrypt:$bcryptVersion")
     implementation("org.mapstruct:mapstruct:$mapstructVersion")
 
     compileOnly("org.projectlombok:lombok")
