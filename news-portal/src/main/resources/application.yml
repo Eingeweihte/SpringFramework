@@ -16,6 +16,13 @@ spring:
     hibernate:
       ddl-auto: validate
     open-in-view: false
+    show-sql: true
   liquibase:
     change-log: classpath:/db/changelog/db.changelog-master.yaml
     liquibase-schema: liquibase_schema
+
+logging:
+  level:
+    root: info
+    org.springframework.data.jpa.repository: debug
+    org.hibernate.orm.jdbc.bind: trace
