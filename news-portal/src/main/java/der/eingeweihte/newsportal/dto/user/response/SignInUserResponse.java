@@ -3,14 +3,17 @@ package der.eingeweihte.newsportal.dto.user.response;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.hateoas.RepresentationModel;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class SignInUserResponse
+@EqualsAndHashCode(callSuper = false)
+public class SignInUserResponse extends RepresentationModel<SignInUserResponse>
 {
     String id;
     String username;

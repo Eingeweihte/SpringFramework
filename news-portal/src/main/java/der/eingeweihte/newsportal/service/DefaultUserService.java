@@ -1,6 +1,7 @@
 package der.eingeweihte.newsportal.service;
 
 import at.favre.lib.crypto.bcrypt.BCrypt;
+import der.eingeweihte.newsportal.controller.UserController;
 import der.eingeweihte.newsportal.dto.user.request.CreateOrSignInUserRequest;
 import der.eingeweihte.newsportal.dto.user.request.UpdateUserRequest;
 import der.eingeweihte.newsportal.dto.user.request.WithAuthTokenRequest;
@@ -23,6 +24,9 @@ import org.springframework.stereotype.Service;
 import java.util.NoSuchElementException;
 import java.util.UUID;
 
+import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
+import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
+
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -43,14 +47,17 @@ public class DefaultUserService implements UserService  // TODO: Transactions
 
         var response = userMapper.toSignInUserResponse(persistUserEntity);
         response.setAuthToken(persistToken.getToken().toString());
-        return response;
+
+        return addLinks(response);
     }
 
     @Override  // TODO: Verify token
     public GetUserResponse getUser(UUID id, WithAuthTokenRequest withAuthTokenReq)
     {
-        return userRepository.findUserByIdAsResponse(id)
-                   .orElseThrow(() -> new NoSuchElementException("User with id '" + id + "' is not found"));
+        var responseDto = userRepository.findUserByIdAsResponse(id)
+                              .orElseThrow(() -> new NoSuchElementException("User with id '" + id + "' is not found"));
+
+        return addLinks(responseDto, id, withAuthTokenReq);
     }
 
     @Override  // TODO: Verify token
@@ -65,7 +72,10 @@ public class DefaultUserService implements UserService  // TODO: Transactions
             )
         );
 
-        return new GetUsersResponse(responsePage.getContent());
+        return addLinks(
+            new GetUsersResponse(responsePage.getContent()),
+            page, size, sortBy, withAuthTokenReq
+        );
     }
 
     @Override
@@ -76,11 +86,11 @@ public class DefaultUserService implements UserService  // TODO: Transactions
 
         UserEntity persistUserEntity = null;
 
-        if (signInUserReq.getUsername() != null)
+        if (signInUserReq.getUsername() != null)  // TODO: Several equal names problem
             persistUserEntity = userRepository.findByUsername(signInUserReq.getUsername())
                                     .orElse(null);
 
-        if (persistUserEntity == null && signInUserReq.getEmail() != null)
+        if (persistUserEntity == null && signInUserReq.getEmail() != null)  // TODO: Several equal emails problem
             persistUserEntity = userRepository.findByEmail(signInUserReq.getEmail())
                                     .orElseThrow(() -> new UserServiceException("User is not found"));
 
@@ -91,7 +101,8 @@ public class DefaultUserService implements UserService  // TODO: Transactions
 
         var response = userMapper.toSignInUserResponse(persistUserEntity);
         response.setAuthToken(persistToken.getToken().toString());
-        return response;
+
+        return addLinks(response);
     }
 
     @Override  // TODO: Verify token
@@ -134,5 +145,53 @@ public class DefaultUserService implements UserService  // TODO: Transactions
         return BCrypt.verifyer()
                    .verify(password.toCharArray(), hashedPassword.toCharArray())
                    .verified;
+    }
+
+    private GetUserResponse addLinks(GetUserResponse responseDto, UUID id, WithAuthTokenRequest withAuthTokenReq)
+    {
+        var method = methodOn(UserController.class)
+                         .getUser(id, withAuthTokenReq);
+        var link = linkTo(method).withSelfRel();
+        responseDto.add(link);
+
+        return responseDto;
+    }
+
+    private GetUsersResponse addLinks(
+        GetUsersResponse responseDto,
+        int page,
+        int size,
+        String sortBy,
+        WithAuthTokenRequest withAuthTokenReq
+    )
+    {
+        for (final var elem : responseDto.getUsers())
+        {
+            addLinks(
+                elem,
+                UUID.fromString(elem.getId()),
+                withAuthTokenReq
+            );
+        }
+
+        var method = methodOn(UserController.class)
+                         .getUsers(page, size, sortBy, withAuthTokenReq);
+        var link = linkTo(method).withSelfRel();
+        responseDto.add(link);
+
+        return responseDto;
+    }
+
+    private SignInUserResponse addLinks(SignInUserResponse responseDto)
+    {
+        var method = methodOn(UserController.class)
+                         .getUser(
+                             UUID.fromString(responseDto.getId()),
+                             new WithAuthTokenRequest(responseDto.getAuthToken())
+                         );
+        var link = linkTo(method).withSelfRel();
+        responseDto.add(link);
+
+        return responseDto;
     }
 }

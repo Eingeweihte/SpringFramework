@@ -28,7 +28,7 @@ public class UserController
 {
     private final UserService userService;
 
-    @PostMapping(path = "/register")
+    @PostMapping(path = "/register", produces = { "application/hal+json" })
     public ResponseEntity<SignInUserResponse> createUser(@RequestBody CreateOrSignInUserRequest createUserReq)
     {
         var responseDto = userService.createUser(createUserReq);
@@ -37,7 +37,7 @@ public class UserController
         return ResponseEntity.created(uri).body(responseDto);
     }
 
-    @GetMapping(path = "/user")
+    @GetMapping(path = "/user", produces = { "application/hal+json" })
     public ResponseEntity<GetUserResponse> getUser(
         @RequestParam UUID id,
         @RequestBody WithAuthTokenRequest withAuthTokenReq
@@ -47,7 +47,7 @@ public class UserController
         return ResponseEntity.ok(responseDto);
     }
 
-    @GetMapping(path = "/users")
+    @GetMapping(path = "/users", produces = { "application/hal+json" })
     public ResponseEntity<GetUsersResponse> getUsers(
         @RequestParam(defaultValue = "1") int page,
         @RequestParam(defaultValue = "50") int size,
@@ -59,7 +59,7 @@ public class UserController
         return ResponseEntity.ok(responseDto);
     }
 
-    @GetMapping(path = "/sign_in")
+    @GetMapping(path = "/sign_in", produces = { "application/hal+json" })
     public ResponseEntity<SignInUserResponse> signInUser(@RequestBody CreateOrSignInUserRequest signInUserReq)
     {
         var responseDto = userService.signInUser(signInUserReq);
