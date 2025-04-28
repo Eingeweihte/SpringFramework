@@ -21,6 +21,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.UUID;
 
@@ -81,21 +82,27 @@ public class DefaultUserService implements UserService  // TODO: Transactions
     @Override
     public SignInUserResponse signInUser(CreateOrSignInUserRequest signInUserReq) throws UserServiceException
     {
+        if (signInUserReq.getUsername() == null && signInUserReq.getEmail() == null)
+            throw new UserServiceException("Username or Email are required");
         if (signInUserReq.getPassword() == null)
             throw new UserServiceException("Password is required");
 
-        UserEntity persistUserEntity = null;
+        List<UserEntity> persistUserEntityList = List.of();
 
-        if (signInUserReq.getUsername() != null)  // TODO: Several equal names problem
-            persistUserEntity = userRepository.findByUsername(signInUserReq.getUsername())
-                                    .orElse(null);
+        if (signInUserReq.getUsername() != null)
+            persistUserEntityList = userRepository.findByUsername(signInUserReq.getUsername());
+        else if (signInUserReq.getEmail() != null)
+            persistUserEntityList = userRepository.findByEmail(signInUserReq.getEmail());
 
-        if (persistUserEntity == null && signInUserReq.getEmail() != null)  // TODO: Several equal emails problem
-            persistUserEntity = userRepository.findByEmail(signInUserReq.getEmail())
+        var persistUserEntity = persistUserEntityList.stream()
+                                    .filter(
+                                        elem -> verifyPassword(
+                                            signInUserReq.getPassword(),
+                                            elem.getPasswordHash()
+                                        )
+                                    )
+                                    .findFirst()
                                     .orElseThrow(() -> new UserServiceException("User is not found"));
-
-        if (!verifyPassword(signInUserReq.getPassword(), persistUserEntity.getPasswordHash()))
-            throw new UserServiceException("Wrong password");
 
         var persistToken = userAuthTokenRepository.save(new UserAuthTokenEntity(persistUserEntity));
 
