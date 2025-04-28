@@ -22,7 +22,7 @@ import java.net.URI;
 import java.util.UUID;
 
 @RestController
-@RequestMapping(path = "/api/v1/")
+@RequestMapping(path = "/api/v1/user")
 @RequiredArgsConstructor
 public class UserController
 {
@@ -32,12 +32,16 @@ public class UserController
     public ResponseEntity<SignInUserResponse> createUser(@RequestBody CreateOrSignInUserRequest createUserReq)
     {
         var responseDto = userService.createUser(createUserReq);
-        var uri = URI.create("/api/v1/user?id=" + responseDto.getId());
+        var uri = URI.create(
+            responseDto.getLinks("self")
+                .getFirst()
+                .getHref()
+        );
 
         return ResponseEntity.created(uri).body(responseDto);
     }
 
-    @GetMapping(path = "/user", produces = { "application/hal+json" })
+    @GetMapping(produces = { "application/hal+json" })
     public ResponseEntity<GetUserResponse> getUser(
         @RequestParam UUID id,
         @RequestBody WithAuthTokenRequest withAuthTokenReq
@@ -47,7 +51,7 @@ public class UserController
         return ResponseEntity.ok(responseDto);
     }
 
-    @GetMapping(path = "/users", produces = { "application/hal+json" })
+    @GetMapping(path = "list", produces = { "application/hal+json" })
     public ResponseEntity<GetUsersResponse> getUsers(
         @RequestParam(defaultValue = "1") int page,
         @RequestParam(defaultValue = "50") int size,
@@ -66,14 +70,14 @@ public class UserController
         return ResponseEntity.ok(responseDto);
     }
 
-    @PutMapping(path = "/user")
+    @PutMapping
     public ResponseEntity<?> updateUser(@RequestParam UUID id, @RequestBody UpdateUserRequest updateUserReq)
     {
         userService.updateUser(id, updateUserReq);
         return ResponseEntity.noContent().build();
     }
 
-    @DeleteMapping(path = "/user")
+    @DeleteMapping
     public ResponseEntity<?> deleteUser(@RequestParam UUID id, @RequestBody WithAuthTokenRequest withAuthTokenReq)
     {
         userService.deleteUser(id, withAuthTokenReq);
