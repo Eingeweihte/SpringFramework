@@ -40,7 +40,7 @@ public class UserEntity
     String email;
 
     @Column(name = "username", length = 60, nullable = false)
-    @Size(min = 6, max = 60, message = "Username must have at least 8 and no more than 64 characters")
+    @Size(min = 6, max = 64, message = "Username must have at least 6 and no more than 64 characters")
     String username;
 
     @Column(name = "password_hash", columnDefinition = "bpchar", length = 60, nullable = false)
