@@ -18,7 +18,7 @@ import static org.springframework.http.HttpStatus.NOT_FOUND;
 public class GlobalControllerAdvice
 {
     @ExceptionHandler(exception = { MethodArgumentNotValidException.class })  // TODO: Group causes
-    public ResponseEntity<ErrorResponse> handleValidationException(
+    public ResponseEntity<ErrorResponse> handleMethodArgumentNotValidException(
         MethodArgumentNotValidException ex,
         HttpServletRequest request
     )
@@ -34,7 +34,7 @@ public class GlobalControllerAdvice
     }
 
     @ExceptionHandler(exception = { ConstraintViolationException.class })
-    public ResponseEntity<ErrorResponse> handleHandlerMethodValidationException(
+    public ResponseEntity<ErrorResponse> handleConstraintViolationException(
         ConstraintViolationException ex,
         HttpServletRequest request
     )
