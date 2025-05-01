@@ -1,5 +1,6 @@
 package der.eingeweihte.newsportal.dto.user.request;
 
+import der.eingeweihte.newsportal.validation.annotation.AuthToken;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -12,5 +13,6 @@ import lombok.experimental.FieldDefaults;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class WithAuthTokenRequest
 {
+    @AuthToken
     String authToken;
 }

@@ -1,5 +1,9 @@
 package der.eingeweihte.newsportal.dto.user.request;
 
+import der.eingeweihte.newsportal.validation.annotation.AuthToken;
+import der.eingeweihte.newsportal.validation.annotation.Email;
+import der.eingeweihte.newsportal.validation.annotation.Password;
+import der.eingeweihte.newsportal.validation.annotation.Username;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -12,8 +16,15 @@ import lombok.experimental.FieldDefaults;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class UpdateUserRequest
 {
+    @Email
     String email;
+
+    @Username
     String username;
+
+    @Password
     String password;
+
+    @AuthToken
     String authToken;
 }

@@ -1,25 +1,25 @@
 package der.eingeweihte.newsportal.exception;
 
-public class UserServiceException extends RuntimeException
+public class EntityNotFoundException extends RuntimeException
 {
-    public UserServiceException() { }
+    public EntityNotFoundException() { }
 
-    public UserServiceException(String message)
+    public EntityNotFoundException(String message)
     {
         super(message);
     }
 
-    public UserServiceException(String message, Throwable cause)
+    public EntityNotFoundException(String message, Throwable cause)
     {
         super(message, cause);
     }
 
-    public UserServiceException(Throwable cause)
+    public EntityNotFoundException(Throwable cause)
     {
         super(cause);
     }
 
-    protected UserServiceException(
+    protected EntityNotFoundException(
         String message,
         Throwable cause,
         boolean enableSuppression,

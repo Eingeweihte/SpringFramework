@@ -1,0 +1,77 @@
+package der.eingeweihte.newsportal.controller;
+
+import der.eingeweihte.newsportal.dto.error.ErrorResponse;
+import der.eingeweihte.newsportal.dto.error.MatterError;
+import der.eingeweihte.newsportal.exception.EntityNotFoundException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.ConstraintViolationException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+
+import static org.springframework.http.HttpStatus.BAD_REQUEST;
+import static org.springframework.http.HttpStatus.NOT_FOUND;
+
+@ControllerAdvice
+public class GlobalControllerAdvice
+{
+    @ExceptionHandler(exception = { MethodArgumentNotValidException.class })  // TODO: Group causes
+    public ResponseEntity<ErrorResponse> handleValidationException(
+        MethodArgumentNotValidException ex,
+        HttpServletRequest request
+    )
+    {
+        return getErrorResponse(
+            BAD_REQUEST,
+            ex.getBindingResult()
+                .getFieldErrors()
+                .getFirst()
+                .getDefaultMessage(),
+            request
+        );
+    }
+
+    @ExceptionHandler(exception = { ConstraintViolationException.class })
+    public ResponseEntity<ErrorResponse> handleHandlerMethodValidationException(
+        ConstraintViolationException ex,
+        HttpServletRequest request
+    )
+    {
+        return getErrorResponse(
+            BAD_REQUEST,
+            ex.getConstraintViolations()
+                .iterator()
+                .next()
+                .getMessage(),
+            request
+        );
+    }
+
+    @ExceptionHandler(exception = { EntityNotFoundException.class })
+    public ResponseEntity<ErrorResponse> handleNotFoundExceptions(
+        Exception ex,
+        HttpServletRequest request
+    )
+    {
+        return getErrorResponse(NOT_FOUND, ex.getMessage(), request);
+    }
+
+    private ResponseEntity<ErrorResponse> getErrorResponse(
+        HttpStatus status,
+        String message,
+        HttpServletRequest request
+    )
+    {
+        var errorDto = new MatterError(
+            status.value(),
+            status.getReasonPhrase(),
+            message,
+            request.getRequestURI()
+        );
+        var responseDto = new ErrorResponse(errorDto);
+
+        return ResponseEntity.badRequest().body(responseDto);
+    }
+}

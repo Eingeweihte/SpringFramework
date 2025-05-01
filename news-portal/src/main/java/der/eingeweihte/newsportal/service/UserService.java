@@ -6,21 +6,19 @@ import der.eingeweihte.newsportal.dto.user.request.WithAuthTokenRequest;
 import der.eingeweihte.newsportal.dto.user.response.GetUserResponse;
 import der.eingeweihte.newsportal.dto.user.response.GetUsersResponse;
 import der.eingeweihte.newsportal.dto.user.response.SignInUserResponse;
-import der.eingeweihte.newsportal.exception.UserServiceException;
-
-import java.util.UUID;
+import der.eingeweihte.newsportal.exception.EntityNotFoundException;
 
 public interface UserService
 {
-    SignInUserResponse createUser(CreateOrSignInUserRequest createUserReq) throws UserServiceException;
+    SignInUserResponse createUser(CreateOrSignInUserRequest createUserReq);
 
-    GetUserResponse getUser(UUID id, WithAuthTokenRequest withAuthTokenReq) throws UserServiceException;
+    GetUserResponse getUser(String id, WithAuthTokenRequest withAuthTokenReq) throws EntityNotFoundException;
 
-    GetUsersResponse getUsers(int page, int size, String sortBy, WithAuthTokenRequest withAuthTokenReq) throws UserServiceException;
+    GetUsersResponse getUsers(int page, int size, String sortBy, WithAuthTokenRequest withAuthTokenReq);
 
-    SignInUserResponse signInUser(CreateOrSignInUserRequest signInUserReq) throws UserServiceException;
+    SignInUserResponse signInUser(CreateOrSignInUserRequest signInUserReq) throws EntityNotFoundException;
 
-    void updateUser(UUID id, UpdateUserRequest updatedUserReq) throws UserServiceException;
+    void updateUser(String id, UpdateUserRequest updatedUserReq) throws EntityNotFoundException;
 
-    void deleteUser(UUID id, WithAuthTokenRequest withAuthTokenReq) throws UserServiceException;
+    void deleteUser(String id, WithAuthTokenRequest withAuthTokenReq) throws EntityNotFoundException;
 }

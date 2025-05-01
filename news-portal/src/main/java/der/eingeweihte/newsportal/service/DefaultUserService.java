@@ -10,7 +10,7 @@ import der.eingeweihte.newsportal.dto.user.response.GetUsersResponse;
 import der.eingeweihte.newsportal.dto.user.response.SignInUserResponse;
 import der.eingeweihte.newsportal.entity.UserAuthTokenEntity;
 import der.eingeweihte.newsportal.entity.UserEntity;
-import der.eingeweihte.newsportal.exception.UserServiceException;
+import der.eingeweihte.newsportal.exception.EntityNotFoundException;
 import der.eingeweihte.newsportal.mapper.UserMapper;
 import der.eingeweihte.newsportal.repository.UserAuthTokenRepository;
 import der.eingeweihte.newsportal.repository.UserRepository;
@@ -22,7 +22,6 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.NoSuchElementException;
 import java.util.UUID;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
@@ -32,7 +31,7 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class DefaultUserService implements UserService  // TODO: Transactions
-{                                                       // TODO: Resolve exception categories
+{
     UserRepository userRepository;
     UserAuthTokenRepository userAuthTokenRepository;
     UserMapper userMapper;
@@ -53,16 +52,16 @@ public class DefaultUserService implements UserService  // TODO: Transactions
     }
 
     @Override  // TODO: Verify token
-    public GetUserResponse getUser(UUID id, WithAuthTokenRequest withAuthTokenReq)
+    public GetUserResponse getUser(String id, WithAuthTokenRequest withAuthTokenReq) throws EntityNotFoundException
     {
-        var responseDto = userRepository.findUserByIdAsResponse(id)
-                              .orElseThrow(() -> new NoSuchElementException("User with id '" + id + "' is not found"));
+        var uuid = UUID.fromString(id);
+        var responseDto = userRepository.findUserByIdAsResponse(uuid)
+                              .orElseThrow(() -> getDefMessageENFException(id));
 
         return addLinks(responseDto, id, withAuthTokenReq);
     }
 
     @Override  // TODO: Verify token
-               // TODO: Validate 'sortBy'
     public GetUsersResponse getUsers(int page, int size, String sortBy, WithAuthTokenRequest withAuthTokenReq)
     {
         var responsePage = userRepository.findAllUsersAsResponse(
@@ -80,13 +79,8 @@ public class DefaultUserService implements UserService  // TODO: Transactions
     }
 
     @Override
-    public SignInUserResponse signInUser(CreateOrSignInUserRequest signInUserReq) throws UserServiceException
+    public SignInUserResponse signInUser(CreateOrSignInUserRequest signInUserReq) throws EntityNotFoundException
     {
-        if (signInUserReq.getUsername() == null && signInUserReq.getEmail() == null)
-            throw new UserServiceException("Username or Email are required");
-        if (signInUserReq.getPassword() == null)
-            throw new UserServiceException("Password is required");
-
         List<UserEntity> persistUserEntityList = List.of();
 
         if (signInUserReq.getUsername() != null)
@@ -102,7 +96,7 @@ public class DefaultUserService implements UserService  // TODO: Transactions
                                         )
                                     )
                                     .findFirst()
-                                    .orElseThrow(() -> new UserServiceException("User is not found"));
+                                    .orElseThrow(() -> new EntityNotFoundException("User is not found"));
 
         var persistToken = userAuthTokenRepository.save(new UserAuthTokenEntity(persistUserEntity));
 
@@ -113,12 +107,11 @@ public class DefaultUserService implements UserService  // TODO: Transactions
     }
 
     @Override  // TODO: Verify token
-    public void updateUser(UUID id, UpdateUserRequest updatedUserReq) throws UserServiceException
+    public void updateUser(String id, UpdateUserRequest updatedUserReq) throws EntityNotFoundException
     {
-        var persistUserEntity = userRepository.findById(id)
-                                    .orElseThrow(
-                                        () -> new UserServiceException("User with id '" + id + "' is not found")
-                                    );
+        var uuid = UUID.fromString(id);
+        var persistUserEntity = userRepository.findById(uuid)
+                                    .orElseThrow(() -> getDefMessageENFException(id));
 
         if (updatedUserReq.getEmail() != null)
             persistUserEntity.setEmail(updatedUserReq.getEmail());
@@ -131,14 +124,18 @@ public class DefaultUserService implements UserService  // TODO: Transactions
     }
 
     @Override  // TODO: Verify token
-    public void deleteUser(UUID id, WithAuthTokenRequest withAuthTokenReq)
+    public void deleteUser(String id, WithAuthTokenRequest withAuthTokenReq) throws EntityNotFoundException
     {
-        var persistUserEntity = userRepository.findById(id)
-                                    .orElseThrow(
-                                        () -> new UserServiceException("User with id '" + id + "' is not found")
-                                    );
+        var uuid = UUID.fromString(id);
+        var persistUserEntity = userRepository.findById(uuid)
+                                    .orElseThrow(() -> getDefMessageENFException(id));
 
         userRepository.delete(persistUserEntity);
+    }
+
+    private EntityNotFoundException getDefMessageENFException(String id)
+    {
+        return new EntityNotFoundException("User with id '" + id + "' is not found");
     }
 
     private String getPasswordHash(String password)
@@ -154,7 +151,7 @@ public class DefaultUserService implements UserService  // TODO: Transactions
                    .verified;
     }
 
-    private GetUserResponse addLinks(GetUserResponse responseDto, UUID id, WithAuthTokenRequest withAuthTokenReq)
+    private GetUserResponse addLinks(GetUserResponse responseDto, String id, WithAuthTokenRequest withAuthTokenReq)
     {
         var method = methodOn(UserController.class)
                          .getUser(id, withAuthTokenReq);
@@ -176,7 +173,7 @@ public class DefaultUserService implements UserService  // TODO: Transactions
         {
             addLinks(
                 elem,
-                UUID.fromString(elem.getId()),
+                elem.getId(),
                 withAuthTokenReq
             );
         }
@@ -193,7 +190,7 @@ public class DefaultUserService implements UserService  // TODO: Transactions
     {
         var method = methodOn(UserController.class)
                          .getUser(
-                             UUID.fromString(responseDto.getId()),
+                             responseDto.getId(),
                              new WithAuthTokenRequest(responseDto.getAuthToken())
                          );
         var link = linkTo(method).withSelfRel();
