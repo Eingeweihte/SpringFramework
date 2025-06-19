@@ -1,9 +1,8 @@
 package der.eingeweihte.newsportal.validation.annotation;
 
+import der.eingeweihte.newsportal.validation.validator.UsernameValidator;
 import jakarta.validation.Constraint;
 import jakarta.validation.Payload;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 import java.lang.annotation.Documented;
@@ -15,15 +14,17 @@ import java.lang.annotation.Target;
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.FIELD)
-@Constraint(validatedBy = { })
-@NotNull(message = "Attribute 'username' must be specified")
+@Constraint(validatedBy = { UsernameValidator.class })
 @Size(min = 6, max = 64, message = "Username must have at least 6 and no more than 64 characters")
-@Pattern(regexp = "[\\w-]+", message = "Username must contains only latin characters, '-' and '_'")
 public @interface Username
 {
-    String message() default "";
+    String message() default "Username must contains only latin characters, '-' and '_'";
+
+    String onNullMessage() default "Attribute 'username' must be specified";
 
     Class<?>[] groups() default { };
 
     Class<? extends Payload>[] payload() default { };
+
+    boolean nullable() default false;
 }

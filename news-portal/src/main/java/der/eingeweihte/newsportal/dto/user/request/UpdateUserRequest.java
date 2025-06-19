@@ -16,13 +16,13 @@ import lombok.experimental.FieldDefaults;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class UpdateUserRequest
 {
-    @Email
+    @Email(nullable = true)
     String email;
 
-    @Username
+    @Username(nullable = true)
     String username;
 
-    @Password
+    @Password(nullable = true)
     String password;
 
     @AuthToken
