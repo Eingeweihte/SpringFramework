@@ -107,20 +107,22 @@ public class DefaultUserService implements UserService  // TODO: Transactions
     }
 
     @Override  // TODO: Verify token
-    public void updateUser(String id, UpdateUserRequest updatedUserReq) throws EntityNotFoundException
+    public void updateUser(String id, UpdateUserRequest updateUserReq) throws EntityNotFoundException
     {
         var uuid = UUID.fromString(id);
-        var persistUserEntity = userRepository.findById(uuid)
-                                    .orElseThrow(() -> getDefMessageENFException(id));
+        var userEntity = userRepository.findById(uuid)
+                             .orElseThrow(() -> getDefMessageENFException(id));
 
-        if (updatedUserReq.getEmail() != null)
-            persistUserEntity.setEmail(updatedUserReq.getEmail());
+        if (updateUserReq.getEmail() != null)
+            userEntity.setEmail(updateUserReq.getEmail());
 
-        if (updatedUserReq.getUsername() != null)
-            persistUserEntity.setUsername(updatedUserReq.getUsername());
+        if (updateUserReq.getUsername() != null)
+            userEntity.setUsername(updateUserReq.getUsername());
 
-        if (updatedUserReq.getPassword() != null)
-            persistUserEntity.setPasswordHash(getPasswordHash(updatedUserReq.getPassword()));
+        if (updateUserReq.getPassword() != null)
+            userEntity.setPasswordHash(getPasswordHash(updateUserReq.getPassword()));
+
+        userRepository.save(userEntity);
     }
 
     @Override  // TODO: Verify token
