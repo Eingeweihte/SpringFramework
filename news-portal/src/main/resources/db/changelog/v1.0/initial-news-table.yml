@@ -17,9 +17,6 @@ databaseChangeLog:
               - column:
                   name: category_id
                   type: UUID
-                  constraints:
-                    foreignKeyName: FK_news_category_id_ON_categories_id
-                    references: categories(id)
               - column:
                   name: header
                   type: VARCHAR(60)
@@ -42,9 +39,20 @@ databaseChangeLog:
               - column:
                   name: user_id
                   type: UUID
-                  constraints:
-                    foreignKeyName: FK_news_user_id_ON_users_id
-                    references: users(id)
+        - addForeignKeyConstraint:
+            baseTableName: news
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: FK_news_user_id_ON_users_id
+            onDelete: SET NULL
+        - addForeignKeyConstraint:
+            baseTableName: news
+            baseColumnNames: category_id
+            referencedTableName: categories
+            referencedColumnNames: id
+            constraintName: FK_news_category_id_ON_categories_id
+            onDelete: SET NULL
       rollback:
         - dropTable:
             tableName: news

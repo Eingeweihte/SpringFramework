@@ -38,9 +38,13 @@ databaseChangeLog:
               - column:
                   name: user_id
                   type: UUID
-                  constraints:
-                    foreignKeyName: FK_comments_user_id_ON_users_id
-                    references: users(id)
+        - addForeignKeyConstraint:
+            baseTableName: comments
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: FK_comments_user_id_ON_users_id
+            onDelete: SET NULL
       rollback:
         - dropTable:
             tableName: comments
