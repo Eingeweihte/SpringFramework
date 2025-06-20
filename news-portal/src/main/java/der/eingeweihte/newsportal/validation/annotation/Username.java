@@ -15,7 +15,7 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.FIELD)
 @Constraint(validatedBy = { UsernameValidator.class })
-@Size(min = 6, max = 64, message = "Username must have at least 6 and no more than 64 characters")
+@Size(min = 6, max = 60, message = "Username must have at least 6 and no more than 60 characters")
 public @interface Username
 {
     String message() default "Username must contains only latin characters, '-' and '_'";

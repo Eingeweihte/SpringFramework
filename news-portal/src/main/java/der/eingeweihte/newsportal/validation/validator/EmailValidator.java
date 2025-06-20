@@ -10,7 +10,7 @@ public class EmailValidator extends AbstractNullableStringValidator implements C
     public EmailValidator()
     {
         this.pattern = Pattern.compile(
-            "^[a-z0-9]+([.\\-][a-z0-9]+)*+@[a-z0-9]+([.\\-][a-z0-9]+)*+$"
+            "^[a-z0-9]+([.\\-][a-z0-9]+)*+@[a-z0-9]+([.\\-][a-z0-9]+)*\\.[a-z0-9]+$"
         );
     }
 
