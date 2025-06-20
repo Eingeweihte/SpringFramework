@@ -9,9 +9,7 @@ public class PasswordValidator extends AbstractNullableStringValidator implement
 {
     public PasswordValidator()
     {
-        this.pattern = Pattern.compile(
-            "^\\S+$"
-        );
+        this.pattern = Pattern.compile("^\\S+$");
     }
 
     @Override
