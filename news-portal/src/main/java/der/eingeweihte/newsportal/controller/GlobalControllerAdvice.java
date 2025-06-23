@@ -17,7 +17,7 @@ import static org.springframework.http.HttpStatus.NOT_FOUND;
 @ControllerAdvice
 public class GlobalControllerAdvice
 {
-    @ExceptionHandler(exception = { MethodArgumentNotValidException.class })  // TODO: Group causes
+    @ExceptionHandler(exception = { MethodArgumentNotValidException.class })
     public ResponseEntity<ErrorResponse> handleMethodArgumentNotValidException(
         MethodArgumentNotValidException ex,
         HttpServletRequest request
