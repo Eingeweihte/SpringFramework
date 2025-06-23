@@ -2,6 +2,7 @@ package der.eingeweihte.newsportal.controller;
 
 import der.eingeweihte.newsportal.dto.error.ErrorResponse;
 import der.eingeweihte.newsportal.dto.error.MatterError;
+import der.eingeweihte.newsportal.exception.AuthenticationException;
 import der.eingeweihte.newsportal.exception.EntityNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 
 import static org.springframework.http.HttpStatus.BAD_REQUEST;
 import static org.springframework.http.HttpStatus.NOT_FOUND;
+import static org.springframework.http.HttpStatus.UNAUTHORIZED;
 
 @ControllerAdvice
 public class GlobalControllerAdvice
@@ -58,6 +60,12 @@ public class GlobalControllerAdvice
         return getErrorResponse(NOT_FOUND, ex.getMessage(), request);
     }
 
+    @ExceptionHandler(exception = { AuthenticationException.class })
+    public ResponseEntity<ErrorResponse> handleUnauthorizedExceptions(Exception ex, HttpServletRequest request)
+    {
+        return getErrorResponse(UNAUTHORIZED, ex.getMessage(), request);
+    }
+
     private ResponseEntity<ErrorResponse> getErrorResponse(
         HttpStatus status,
         String message,
@@ -72,6 +80,6 @@ public class GlobalControllerAdvice
         );
         var responseDto = new ErrorResponse(errorDto);
 
-        return ResponseEntity.badRequest().body(responseDto);
+        return ResponseEntity.status(status).body(responseDto);
     }
 }

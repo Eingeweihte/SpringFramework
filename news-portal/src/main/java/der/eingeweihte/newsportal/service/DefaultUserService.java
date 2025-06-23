@@ -1,6 +1,8 @@
 package der.eingeweihte.newsportal.service;
 
 import at.favre.lib.crypto.bcrypt.BCrypt;
+import der.eingeweihte.newsportal.aspect.annotation.Authenticate;
+import der.eingeweihte.newsportal.aspect.annotation.VerifyAuthToken;
 import der.eingeweihte.newsportal.controller.UserController;
 import der.eingeweihte.newsportal.dto.user.request.CreateOrSignInUserRequest;
 import der.eingeweihte.newsportal.dto.user.request.UpdateUserRequest;
@@ -51,7 +53,8 @@ public class DefaultUserService implements UserService  // TODO: Transactions
         return addLinks(response);
     }
 
-    @Override  // TODO: Verify token
+    @Override
+    @VerifyAuthToken
     public GetUserResponse getUser(String id, WithAuthTokenRequest withAuthTokenReq) throws EntityNotFoundException
     {
         var uuid = UUID.fromString(id);
@@ -61,7 +64,8 @@ public class DefaultUserService implements UserService  // TODO: Transactions
         return addLinks(responseDto, id, withAuthTokenReq);
     }
 
-    @Override  // TODO: Verify token
+    @Override
+    @VerifyAuthToken
     public GetUsersResponse getUsers(int page, int size, String sortBy, WithAuthTokenRequest withAuthTokenReq)
     {
         var responsePage = userRepository.findAllUsersAsResponse(
@@ -106,7 +110,8 @@ public class DefaultUserService implements UserService  // TODO: Transactions
         return addLinks(response);
     }
 
-    @Override  // TODO: Verify token
+    @Override
+    @Authenticate
     public void updateUser(String id, UpdateUserRequest updateUserReq) throws EntityNotFoundException
     {
         var uuid = UUID.fromString(id);
@@ -125,7 +130,8 @@ public class DefaultUserService implements UserService  // TODO: Transactions
         userRepository.save(userEntity);
     }
 
-    @Override  // TODO: Verify token
+    @Override
+    @Authenticate
     public void deleteUser(String id, WithAuthTokenRequest withAuthTokenReq) throws EntityNotFoundException
     {
         var uuid = UUID.fromString(id);
