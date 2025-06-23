@@ -1,0 +1,83 @@
+databaseChangeLog:
+  - changeSet:
+      id: add-default-categories
+      author: Eingeweihte
+      comment: "Fill in 'categories' table with default news categories"
+      changes:
+        - insert:
+            tableName: categories
+            columns:
+              - column:
+                  name: category
+                  value: Business
+        - insert:
+            tableName: categories
+            columns:
+              - column:
+                  name: category
+                  value: Crime
+        - insert:
+            tableName: categories
+            columns:
+              - column:
+                  name: category
+                  value: Education
+        - insert:
+            tableName: categories
+            columns:
+              - column:
+                  name: category
+                  value: Entertainment
+        - insert:
+            tableName: categories
+            columns:
+              - column:
+                  name: category
+                  value: Environment
+        - insert:
+            tableName: categories
+            columns:
+              - column:
+                  name: category
+                  value: Health
+        - insert:
+            tableName: categories
+            columns:
+              - column:
+                  name: category
+                  value: Politics
+        - insert:
+            tableName: categories
+            columns:
+              - column:
+                  name: category
+                  value: Science
+        - insert:
+            tableName: categories
+            columns:
+              - column:
+                  name: category
+                  value: Sports
+        - insert:
+            tableName: categories
+            columns:
+              - column:
+                  name: category
+                  value: Technology
+      rollback:
+        - delete:
+            tableName: categories
+            where: "
+              category IN (
+                'Business',
+                'Crime',
+                'Education',
+                'Entertainment',
+                'Environment',
+                'Health',
+                'Politics',
+                'Science',
+                'Sports',
+                'Technology'
+              )
+            "
