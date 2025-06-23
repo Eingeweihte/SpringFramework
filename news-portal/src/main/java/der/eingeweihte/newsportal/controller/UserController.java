@@ -57,7 +57,7 @@ public class UserController
         return ResponseEntity.ok(responseDto);
     }
 
-    @GetMapping(path = "list", produces = { "application/hal+json" })
+    @GetMapping(path = "/list", produces = { "application/hal+json" })
     public ResponseEntity<GetUsersResponse> getUsers(
         @RequestParam(defaultValue = "1") int page,
         @RequestParam(defaultValue = "50") int size,

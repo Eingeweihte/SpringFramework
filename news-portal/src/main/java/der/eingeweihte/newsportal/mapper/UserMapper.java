@@ -8,17 +8,15 @@ import org.mapstruct.NullValueCheckStrategy;
 import org.mapstruct.NullValuePropertyMappingStrategy;
 import org.springframework.stereotype.Component;
 
-@Component
 @Mapper(
     componentModel = "spring",
     nullValueCheckStrategy = NullValueCheckStrategy.ALWAYS,
     nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE
 )
+@Component
 public interface UserMapper
 {
     UserEntity toEntity(CreateOrSignInUserRequest createUserRequest);
-
-    UserEntity toEntity(UserEntity createUserRequest);
 
     SignInUserResponse toSignInUserResponse(UserEntity userEntity);
 }

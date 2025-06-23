@@ -52,10 +52,7 @@ public class GlobalControllerAdvice
     }
 
     @ExceptionHandler(exception = { EntityNotFoundException.class })
-    public ResponseEntity<ErrorResponse> handleNotFoundExceptions(
-        Exception ex,
-        HttpServletRequest request
-    )
+    public ResponseEntity<ErrorResponse> handleNotFoundExceptions(Exception ex, HttpServletRequest request)
     {
         return getErrorResponse(NOT_FOUND, ex.getMessage(), request);
     }

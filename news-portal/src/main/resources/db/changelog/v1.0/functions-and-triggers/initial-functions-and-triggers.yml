@@ -24,6 +24,7 @@ databaseChangeLog:
             dbms: postgresql
             path: remove_old_tokens-trigger.sql
             relativeToChangelogFile: true
+
       rollback:
         - sqlFile:
             dbms: postgresql
