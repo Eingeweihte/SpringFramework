@@ -29,7 +29,7 @@ public class CategoryEntity
     @Column(name = "id", insertable = false, updatable = false, nullable = false)
     UUID id;
 
-    @Column(name = "category", length = 20, nullable = false)
+    @Column(name = "category", length = 20, nullable = false, unique = true)
     String category;
 
     @OneToMany(mappedBy = "category")

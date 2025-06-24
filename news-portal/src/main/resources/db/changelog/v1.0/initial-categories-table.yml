@@ -19,6 +19,7 @@ databaseChangeLog:
                   type: VARCHAR(20)
                   constraints:
                     nullable: false
+                    unique: true
       rollback:
         - dropTable:
             tableName: categories
