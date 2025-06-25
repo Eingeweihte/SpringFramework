@@ -39,8 +39,8 @@ public class UserController
     {
         var responseDto = userService.createUser(createUserReq);
         var uri = URI.create(
-            responseDto.getLinks("self")
-                .getFirst()
+            responseDto.getLink("self")
+                .orElseThrow()
                 .getHref()
         );
 
