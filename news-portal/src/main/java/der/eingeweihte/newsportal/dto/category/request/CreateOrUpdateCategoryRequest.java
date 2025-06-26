@@ -11,7 +11,7 @@ import lombok.experimental.FieldDefaults;
 @NoArgsConstructor
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class CudCategoryRequest
+public class CreateOrUpdateCategoryRequest
 {
     @CategoryName
     String category;

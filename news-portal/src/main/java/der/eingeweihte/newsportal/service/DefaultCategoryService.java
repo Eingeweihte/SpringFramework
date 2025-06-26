@@ -1,7 +1,7 @@
 package der.eingeweihte.newsportal.service;
 
 import der.eingeweihte.newsportal.controller.CategoryController;
-import der.eingeweihte.newsportal.dto.category.request.CudCategoryRequest;
+import der.eingeweihte.newsportal.dto.category.request.CreateOrUpdateCategoryRequest;
 import der.eingeweihte.newsportal.dto.category.response.GetCategoriesResponse;
 import der.eingeweihte.newsportal.dto.category.response.GetCategoryResponse;
 import der.eingeweihte.newsportal.exception.EntityNotFoundException;
@@ -27,7 +27,7 @@ public class DefaultCategoryService implements CategoryService
     CategoryMapper categoryMapper;
 
     @Override
-    public GetCategoryResponse createCategory(CudCategoryRequest requestDto)
+    public GetCategoryResponse createCategory(CreateOrUpdateCategoryRequest requestDto)
     {
         var categoryEntity = categoryMapper.toEntity(requestDto);
         var persistCategoryEntity = categoryRepository.save(categoryEntity);
@@ -64,7 +64,7 @@ public class DefaultCategoryService implements CategoryService
     }
 
     @Override
-    public void updateCategory(String id, CudCategoryRequest requestDto) throws EntityNotFoundException
+    public void updateCategory(String id, CreateOrUpdateCategoryRequest requestDto) throws EntityNotFoundException
     {
         var uuid = UUID.fromString(id);
         var persistCategoryEntity = categoryRepository.findById(uuid)

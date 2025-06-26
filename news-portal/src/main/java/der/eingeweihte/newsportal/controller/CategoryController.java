@@ -1,6 +1,6 @@
 package der.eingeweihte.newsportal.controller;
 
-import der.eingeweihte.newsportal.dto.category.request.CudCategoryRequest;
+import der.eingeweihte.newsportal.dto.category.request.CreateOrUpdateCategoryRequest;
 import der.eingeweihte.newsportal.dto.category.response.GetCategoriesResponse;
 import der.eingeweihte.newsportal.dto.category.response.GetCategoryResponse;
 import der.eingeweihte.newsportal.service.CategoryService;
@@ -29,7 +29,7 @@ public class CategoryController
 
     @PostMapping(path = "/new", produces = { "application/hal+json" })
     public ResponseEntity<GetCategoryResponse> createCategory(
-        @RequestBody @Validated CudCategoryRequest requestDto
+        @RequestBody @Validated CreateOrUpdateCategoryRequest requestDto
     )
     {
         var responseDto = categoryService.createCategory(requestDto);
@@ -64,7 +64,7 @@ public class CategoryController
     @PutMapping
     public ResponseEntity<?> updateCategory(
         @RequestParam @EntityId String id,
-        @RequestBody @Validated CudCategoryRequest requestDto
+        @RequestBody @Validated CreateOrUpdateCategoryRequest requestDto
     )
     {
         categoryService.updateCategory(id, requestDto);

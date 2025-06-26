@@ -1,6 +1,6 @@
 package der.eingeweihte.newsportal.mapper;
 
-import der.eingeweihte.newsportal.dto.category.request.CudCategoryRequest;
+import der.eingeweihte.newsportal.dto.category.request.CreateOrUpdateCategoryRequest;
 import der.eingeweihte.newsportal.dto.category.response.GetCategoryResponse;
 import der.eingeweihte.newsportal.entity.CategoryEntity;
 import org.mapstruct.Mapper;
@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
 @Component
 public interface CategoryMapper
 {
-    CategoryEntity toEntity(CudCategoryRequest cudCategoryRequest);
+    CategoryEntity toEntity(CreateOrUpdateCategoryRequest request);
 
     @Mapping(source = "category", target = "name")
     GetCategoryResponse toResponse(CategoryEntity categoryEntity);
