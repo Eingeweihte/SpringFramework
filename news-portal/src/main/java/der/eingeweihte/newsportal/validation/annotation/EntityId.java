@@ -13,7 +13,7 @@ import java.lang.annotation.Target;
 
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
-@Target(ElementType.PARAMETER)
+@Target({ ElementType.FIELD, ElementType.PARAMETER })
 @Constraint(validatedBy = { })
 @NotNull(message = "Attribute 'id' must be specified")
 @Pattern(
