@@ -73,7 +73,7 @@ public class CommentController
         return ResponseEntity.ok(responseDto);
     }
 
-    @PutMapping(produces = { "application/hal+json" })
+    @PutMapping
     public ResponseEntity<?> updateComment(
         @RequestParam @EntityId String id,
         @RequestBody UpdateCommentRequest requestDto
@@ -83,7 +83,7 @@ public class CommentController
         return ResponseEntity.noContent().build();
     }
 
-    @DeleteMapping(produces = { "application/hal+json" })
+    @DeleteMapping
     public ResponseEntity<?> deleteComment(
         @RequestParam @EntityId String id,
         @RequestBody WithAuthTokenRequest requestDto
