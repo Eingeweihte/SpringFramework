@@ -2,7 +2,6 @@ package der.eingeweihte.newsportal.repository;
 
 import der.eingeweihte.newsportal.dto.user.response.GetUserResponse;
 import der.eingeweihte.newsportal.entity.UserEntity;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -55,5 +54,5 @@ public interface UserRepository extends JpaRepository<UserEntity, UUID>
         LEFT JOIN CommentEntity AS c ON c.author.id = u.id
         GROUP BY u.id
     """)
-    Page<GetUserResponse> findAllUsersAsResponse(Pageable pageable);
+    List<GetUserResponse> findAllUsersAsResponse(Pageable pageable);
 }

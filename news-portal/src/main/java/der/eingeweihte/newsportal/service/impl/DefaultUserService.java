@@ -78,7 +78,7 @@ public class DefaultUserService implements UserService  // TODO: Transactions
         );
 
         return addLinks(
-            new GetUsersResponse(responsePage.getContent()),
+            new GetUsersResponse(responsePage),
             page, size, sortBy, withAuthTokenReq
         );
     }
