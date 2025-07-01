@@ -1,4 +1,4 @@
-package der.eingeweihte.newsportal.service;
+package der.eingeweihte.newsportal.service.impl;
 
 import der.eingeweihte.newsportal.controller.CommentController;
 import der.eingeweihte.newsportal.dto.comment.request.CreateCommentRequest;
@@ -12,6 +12,7 @@ import der.eingeweihte.newsportal.repository.CommentRepository;
 import der.eingeweihte.newsportal.repository.NewsRepository;
 import der.eingeweihte.newsportal.repository.UserAuthTokenRepository;
 import der.eingeweihte.newsportal.repository.UserRepository;
+import der.eingeweihte.newsportal.service.CommentService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

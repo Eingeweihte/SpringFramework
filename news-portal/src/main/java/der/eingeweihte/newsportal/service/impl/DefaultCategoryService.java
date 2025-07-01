@@ -1,4 +1,4 @@
-package der.eingeweihte.newsportal.service;
+package der.eingeweihte.newsportal.service.impl;
 
 import der.eingeweihte.newsportal.controller.CategoryController;
 import der.eingeweihte.newsportal.dto.category.request.CreateOrUpdateCategoryRequest;
@@ -7,6 +7,7 @@ import der.eingeweihte.newsportal.dto.category.response.GetCategoryResponse;
 import der.eingeweihte.newsportal.exception.EntityNotFoundException;
 import der.eingeweihte.newsportal.mapper.CategoryMapper;
 import der.eingeweihte.newsportal.repository.CategoryRepository;
+import der.eingeweihte.newsportal.service.CategoryService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

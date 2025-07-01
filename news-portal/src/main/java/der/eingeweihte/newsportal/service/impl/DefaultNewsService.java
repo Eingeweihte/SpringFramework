@@ -1,4 +1,4 @@
-package der.eingeweihte.newsportal.service;
+package der.eingeweihte.newsportal.service.impl;
 
 import der.eingeweihte.newsportal.controller.CommentController;
 import der.eingeweihte.newsportal.controller.NewsController;
@@ -12,6 +12,7 @@ import der.eingeweihte.newsportal.entity.NewsEntity;
 import der.eingeweihte.newsportal.exception.EntityNotFoundException;
 import der.eingeweihte.newsportal.mapper.NewsMapper;
 import der.eingeweihte.newsportal.repository.NewsRepository;
+import der.eingeweihte.newsportal.service.NewsService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

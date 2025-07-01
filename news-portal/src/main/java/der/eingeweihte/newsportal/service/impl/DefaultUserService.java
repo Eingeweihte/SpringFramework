@@ -1,4 +1,4 @@
-package der.eingeweihte.newsportal.service;
+package der.eingeweihte.newsportal.service.impl;
 
 import at.favre.lib.crypto.bcrypt.BCrypt;
 import der.eingeweihte.newsportal.aspect.annotation.Authenticate;
@@ -16,6 +16,7 @@ import der.eingeweihte.newsportal.exception.EntityNotFoundException;
 import der.eingeweihte.newsportal.mapper.UserMapper;
 import der.eingeweihte.newsportal.repository.UserAuthTokenRepository;
 import der.eingeweihte.newsportal.repository.UserRepository;
+import der.eingeweihte.newsportal.service.UserService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
