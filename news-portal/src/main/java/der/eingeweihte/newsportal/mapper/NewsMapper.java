@@ -110,7 +110,7 @@ public abstract class NewsMapper
     @Mapping(target = "comments", expression = "java(newsEntity.getComments().size())")
     public abstract GetNewsPostAsListResponse toAsListResponse(NewsEntity newsEntity);
 
-    public GetNewsListResponse toNewsList(List<NewsEntity> newsEntities)
+    public GetNewsListResponse toNewsListResponse(List<NewsEntity> newsEntities)
     {
         return new GetNewsListResponse(
             newsEntities.stream()

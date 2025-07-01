@@ -79,7 +79,7 @@ public class DefaultNewsService implements NewsService
                 Sort.by(desc("lastModificationDate"))
             )
         );
-        var responseDto = newsMapper.toNewsList(persistNews);
+        var responseDto = newsMapper.toNewsListResponse(persistNews);
 
         return addLinks(responseDto, page, size, category, author);
     }
