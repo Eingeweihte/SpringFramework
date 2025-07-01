@@ -12,7 +12,7 @@ abstract class AbstractNullableStringValidator
 
     public boolean isValid(String value, ConstraintValidatorContext context)
     {
-        if (value == null)
+        if (value == null || value.isBlank())
         {
             if (!nullable)
             {
