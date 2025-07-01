@@ -60,27 +60,6 @@ public abstract class NewsMapper
         );
     }
 
-    public NewsEntity toEntity(UpdateNewsRequest requestDto) throws EntityNotFoundException
-    {
-        var persistCategory = categoryRepository.findByCategory(requestDto.getCategory())
-                                  .orElseThrow(() -> getDefMessageENFException("Category", requestDto.getCategory()));
-
-        var userId = UUID.fromString(requestDto.getAuthorAuthToken());
-        var persistUser = userAuthTokenRepository.findById(userId)
-                              .orElseThrow(
-                                  () -> getDefMessageENFException("User token", requestDto.getAuthorAuthToken())
-                              )
-                              .getUser();
-
-        return new NewsEntity(
-            persistCategory,
-            requestDto.getHeader(),
-            requestDto.getBody(),
-            persistUser,
-            List.of()
-        );
-    }
-
     public NewsEntity toUpdatableEntity(String id, UpdateNewsRequest requestDto) throws EntityNotFoundException
     {
         var uuid = UUID.fromString(id);
@@ -142,7 +121,7 @@ public abstract class NewsMapper
     }
 
     @Autowired
-    public void setProps(
+    private void setProps(
         CategoryRepository categoryRepository,
         UserAuthTokenRepository userAuthTokenRepository,
         NewsRepository newsRepository,
