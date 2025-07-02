@@ -38,8 +38,25 @@ public abstract class NewsMapper
     NewsRepository newsRepository;
     CommentMapper commentMapper;
 
+    @Autowired
+    private void setProps(
+        CategoryRepository categoryRepository,
+        UserAuthTokenRepository userAuthTokenRepository,
+        NewsRepository newsRepository,
+        CommentMapper commentMapper
+    )
+    {
+        this.categoryRepository = categoryRepository;
+        this.userAuthTokenRepository = userAuthTokenRepository;
+        this.newsRepository = newsRepository;
+        this.commentMapper = commentMapper;
+    }
+
     public NewsEntity toEntity(CreateNewsRequest requestDto) throws EntityNotFoundException
     {
+        if (requestDto == null)
+            return null;
+
         var persistCategory = categoryRepository.findByCategory(requestDto.getCategory())
                                   .orElseThrow(() -> getDefMessageENFException("Category", requestDto.getCategory()));
 
@@ -61,6 +78,9 @@ public abstract class NewsMapper
 
     public NewsEntity toUpdatableEntity(String id, UpdateNewsRequest requestDto) throws EntityNotFoundException
     {
+        if (id == null || requestDto == null)
+            return null;
+
         var uuid = UUID.fromString(id);
         var persistNews = newsRepository.findById(uuid)
                               .orElseThrow(() -> getDefMessageENFException("News post", id));
@@ -80,6 +100,9 @@ public abstract class NewsMapper
 
     public GetNewsPostResponse toResponse(NewsEntity newsEntity)
     {
+        if (newsEntity == null)
+            return null;
+
         var commentsDto = new GetCommentsResponse(
             newsEntity.getComments()
                 .stream()
@@ -112,25 +135,14 @@ public abstract class NewsMapper
 
     public GetNewsListResponse toNewsListResponse(List<NewsEntity> newsEntities)
     {
+        if (newsEntities == null)
+            return null;
+
         return new GetNewsListResponse(
             newsEntities.stream()
                 .map(this::toAsListResponse)
                 .toList()
         );
-    }
-
-    @Autowired
-    private void setProps(
-        CategoryRepository categoryRepository,
-        UserAuthTokenRepository userAuthTokenRepository,
-        NewsRepository newsRepository,
-        CommentMapper commentMapper
-    )
-    {
-        this.categoryRepository = categoryRepository;
-        this.userAuthTokenRepository = userAuthTokenRepository;
-        this.newsRepository = newsRepository;
-        this.commentMapper = commentMapper;
     }
 
     private EntityNotFoundException getDefMessageENFException(String entity, String id)

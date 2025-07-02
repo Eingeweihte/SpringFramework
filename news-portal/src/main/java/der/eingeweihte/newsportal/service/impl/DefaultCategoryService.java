@@ -32,7 +32,6 @@ public class DefaultCategoryService implements CategoryService
     {
         var categoryEntity = categoryMapper.toEntity(requestDto);
         var persistCategoryEntity = categoryRepository.save(categoryEntity);
-
         var response = categoryMapper.toResponse(persistCategoryEntity);
 
         return addLinks(response);
@@ -52,14 +51,10 @@ public class DefaultCategoryService implements CategoryService
     @Override
     public GetCategoriesResponse getCategories(int page, int pageSize)
     {
-        var responsePage = categoryRepository.getAllByOrderByCategoryDesc(
+        var categoryEntities = categoryRepository.findAllByOrderByCategoryAsc(
             PageRequest.of(page - 1, pageSize)
         );
-        var responseDto = new GetCategoriesResponse(
-            responsePage.stream()
-                .map(categoryMapper::toResponse)
-                .toList()
-        );
+        var responseDto = categoryMapper.toListResponse(categoryEntities);
 
         return addLinks(responseDto, page, pageSize);
     }
@@ -67,12 +62,7 @@ public class DefaultCategoryService implements CategoryService
     @Override
     public void updateCategory(String id, CreateOrUpdateCategoryRequest requestDto) throws EntityNotFoundException
     {
-        var uuid = UUID.fromString(id);
-        var persistCategoryEntity = categoryRepository.findById(uuid)
-                                        .orElseThrow(() -> getDefMessageENFException(id));
-
-        persistCategoryEntity.setCategory(requestDto.getCategory());
-
+        var persistCategoryEntity = categoryMapper.toUpdatableEntity(id, requestDto);
         categoryRepository.save(persistCategoryEntity);
     }
 

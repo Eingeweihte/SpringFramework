@@ -14,5 +14,5 @@ public interface CategoryRepository extends JpaRepository<CategoryEntity, UUID>
 {
     Optional<CategoryEntity> findByCategory(String name);
 
-    List<CategoryEntity> getAllByOrderByCategoryDesc(Pageable pageable);
+    List<CategoryEntity> findAllByOrderByCategoryAsc(Pageable pageable);
 }

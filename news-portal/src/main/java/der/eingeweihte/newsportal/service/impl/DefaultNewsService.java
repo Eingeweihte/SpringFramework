@@ -52,10 +52,7 @@ public class DefaultNewsService implements NewsService
     {
         var uuid = UUID.fromString(id);
         var persistNews = newsRepository.findById(uuid)
-                              .orElseThrow(
-                                  () -> new EntityNotFoundException("News post with id '" + id + "' is not found")
-                              );
-
+                              .orElseThrow(() -> getDefMessageENFException(id));
         var responseDto = newsMapper.toResponse(persistNews);
 
         return addLinks(responseDto);
@@ -95,7 +92,15 @@ public class DefaultNewsService implements NewsService
     public void deleteNewsPost(String id, WithAuthTokenRequest requestDto) throws EntityNotFoundException
     {
         var uuid = UUID.fromString(id);
-        newsRepository.deleteById(uuid);
+        var persistNews = newsRepository.findById(uuid)
+                              .orElseThrow(() -> getDefMessageENFException(requestDto.getAuthorAuthToken()));
+
+        newsRepository.delete(persistNews);
+    }
+
+    private EntityNotFoundException getDefMessageENFException(String id)
+    {
+        return new EntityNotFoundException("News post with id '" + id + "' is not found");
     }
 
     private GetNewsPostResponse addLinks(GetNewsPostResponse responseDto)

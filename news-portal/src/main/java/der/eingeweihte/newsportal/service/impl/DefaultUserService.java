@@ -27,6 +27,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.UUID;
 
+import static org.springframework.data.domain.Sort.Order.asc;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
@@ -43,15 +44,11 @@ public class DefaultUserService implements UserService  // TODO: Transactions
     public SignInUserResponse createUser(CreateOrSignInUserRequest createUserReq)
     {
         var userEntity = userMapper.toEntity(createUserReq);
-        userEntity.setPasswordHash(getPasswordHash(createUserReq.getPassword()));
-
         var persistUserEntity = userRepository.save(userEntity);
         var persistToken = userAuthTokenRepository.save(new UserAuthTokenEntity(persistUserEntity));
+        var responseDto = userMapper.toSignInUserResponse(persistUserEntity, persistToken);
 
-        var response = userMapper.toSignInUserResponse(persistUserEntity);
-        response.setAuthToken(persistToken.getToken().toString());
-
-        return addLinks(response);
+        return addLinks(responseDto);
     }
 
     @Override
@@ -73,7 +70,7 @@ public class DefaultUserService implements UserService  // TODO: Transactions
             PageRequest.of(
                 page - 1,
                 size,
-                Sort.by(Sort.Order.asc(sortBy))
+                Sort.by(asc(sortBy))
             )
         );
 
@@ -102,11 +99,8 @@ public class DefaultUserService implements UserService  // TODO: Transactions
                                     )
                                     .findFirst()
                                     .orElseThrow(() -> new EntityNotFoundException("User is not found"));
-
         var persistToken = userAuthTokenRepository.save(new UserAuthTokenEntity(persistUserEntity));
-
-        var response = userMapper.toSignInUserResponse(persistUserEntity);
-        response.setAuthToken(persistToken.getToken().toString());
+        var response = userMapper.toSignInUserResponse(persistUserEntity, persistToken);
 
         return addLinks(response);
     }
@@ -115,20 +109,8 @@ public class DefaultUserService implements UserService  // TODO: Transactions
     @Authenticate
     public void updateUser(String id, UpdateUserRequest updateUserReq) throws EntityNotFoundException
     {
-        var uuid = UUID.fromString(id);
-        var userEntity = userRepository.findById(uuid)
-                             .orElseThrow(() -> getDefMessageENFException(id));
-
-        if (updateUserReq.getEmail() != null)
-            userEntity.setEmail(updateUserReq.getEmail());
-
-        if (updateUserReq.getUsername() != null)
-            userEntity.setUsername(updateUserReq.getUsername());
-
-        if (updateUserReq.getPassword() != null)
-            userEntity.setPasswordHash(getPasswordHash(updateUserReq.getPassword()));
-
-        userRepository.save(userEntity);
+        var persistUser = userMapper.toUpdatableEntity(id, updateUserReq);
+        userRepository.save(persistUser);
     }
 
     @Override
@@ -147,12 +129,6 @@ public class DefaultUserService implements UserService  // TODO: Transactions
         return new EntityNotFoundException("User with id '" + id + "' is not found");
     }
 
-    private String getPasswordHash(String password)
-    {
-        return BCrypt.withDefaults()
-                   .hashToString(6, password.toCharArray());
-    }
-
     private boolean verifyPassword(String password, String hashedPassword)
     {
         return BCrypt.verifyer()
@@ -160,6 +136,7 @@ public class DefaultUserService implements UserService  // TODO: Transactions
                    .verified;
     }
 
+    // TODO: Nullify request body DTOs
     private GetUserResponse addLinks(GetUserResponse responseDto, String id, WithAuthTokenRequest withAuthTokenReq)
     {
         var method = methodOn(UserController.class)

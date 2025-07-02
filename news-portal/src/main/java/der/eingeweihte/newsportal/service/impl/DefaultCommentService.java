@@ -10,7 +10,6 @@ import der.eingeweihte.newsportal.exception.EntityNotFoundException;
 import der.eingeweihte.newsportal.mapper.CommentMapper;
 import der.eingeweihte.newsportal.repository.CommentRepository;
 import der.eingeweihte.newsportal.repository.NewsRepository;
-import der.eingeweihte.newsportal.repository.UserAuthTokenRepository;
 import der.eingeweihte.newsportal.repository.UserRepository;
 import der.eingeweihte.newsportal.service.CommentService;
 import lombok.AccessLevel;
@@ -32,28 +31,13 @@ public class DefaultCommentService implements CommentService  // TODO: Verify au
     CommentRepository commentRepository;
     NewsRepository newsRepository;
     UserRepository userRepository;
-    UserAuthTokenRepository userAuthTokenRepository;
     CommentMapper commentMapper;
 
     @Override
     public GetCommentResponse createComment(CreateCommentRequest requestDto) throws EntityNotFoundException
     {
-        var postId = UUID.fromString(requestDto.getPostId());
-        var persistPost = newsRepository.findById(postId)
-                              .orElseThrow(() -> getDefMessageENFException("News post", requestDto.getPostId()));
-
-        var authorAuthToken = UUID.fromString(requestDto.getAuthorAuthToken());
-        var persistUser = userAuthTokenRepository.findById(authorAuthToken)
-                              .orElseThrow(
-                                  () -> getDefMessageENFException("Auth token", requestDto.getAuthorAuthToken())
-                              )
-                              .getUser();
-
         var commentEntity = commentMapper.toEntity(requestDto);
-        commentEntity.setNewsPost(persistPost);
-        commentEntity.setAuthor(persistUser);
         var persistComment = commentRepository.save(commentEntity);
-
         var responseDto = commentMapper.toResponse(persistComment);
 
         return addLinks(responseDto);
@@ -65,26 +49,18 @@ public class DefaultCommentService implements CommentService  // TODO: Verify au
         var uuid = UUID.fromString(id);
         var persistComment = commentRepository.findById(uuid)
                                  .orElseThrow(() -> getDefMessageENFException("Comment", id));
-
         var responseDto = commentMapper.toResponse(persistComment);
 
         return addLinks(responseDto);
     }
 
-    @Override
+    @Override  // TODO: To criteria search
     public GetCommentsResponse getPostComments(String postId) throws EntityNotFoundException
     {
         var postUuid = UUID.fromString(postId);
         var persistPost = newsRepository.findById(postUuid)
                               .orElseThrow(() -> getDefMessageENFException("Post", postId));
-
-        var responseDto = new GetCommentsResponse(
-            persistPost.getComments()
-                .stream()
-                .map(commentMapper::toResponse)
-                .sorted()
-                .toList()
-        );
+        var responseDto = commentMapper.toListResponse(persistPost);
 
         return addLinksOnPost(responseDto, postId);
     }
@@ -95,14 +71,7 @@ public class DefaultCommentService implements CommentService  // TODO: Verify au
         var userUuid = UUID.fromString(userId);
         var persistUser = userRepository.findById(userUuid)
                               .orElseThrow(() -> getDefMessageENFException("User", userId));
-
-        var responseDto = new GetCommentsResponse(
-            persistUser.getComments()
-                .stream()
-                .map(commentMapper::toResponse)
-                .sorted()
-                .toList()
-        );
+        var responseDto = commentMapper.toListResponse(persistUser);
 
         return addLinksOnUser(responseDto, userId, page, size);
     }
@@ -110,11 +79,7 @@ public class DefaultCommentService implements CommentService  // TODO: Verify au
     @Override
     public void updateComment(String id, UpdateCommentRequest requestDto) throws EntityNotFoundException
     {
-        var uuid = UUID.fromString(id);
-        var persistComment = commentRepository.findById(uuid)
-                                 .orElseThrow(() -> getDefMessageENFException("Comment", id));
-
-        persistComment.setText(requestDto.getText());
+        var persistComment = commentMapper.toUpdatableEntity(id, requestDto);
         commentRepository.save(persistComment);
     }
 
