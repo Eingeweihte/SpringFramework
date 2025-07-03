@@ -6,20 +6,24 @@ import der.eingeweihte.newsportal.dto.comment.request.UpdateCommentRequest;
 import der.eingeweihte.newsportal.dto.comment.request.WithAuthTokenRequest;
 import der.eingeweihte.newsportal.dto.comment.response.GetCommentResponse;
 import der.eingeweihte.newsportal.dto.comment.response.GetCommentsResponse;
+import der.eingeweihte.newsportal.entity.CommentEntity;
 import der.eingeweihte.newsportal.exception.EntityNotFoundException;
 import der.eingeweihte.newsportal.mapper.CommentMapper;
 import der.eingeweihte.newsportal.repository.CommentRepository;
-import der.eingeweihte.newsportal.repository.NewsRepository;
-import der.eingeweihte.newsportal.repository.UserRepository;
 import der.eingeweihte.newsportal.service.CommentService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.springframework.http.ResponseEntity;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;
 
+import static der.eingeweihte.newsportal.specification.CommentSpecification.hasBelongToPost;
+import static der.eingeweihte.newsportal.specification.CommentSpecification.hasBelongToUser;
+import static org.springframework.data.domain.Sort.Order.desc;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
@@ -29,8 +33,6 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 public class DefaultCommentService implements CommentService  // TODO: Verify auth tokens
 {
     CommentRepository commentRepository;
-    NewsRepository newsRepository;
-    UserRepository userRepository;
     CommentMapper commentMapper;
 
     @Override
@@ -48,32 +50,33 @@ public class DefaultCommentService implements CommentService  // TODO: Verify au
     {
         var uuid = UUID.fromString(id);
         var persistComment = commentRepository.findById(uuid)
-                                 .orElseThrow(() -> getDefMessageENFException("Comment", id));
+                                 .orElseThrow(() -> getDefMessageENFException(id));
         var responseDto = commentMapper.toResponse(persistComment);
 
         return addLinks(responseDto);
     }
 
-    @Override  // TODO: To criteria search
-    public GetCommentsResponse getPostComments(String postId) throws EntityNotFoundException
-    {
-        var postUuid = UUID.fromString(postId);
-        var persistPost = newsRepository.findById(postUuid)
-                              .orElseThrow(() -> getDefMessageENFException("Post", postId));
-        var responseDto = commentMapper.toListResponse(persistPost);
-
-        return addLinksOnPost(responseDto, postId);
-    }
-
     @Override
-    public GetCommentsResponse getUserComments(String userId, int page, int size) throws EntityNotFoundException
+    public GetCommentsResponse getComments(String postId, String userId, int page, int size)
+        throws EntityNotFoundException
     {
-        var userUuid = UUID.fromString(userId);
-        var persistUser = userRepository.findById(userUuid)
-                              .orElseThrow(() -> getDefMessageENFException("User", userId));
-        var responseDto = commentMapper.toListResponse(persistUser);
+        Specification<CommentEntity> specification = Specification.where(null);
+        if (postId != null)
+            specification = specification.and(hasBelongToPost(postId));
+        if (userId != null)
+            specification = specification.and(hasBelongToUser(userId));
 
-        return addLinksOnUser(responseDto, userId, page, size);
+        var persistComment = commentRepository.findAll(
+            specification,
+            PageRequest.of(
+                page - 1,
+                size,
+                Sort.by(desc("creationDate"))
+            )
+        );
+        var responseDto = commentMapper.toListResponse(persistComment);
+
+        return addLinks(responseDto, postId, userId, page, size);
     }
 
     @Override
@@ -88,14 +91,14 @@ public class DefaultCommentService implements CommentService  // TODO: Verify au
     {
         var uuid = UUID.fromString(id);
         var persistComment = commentRepository.findById(uuid)
-                                 .orElseThrow(() -> getDefMessageENFException("Comment", id));
+                                 .orElseThrow(() -> getDefMessageENFException(id));
 
         commentRepository.delete(persistComment);
     }
 
-    private EntityNotFoundException getDefMessageENFException(String entity, String id)
+    private EntityNotFoundException getDefMessageENFException(String id)
     {
-        return new EntityNotFoundException(entity + " with id '" + id + "' is not found");
+        return new EntityNotFoundException("Comment with id '" + id + "' is not found");
     }
 
     private GetCommentResponse addLinks(GetCommentResponse responseDto)
@@ -108,8 +111,13 @@ public class DefaultCommentService implements CommentService  // TODO: Verify au
         return responseDto;
     }
 
-    private GetCommentsResponse addLinks(GetCommentsResponse responseDto, ResponseEntity<GetCommentsResponse> method)
+    private GetCommentsResponse addLinks(
+        GetCommentsResponse responseDto, String postId, String userId, int page, int size
+    )
     {
+        var method = methodOn(CommentController.class)
+                         .getComments(postId, userId, page, size);
+
         for (final var category : responseDto.getComments())
             addLinks(category);
 
@@ -117,21 +125,5 @@ public class DefaultCommentService implements CommentService  // TODO: Verify au
         responseDto.add(link);
 
         return responseDto;
-    }
-
-    private GetCommentsResponse addLinksOnPost(GetCommentsResponse responseDto, String postId)
-    {
-        var method = methodOn(CommentController.class)
-                         .getPostComments(postId);
-
-        return addLinks(responseDto, method);
-    }
-
-    private GetCommentsResponse addLinksOnUser(GetCommentsResponse responseDto, String userId, int page, int size)
-    {
-        var method = methodOn(CommentController.class)
-                         .getUserComments(userId, page, size);
-
-        return addLinks(responseDto, method);
     }
 }

@@ -53,23 +53,15 @@ public class CommentController
         return ResponseEntity.ok(responseDto);
     }
 
-    @GetMapping(path = "/post", produces = { "application/hal+json" })
-    public ResponseEntity<GetCommentsResponse> getPostComments(
-        @RequestParam @EntityId String postId
-    )
-    {
-        var responseDto = commentService.getPostComments(postId);
-        return ResponseEntity.ok(responseDto);
-    }
-
-    @GetMapping(path = "/user", produces = { "application/hal+json" })
-    public ResponseEntity<GetCommentsResponse> getUserComments(
-        @RequestParam @EntityId String userId,
+    @GetMapping(path = "/list", produces = { "application/hal+json" })
+    public ResponseEntity<GetCommentsResponse> getComments(
+        @RequestParam(required = false) @EntityId String postId,
+        @RequestParam(required = false) @EntityId String userId,
         @RequestParam(defaultValue = "1") int page,
         @RequestParam(defaultValue = "50") int size
     )
     {
-        var responseDto = commentService.getUserComments(userId, page, size);
+        var responseDto = commentService.getComments(postId, userId, page, size);
         return ResponseEntity.ok(responseDto);
     }
 

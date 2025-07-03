@@ -5,8 +5,6 @@ import der.eingeweihte.newsportal.dto.comment.request.UpdateCommentRequest;
 import der.eingeweihte.newsportal.dto.comment.response.GetCommentResponse;
 import der.eingeweihte.newsportal.dto.comment.response.GetCommentsResponse;
 import der.eingeweihte.newsportal.entity.CommentEntity;
-import der.eingeweihte.newsportal.entity.NewsEntity;
-import der.eingeweihte.newsportal.entity.UserEntity;
 import der.eingeweihte.newsportal.exception.EntityNotFoundException;
 import der.eingeweihte.newsportal.repository.CommentRepository;
 import der.eingeweihte.newsportal.repository.NewsRepository;
@@ -21,6 +19,7 @@ import org.mapstruct.NullValuePropertyMappingStrategy;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.UUID;
 
 @Mapper(
@@ -87,28 +86,13 @@ public abstract class CommentMapper
     @Mapping(source = "lastModificationDate", target = "updatedAt", defaultValue = "none")
     public abstract GetCommentResponse toResponse(CommentEntity commentEntity);
 
-    public GetCommentsResponse toListResponse(NewsEntity newsEntity)
+    public GetCommentsResponse toListResponse(List<CommentEntity> commentList)
     {
-        if (newsEntity == null)
+        if (commentList == null)
             return null;
 
         return new GetCommentsResponse(
-            newsEntity.getComments()
-                .stream()
-                .map(this::toResponse)
-                .sorted()
-                .toList()
-        );
-    }
-
-    public GetCommentsResponse toListResponse(UserEntity userEntity)
-    {
-        if (userEntity == null)
-            return null;
-
-        return new GetCommentsResponse(
-            userEntity.getComments()
-                .stream()
+            commentList.stream()
                 .map(this::toResponse)
                 .sorted()
                 .toList()

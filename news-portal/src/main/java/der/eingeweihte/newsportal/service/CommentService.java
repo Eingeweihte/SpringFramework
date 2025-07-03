@@ -13,9 +13,7 @@ public interface CommentService
 
     GetCommentResponse getComment(String id) throws EntityNotFoundException;
 
-    GetCommentsResponse getPostComments(String postId) throws EntityNotFoundException;
-
-    GetCommentsResponse getUserComments(String userId, int page, int size) throws EntityNotFoundException;
+    GetCommentsResponse getComments(String postId, String userId, int page, int size) throws EntityNotFoundException;
 
     void updateComment(String id, UpdateCommentRequest requestDto) throws EntityNotFoundException;
 
