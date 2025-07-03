@@ -59,7 +59,7 @@ public class DefaultUserService implements UserService  // TODO: Transactions
         var responseDto = userRepository.findUserByIdAsResponse(uuid)
                               .orElseThrow(() -> getDefMessageENFException(id));
 
-        return addLinks(responseDto, id, withAuthTokenReq);
+        return addLinks(responseDto, id);
     }
 
     @Override
@@ -75,8 +75,7 @@ public class DefaultUserService implements UserService  // TODO: Transactions
         );
 
         return addLinks(
-            new GetUsersResponse(responsePage),
-            page, size, sortBy, withAuthTokenReq
+            new GetUsersResponse(responsePage), page, size, sortBy
         );
     }
 
@@ -136,36 +135,23 @@ public class DefaultUserService implements UserService  // TODO: Transactions
                    .verified;
     }
 
-    // TODO: Nullify request body DTOs
-    private GetUserResponse addLinks(GetUserResponse responseDto, String id, WithAuthTokenRequest withAuthTokenReq)
+    private GetUserResponse addLinks(GetUserResponse responseDto, String id)
     {
         var method = methodOn(UserController.class)
-                         .getUser(id, withAuthTokenReq);
+                         .getUser(id, null);
         var link = linkTo(method).withSelfRel();
         responseDto.add(link);
 
         return responseDto;
     }
 
-    private GetUsersResponse addLinks(
-        GetUsersResponse responseDto,
-        int page,
-        int size,
-        String sortBy,
-        WithAuthTokenRequest withAuthTokenReq
-    )
+    private GetUsersResponse addLinks(GetUsersResponse responseDto, int page, int size, String sortBy)
     {
         for (final var elem : responseDto.getUsers())
-        {
-            addLinks(
-                elem,
-                elem.getId(),
-                withAuthTokenReq
-            );
-        }
+            addLinks(elem, elem.getId());
 
         var method = methodOn(UserController.class)
-                         .getUsers(page, size, sortBy, withAuthTokenReq);
+                         .getUsers(page, size, sortBy, null);
         var link = linkTo(method).withSelfRel();
         responseDto.add(link);
 
