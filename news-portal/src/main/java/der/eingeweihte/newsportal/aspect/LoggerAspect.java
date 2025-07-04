@@ -17,10 +17,16 @@ import java.util.stream.Collectors;
 @Aspect
 @Component
 @Slf4j
-public class RequestLoggerAspect
+public class LoggerAspect
 {
     @Pointcut("execution(public * der.eingeweihte.newsportal.controller.*Controller.*(..))")
     public void logRequestPointcut() { }
+
+    @Pointcut("within(der.eingeweihte.newsportal.service..*)")
+    public void logServicePointcut() { }
+
+    @Pointcut("within(der.eingeweihte.newsportal.mapper..*)")
+    public void logMapperPointcut() { }
 
     @Before("logRequestPointcut()")
     public void logRequestAdvice(JoinPoint joinPoint)
@@ -40,6 +46,20 @@ public class RequestLoggerAspect
             joinPoint.getTarget().getClass().getSimpleName(),
             joinPoint.getSignature().getName(),
             formatRequestParameters(request.getParameterMap())
+        );
+    }
+
+    @Before("logServicePointcut() || logMapperPointcut()")
+    public void logServiceAdvice(JoinPoint joinPoint)
+    {
+        if (!log.isDebugEnabled())
+            return;
+
+        log.debug(
+            "Call to '{}.{}' with arguments {}",
+            joinPoint.getTarget().getClass().getSimpleName(),
+            joinPoint.getSignature().getName(),
+            Arrays.toString(joinPoint.getArgs())
         );
     }
 
