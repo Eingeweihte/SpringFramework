@@ -58,7 +58,7 @@ public class NewsController
         @RequestParam(defaultValue = "1") int page,
         @RequestParam(defaultValue = "50") int size,
         @RequestParam(required = false) String hasCategory,
-        @RequestParam(required = false) @EntityId String postedBy
+        @RequestParam(required = false) @EntityId(nullable = true) String postedBy
     )
     {
         var responseDto = newsService.getAllNewsPosts(page, size, hasCategory, postedBy);

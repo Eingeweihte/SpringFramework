@@ -1,9 +1,8 @@
 package der.eingeweihte.newsportal.validation.annotation;
 
+import der.eingeweihte.newsportal.validation.validator.EntityIdValidator;
 import jakarta.validation.Constraint;
 import jakarta.validation.Payload;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Pattern;
 
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
@@ -14,17 +13,16 @@ import java.lang.annotation.Target;
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ ElementType.FIELD, ElementType.PARAMETER })
-@Constraint(validatedBy = { })
-@NotNull(message = "Attribute 'id' must be specified")
-@Pattern(
-    regexp = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-    message = "Id is invalid"
-)
+@Constraint(validatedBy = { EntityIdValidator.class })
 public @interface EntityId
 {
-    String message() default "";
+    String message() default "Id is invalid";
+
+    String onNullMessage() default "Attribute 'id' must be specified";
 
     Class<?>[] groups() default { };
 
     Class<? extends Payload>[] payload() default { };
+
+    boolean nullable() default false;
 }

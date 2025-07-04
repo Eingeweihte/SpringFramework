@@ -55,13 +55,13 @@ public class CommentController
 
     @GetMapping(path = "/list", produces = { "application/hal+json" })
     public ResponseEntity<GetCommentsResponse> getComments(
-        @RequestParam(required = false) @EntityId String postId,
-        @RequestParam(required = false) @EntityId String userId,
         @RequestParam(defaultValue = "1") int page,
-        @RequestParam(defaultValue = "50") int size
+        @RequestParam(defaultValue = "50") int size,
+        @RequestParam(required = false) @EntityId(nullable = true) String postId,
+        @RequestParam(required = false) @EntityId(nullable = true) String userId
     )
     {
-        var responseDto = commentService.getComments(postId, userId, page, size);
+        var responseDto = commentService.getComments(page, size, postId, userId);
         return ResponseEntity.ok(responseDto);
     }
 

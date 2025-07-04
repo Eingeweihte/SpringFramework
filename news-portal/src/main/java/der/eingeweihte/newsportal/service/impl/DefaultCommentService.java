@@ -57,7 +57,7 @@ public class DefaultCommentService implements CommentService  // TODO: Verify au
     }
 
     @Override
-    public GetCommentsResponse getComments(String postId, String userId, int page, int size)
+    public GetCommentsResponse getComments(int page, int size, String postId, String userId)
         throws EntityNotFoundException
     {
         Specification<CommentEntity> specification = Specification.where(null);
@@ -76,7 +76,7 @@ public class DefaultCommentService implements CommentService  // TODO: Verify au
         );
         var responseDto = commentMapper.toListResponse(persistComment);
 
-        return addLinks(responseDto, postId, userId, page, size);
+        return addLinks(responseDto, page, size, postId, userId);
     }
 
     @Override
@@ -112,11 +112,11 @@ public class DefaultCommentService implements CommentService  // TODO: Verify au
     }
 
     private GetCommentsResponse addLinks(
-        GetCommentsResponse responseDto, String postId, String userId, int page, int size
+        GetCommentsResponse responseDto, int page, int size, String postId, String userId
     )
     {
         var method = methodOn(CommentController.class)
-                         .getComments(postId, userId, page, size);
+                         .getComments(page, size, postId, userId);
 
         for (final var category : responseDto.getComments())
             addLinks(category);
