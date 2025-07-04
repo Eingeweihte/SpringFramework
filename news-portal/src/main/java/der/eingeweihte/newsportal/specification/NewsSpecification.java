@@ -12,13 +12,13 @@ public class NewsSpecification
     public static Specification<NewsEntity> hasCategory(String category)
     {
         return (root, query, criteriaBuilder) ->
-                   criteriaBuilder.equal(root.join("category").get("category"), category);
+                   criteriaBuilder.equal(root.get("category").get("category"), category);
     }
 
     public static Specification<NewsEntity> postedBy(String authorId)
     {
         var uuid = UUID.fromString(authorId);
         return (root, query, criteriaBuilder) ->
-                   criteriaBuilder.equal(root.join("author").get("id"), uuid);
+                   criteriaBuilder.equal(root.get("author").get("id"), uuid);
     }
 }
