@@ -9,14 +9,14 @@ import java.util.UUID;
 @UtilityClass
 public class CommentSpecification
 {
-    public Specification<CommentEntity> hasBelongToPost(String postId)
+    public static Specification<CommentEntity> hasBelongToPost(String postId)
     {
         var uuid = UUID.fromString(postId);
         return (root, criteriaQuery, criteriaBuilder) ->
                    criteriaBuilder.equal(root.join("newsPost").get("id"), uuid);
     }
 
-    public Specification<CommentEntity> hasBelongToUser(String userId)
+    public static Specification<CommentEntity> hasBelongToUser(String userId)
     {
         var uuid = UUID.fromString(userId);
         return (root, criteriaQuery, criteriaBuilder) ->
