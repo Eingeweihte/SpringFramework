@@ -1,9 +1,9 @@
 package der.eingeweihte.newsportal.service.impl;
 
 import der.eingeweihte.newsportal.controller.CommentController;
+import der.eingeweihte.newsportal.dto.WithAuthTokenRequest;
 import der.eingeweihte.newsportal.dto.comment.request.CreateCommentRequest;
 import der.eingeweihte.newsportal.dto.comment.request.UpdateCommentRequest;
-import der.eingeweihte.newsportal.dto.comment.request.WithAuthTokenRequest;
 import der.eingeweihte.newsportal.dto.comment.response.GetCommentResponse;
 import der.eingeweihte.newsportal.dto.comment.response.GetCommentsResponse;
 import der.eingeweihte.newsportal.entity.CommentEntity;

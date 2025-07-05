@@ -1,8 +1,8 @@
 package der.eingeweihte.newsportal.controller;
 
+import der.eingeweihte.newsportal.dto.WithAuthTokenRequest;
 import der.eingeweihte.newsportal.dto.user.request.CreateOrSignInUserRequest;
 import der.eingeweihte.newsportal.dto.user.request.UpdateUserRequest;
-import der.eingeweihte.newsportal.dto.user.request.WithAuthTokenRequest;
 import der.eingeweihte.newsportal.dto.user.response.GetUserResponse;
 import der.eingeweihte.newsportal.dto.user.response.GetUsersResponse;
 import der.eingeweihte.newsportal.dto.user.response.SignInUserResponse;

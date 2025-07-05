@@ -1,4 +1,4 @@
-package der.eingeweihte.newsportal.dto.comment.request;
+package der.eingeweihte.newsportal.dto;
 
 import der.eingeweihte.newsportal.validation.annotation.AuthToken;
 import lombok.AccessLevel;
@@ -14,5 +14,5 @@ import lombok.experimental.FieldDefaults;
 public class WithAuthTokenRequest
 {
     @AuthToken
-    String authorAuthToken;
+    String authToken;
 }

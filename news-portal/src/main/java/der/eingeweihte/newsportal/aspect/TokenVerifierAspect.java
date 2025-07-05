@@ -1,7 +1,7 @@
 package der.eingeweihte.newsportal.aspect;
 
+import der.eingeweihte.newsportal.dto.WithAuthTokenRequest;
 import der.eingeweihte.newsportal.dto.user.request.UpdateUserRequest;
-import der.eingeweihte.newsportal.dto.user.request.WithAuthTokenRequest;
 import der.eingeweihte.newsportal.exception.AuthenticationException;
 import der.eingeweihte.newsportal.exception.EntityNotFoundException;
 import der.eingeweihte.newsportal.repository.UserAuthTokenRepository;

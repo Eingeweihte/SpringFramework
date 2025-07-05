@@ -2,9 +2,9 @@ package der.eingeweihte.newsportal.service.impl;
 
 import der.eingeweihte.newsportal.controller.CommentController;
 import der.eingeweihte.newsportal.controller.NewsController;
+import der.eingeweihte.newsportal.dto.WithAuthTokenRequest;
 import der.eingeweihte.newsportal.dto.news.request.CreateNewsRequest;
 import der.eingeweihte.newsportal.dto.news.request.UpdateNewsRequest;
-import der.eingeweihte.newsportal.dto.news.request.WithAuthTokenRequest;
 import der.eingeweihte.newsportal.dto.news.response.GetNewsListResponse;
 import der.eingeweihte.newsportal.dto.news.response.GetNewsPostAsListResponse;
 import der.eingeweihte.newsportal.dto.news.response.GetNewsPostResponse;
@@ -93,7 +93,7 @@ public class DefaultNewsService implements NewsService
     {
         var uuid = UUID.fromString(id);
         var persistNews = newsRepository.findById(uuid)
-                              .orElseThrow(() -> getDefMessageENFException(requestDto.getAuthorAuthToken()));
+                              .orElseThrow(() -> getDefMessageENFException(requestDto.getAuthToken()));
 
         newsRepository.delete(persistNews);
     }
