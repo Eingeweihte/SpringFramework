@@ -1,5 +1,6 @@
 package der.eingeweihte.newsportal.service.impl;
 
+import der.eingeweihte.newsportal.aspect.annotation.Authenticate;
 import der.eingeweihte.newsportal.controller.CommentController;
 import der.eingeweihte.newsportal.controller.NewsController;
 import der.eingeweihte.newsportal.dto.WithAuthTokenRequest;
@@ -81,6 +82,7 @@ public class DefaultNewsService implements NewsService
         return addLinks(responseDto, page, size, category, author);
     }
 
+    @Authenticate
     @Override
     public void updateNewsPost(String id, UpdateNewsRequest requestDto) throws EntityNotFoundException
     {
@@ -88,6 +90,7 @@ public class DefaultNewsService implements NewsService
         newsRepository.save(newsEntity);
     }
 
+    @Authenticate
     @Override
     public void deleteNewsPost(String id, WithAuthTokenRequest requestDto) throws EntityNotFoundException
     {

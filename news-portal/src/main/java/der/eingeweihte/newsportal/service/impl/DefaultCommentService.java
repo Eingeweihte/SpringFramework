@@ -1,5 +1,6 @@
 package der.eingeweihte.newsportal.service.impl;
 
+import der.eingeweihte.newsportal.aspect.annotation.Authenticate;
 import der.eingeweihte.newsportal.controller.CommentController;
 import der.eingeweihte.newsportal.dto.WithAuthTokenRequest;
 import der.eingeweihte.newsportal.dto.comment.request.CreateCommentRequest;
@@ -30,7 +31,7 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class DefaultCommentService implements CommentService  // TODO: Verify auth tokens
+public class DefaultCommentService implements CommentService
 {
     CommentRepository commentRepository;
     CommentMapper commentMapper;
@@ -79,6 +80,7 @@ public class DefaultCommentService implements CommentService  // TODO: Verify au
         return addLinks(responseDto, page, size, postId, userId);
     }
 
+    @Authenticate
     @Override
     public void updateComment(String id, UpdateCommentRequest requestDto) throws EntityNotFoundException
     {
@@ -86,6 +88,7 @@ public class DefaultCommentService implements CommentService  // TODO: Verify au
         commentRepository.save(persistComment);
     }
 
+    @Authenticate
     @Override
     public void deleteComment(String id, WithAuthTokenRequest requestDto) throws EntityNotFoundException
     {
