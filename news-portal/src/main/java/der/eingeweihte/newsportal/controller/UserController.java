@@ -135,7 +135,8 @@ public class UserController
 
     @Operation(
         summary = "Get list of all users",
-        description = "Returns pageable result; 'sortBy' parameter must be 'id', 'username', 'email', " +
+        description = "Returns pageable result, 'page' and 'size' params must be greater than 0;" +
+                          "'sortBy' parameter must take values: 'id', 'username', 'email', " +
                           "'newsPostsAmount', 'commentsAmount' or 'registrationSince'"
     )
     @ApiResponses(value = {
@@ -149,7 +150,7 @@ public class UserController
         ),
         @ApiResponse(
             responseCode = "400",
-            description = "The 'sortBy' parameter is not valid",
+            description = "At least one of the requested parameters is not valid",
             content = @Content(
                 mediaType = APPLICATION_JSON_VALUE,
                 schema = @Schema(implementation = ErrorResponse.class)

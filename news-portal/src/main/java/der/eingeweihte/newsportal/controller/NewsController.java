@@ -129,7 +129,8 @@ public class NewsController
 
     @Operation(
         summary = "Get list of all news posts",
-        description = "Returns pageable result"
+        description = "Returns pageable result, 'page' and 'size' params must be greater than 0; " +
+                          "'postedBy' param must be a valid UUID"
     )
     @ApiResponses(value = {
         @ApiResponse(
@@ -138,6 +139,14 @@ public class NewsController
             content = @Content(
                 mediaType = HAL_JSON_VALUE,
                 schema = @Schema(implementation = GetNewsListResponse.class)
+            )
+        ),
+        @ApiResponse(
+            responseCode = "400",
+            description = "At least one of the requested parameters is not valid",
+            content = @Content(
+                mediaType = APPLICATION_JSON_VALUE,
+                schema = @Schema(implementation = ErrorResponse.class)
             )
         )
     })

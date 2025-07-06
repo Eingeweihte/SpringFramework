@@ -126,7 +126,8 @@ public class CommentController
 
     @Operation(
         summary = "Get list of all comments",
-        description = "Returns pageable result"
+        description = "Returns pageable result, 'page' and 'size' params must be greater than 0; " +
+                          "'postId' and 'userId' params must be a valid UUID"
     )
     @ApiResponses(value = {
         @ApiResponse(
@@ -135,6 +136,14 @@ public class CommentController
             content = @Content(
                 mediaType = HAL_JSON_VALUE,
                 schema = @Schema(implementation = GetCommentsResponse.class)
+            )
+        ),
+        @ApiResponse(
+            responseCode = "400",
+            description = "At least one of the requested parameters is not valid",
+            content = @Content(
+                mediaType = APPLICATION_JSON_VALUE,
+                schema = @Schema(implementation = ErrorResponse.class)
             )
         )
     })

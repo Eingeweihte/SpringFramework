@@ -3,6 +3,7 @@ package der.eingeweihte.newsportal.controller;
 import der.eingeweihte.newsportal.dto.category.request.CreateOrUpdateCategoryRequest;
 import der.eingeweihte.newsportal.dto.category.response.GetCategoriesResponse;
 import der.eingeweihte.newsportal.dto.category.response.GetCategoryResponse;
+import der.eingeweihte.newsportal.dto.error.ErrorResponse;
 import der.eingeweihte.newsportal.service.CategoryService;
 import der.eingeweihte.newsportal.validation.annotation.EntityId;
 import der.eingeweihte.newsportal.validation.annotation.PageProp;
@@ -14,7 +15,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -116,7 +116,7 @@ public class CategoryController
 
     @Operation(
         summary = "Get list of all categories",
-        description = "Returns pageable result"
+        description = "Returns pageable result, 'page' and 'size' params must be greater than 0"
     )
     @ApiResponses(value = {
         @ApiResponse(
@@ -125,6 +125,14 @@ public class CategoryController
             content = @Content(
                 mediaType = HAL_JSON_VALUE,
                 schema = @Schema(implementation = GetCategoriesResponse.class)
+            )
+        ),
+        @ApiResponse(
+            responseCode = "400",
+            description = "Pageable properties is not valid",
+            content = @Content(
+                mediaType = APPLICATION_JSON_VALUE,
+                schema = @Schema(implementation = ErrorResponse.class)
             )
         )
     })
