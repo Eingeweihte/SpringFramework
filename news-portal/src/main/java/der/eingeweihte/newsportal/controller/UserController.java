@@ -9,6 +9,7 @@ import der.eingeweihte.newsportal.dto.user.response.GetUsersResponse;
 import der.eingeweihte.newsportal.dto.user.response.SignInUserResponse;
 import der.eingeweihte.newsportal.service.UserService;
 import der.eingeweihte.newsportal.validation.annotation.EntityId;
+import der.eingeweihte.newsportal.validation.annotation.PageProp;
 import der.eingeweihte.newsportal.validation.annotation.UserSignIn;
 import der.eingeweihte.newsportal.validation.annotation.UsersSortCriteria;
 import io.swagger.v3.oas.annotations.Operation;
@@ -149,8 +150,8 @@ public class UserController
     })
     @GetMapping(path = "/list", produces = { HAL_JSON_VALUE, APPLICATION_JSON_VALUE })
     public ResponseEntity<GetUsersResponse> getUsers(
-        @RequestParam(defaultValue = "1") int page,
-        @RequestParam(defaultValue = "50") int size,
+        @RequestParam(defaultValue = "1") @PageProp int page,
+        @RequestParam(defaultValue = "50") @PageProp int size,
         @RequestParam(defaultValue = "username") @UsersSortCriteria String sortBy,
         @RequestBody @Validated WithAuthTokenRequest withAuthTokenReq
     )

@@ -5,6 +5,7 @@ import der.eingeweihte.newsportal.dto.category.response.GetCategoriesResponse;
 import der.eingeweihte.newsportal.dto.category.response.GetCategoryResponse;
 import der.eingeweihte.newsportal.service.CategoryService;
 import der.eingeweihte.newsportal.validation.annotation.EntityId;
+import der.eingeweihte.newsportal.validation.annotation.PageProp;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -129,8 +130,8 @@ public class CategoryController
     })
     @GetMapping(path = "/list", produces = { HAL_JSON_VALUE, APPLICATION_JSON_VALUE })
     public ResponseEntity<GetCategoriesResponse> getCategories(
-        @RequestParam(defaultValue = "1") int page,
-        @RequestParam(defaultValue = "50") int size
+        @RequestParam(defaultValue = "1") @PageProp int page,
+        @RequestParam(defaultValue = "50") @PageProp int size
     )
     {
         var responseDto = categoryService.getCategories(page, size);

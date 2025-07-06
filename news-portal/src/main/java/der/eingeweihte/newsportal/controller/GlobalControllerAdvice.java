@@ -17,7 +17,7 @@ import static org.springframework.http.HttpStatus.NOT_FOUND;
 import static org.springframework.http.HttpStatus.UNAUTHORIZED;
 
 @ControllerAdvice
-public class GlobalControllerAdvice  // TODO: Handle IllegalArgumentException from PageRequest::of
+public class GlobalControllerAdvice
 {
     @ExceptionHandler(exception = { MethodArgumentNotValidException.class })
     public ResponseEntity<ErrorResponse> handleMethodArgumentNotValidException(

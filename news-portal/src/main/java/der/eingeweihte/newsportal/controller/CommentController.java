@@ -8,6 +8,7 @@ import der.eingeweihte.newsportal.dto.comment.response.GetCommentsResponse;
 import der.eingeweihte.newsportal.dto.error.ErrorResponse;
 import der.eingeweihte.newsportal.service.CommentService;
 import der.eingeweihte.newsportal.validation.annotation.EntityId;
+import der.eingeweihte.newsportal.validation.annotation.PageProp;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -139,8 +140,8 @@ public class CommentController
     })
     @GetMapping(path = "/list", produces = { HAL_JSON_VALUE, APPLICATION_JSON_VALUE })
     public ResponseEntity<GetCommentsResponse> getComments(
-        @RequestParam(defaultValue = "1") int page,
-        @RequestParam(defaultValue = "50") int size,
+        @RequestParam(defaultValue = "1") @PageProp int page,
+        @RequestParam(defaultValue = "50") @PageProp int size,
         @RequestParam(required = false) @EntityId(nullable = true) String postId,
         @RequestParam(required = false) @EntityId(nullable = true) String userId
     )

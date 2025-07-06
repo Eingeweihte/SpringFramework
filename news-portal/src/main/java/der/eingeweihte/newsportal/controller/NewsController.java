@@ -8,6 +8,7 @@ import der.eingeweihte.newsportal.dto.news.response.GetNewsListResponse;
 import der.eingeweihte.newsportal.dto.news.response.GetNewsPostResponse;
 import der.eingeweihte.newsportal.service.NewsService;
 import der.eingeweihte.newsportal.validation.annotation.EntityId;
+import der.eingeweihte.newsportal.validation.annotation.PageProp;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -142,8 +143,8 @@ public class NewsController
     })
     @GetMapping(path = "/list", produces = { HAL_JSON_VALUE, APPLICATION_JSON_VALUE })
     public ResponseEntity<GetNewsListResponse> getAllNewsPosts(
-        @RequestParam(defaultValue = "1") int page,
-        @RequestParam(defaultValue = "50") int size,
+        @RequestParam(defaultValue = "1") @PageProp int page,
+        @RequestParam(defaultValue = "50") @PageProp int size,
         @RequestParam(required = false) String hasCategory,
         @RequestParam(required = false) @EntityId(nullable = true) String postedBy
     )
