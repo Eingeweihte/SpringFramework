@@ -176,6 +176,14 @@ public class NewsController
             )
         ),
         @ApiResponse(
+            responseCode = "401",
+            description = "The user is not the author of this post",
+            content = @Content(
+                mediaType = APPLICATION_JSON_VALUE,
+                schema = @Schema(implementation = ErrorResponse.class)
+            )
+        ),
+        @ApiResponse(
             responseCode = "404",
             description = "At least one of the IDs is not found",
             content = @Content(
@@ -206,6 +214,14 @@ public class NewsController
         @ApiResponse(
             responseCode = "400",
             description = "The news post ID is not valid",
+            content = @Content(
+                mediaType = APPLICATION_JSON_VALUE,
+                schema = @Schema(implementation = ErrorResponse.class)
+            )
+        ),
+        @ApiResponse(
+            responseCode = "401",
+            description = "The user is not the author of this post",
             content = @Content(
                 mediaType = APPLICATION_JSON_VALUE,
                 schema = @Schema(implementation = ErrorResponse.class)

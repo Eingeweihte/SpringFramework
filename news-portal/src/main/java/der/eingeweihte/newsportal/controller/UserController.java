@@ -92,10 +92,18 @@ public class UserController
     @ApiResponses(value = {
         @ApiResponse(
             responseCode = "200",
-            description = "The user by id was found; return that",
+            description = "The user by ID was found; return that",
             content = @Content(
                 mediaType = HAL_JSON_VALUE,
                 schema = @Schema(implementation = GetUserResponse.class)
+            )
+        ),
+        @ApiResponse(
+            responseCode = "401",
+            description = "The user auth token is not exists",
+            content = @Content(
+                mediaType = APPLICATION_JSON_VALUE,
+                schema = @Schema(implementation = ErrorResponse.class)
             )
         ),
         @ApiResponse(
@@ -108,7 +116,7 @@ public class UserController
         ),
         @ApiResponse(
             responseCode = "404",
-            description = "At least one of the IDs is not found",
+            description = "The user by ID was found",
             content = @Content(
                 mediaType = APPLICATION_JSON_VALUE,
                 schema = @Schema(implementation = ErrorResponse.class)
@@ -146,7 +154,15 @@ public class UserController
                 mediaType = APPLICATION_JSON_VALUE,
                 schema = @Schema(implementation = ErrorResponse.class)
             )
-        )
+        ),
+        @ApiResponse(
+            responseCode = "401",
+            description = "The user auth token is not exists",
+            content = @Content(
+                mediaType = APPLICATION_JSON_VALUE,
+                schema = @Schema(implementation = ErrorResponse.class)
+            )
+        ),
     })
     @GetMapping(path = "/list", produces = { HAL_JSON_VALUE, APPLICATION_JSON_VALUE })
     public ResponseEntity<GetUsersResponse> getUsers(
@@ -230,6 +246,14 @@ public class UserController
             )
         ),
         @ApiResponse(
+            responseCode = "401",
+            description = "The user is not the owner of this account",
+            content = @Content(
+                mediaType = APPLICATION_JSON_VALUE,
+                schema = @Schema(implementation = ErrorResponse.class)
+            )
+        ),
+        @ApiResponse(
             responseCode = "404",
             description = "At least one of the IDs is not found",
             content = @Content(
@@ -260,6 +284,14 @@ public class UserController
         @ApiResponse(
             responseCode = "400",
             description = "At least one of the IDs is not valid",
+            content = @Content(
+                mediaType = APPLICATION_JSON_VALUE,
+                schema = @Schema(implementation = ErrorResponse.class)
+            )
+        ),
+        @ApiResponse(
+            responseCode = "401",
+            description = "The user is not the owner of this account",
             content = @Content(
                 mediaType = APPLICATION_JSON_VALUE,
                 schema = @Schema(implementation = ErrorResponse.class)
