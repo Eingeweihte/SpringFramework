@@ -23,6 +23,7 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.UUID;
@@ -34,12 +35,13 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class DefaultUserService implements UserService  // TODO: Transactions
+public class DefaultUserService implements UserService
 {
     UserRepository userRepository;
     UserAuthTokenRepository userAuthTokenRepository;
     UserMapper userMapper;
 
+    @Transactional
     @Override
     public SignInUserResponse createUser(CreateOrSignInUserRequest createUserReq)
     {
