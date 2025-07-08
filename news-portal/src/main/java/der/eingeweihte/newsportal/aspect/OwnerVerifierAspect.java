@@ -18,6 +18,9 @@ import org.springframework.stereotype.Component;
 
 import java.util.UUID;
 
+/**
+ * Methods certifies user permissions on update / delete comments and news posts.
+ */
 @Aspect
 @Component
 @RequiredArgsConstructor

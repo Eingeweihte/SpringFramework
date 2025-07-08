@@ -16,6 +16,30 @@ import static org.springframework.http.HttpStatus.BAD_REQUEST;
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 import static org.springframework.http.HttpStatus.UNAUTHORIZED;
 
+/**
+ * This is the global exception handler responsible for handling error status code responses. It contains several
+ * {@link ExceptionHandler @ExceptionHandler} methods, each designed for specific range of exceptions related to the
+ * HTTP status code. These exception-handler methods returns a {@link ErrorResponse} instance. <p />
+ * Table of exception - status code matching:
+ * <table>
+ *   <tr>
+ *     <th>HTTP status code</th>
+ *     <th>Exceptions</th>
+ *   </tr>
+ *   <tr>
+ *     <td>{@code 400 Bad Request}</td>
+ *     <td>{@link MethodArgumentNotValidException}, {@link ConstraintViolationException}</td>
+ *   </tr>
+ *   <tr>
+ *     <td>{@code 401 Unauthorized}</td>
+ *     <td>{@link AuthenticationException}</td>
+ *   </tr>
+ *   <tr>
+ *     <td>{@code 404 Not Found}</td>
+ *     <td>{@link EntityNotFoundException}</td>
+ *   </tr>
+ * </table>
+ */
 @ControllerAdvice
 public class GlobalControllerAdvice
 {

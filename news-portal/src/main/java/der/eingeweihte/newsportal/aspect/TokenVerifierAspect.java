@@ -12,6 +12,9 @@ import org.springframework.stereotype.Component;
 
 import java.util.UUID;
 
+/**
+ * Methods certifies user registration on get / update / delete users.
+ */
 @Aspect
 @Component
 @RequiredArgsConstructor
@@ -19,6 +22,9 @@ public class TokenVerifierAspect
 {
     private final UserAuthTokenRepository tokenRepository;
 
+    /**
+     * On 'get user' and 'get users' call.
+     */
     @Before(
         value = """
             @annotation(der.eingeweihte.newsportal.aspect.annotation.VerifyAuthToken)
@@ -33,6 +39,9 @@ public class TokenVerifierAspect
             .orElseThrow(() -> new AuthenticationException("Invalid token"));
     }
 
+    /**
+     * On 'update user' call.
+     */
     @Before(
         value = """
             @annotation(der.eingeweihte.newsportal.aspect.annotation.Authenticate)
@@ -48,6 +57,9 @@ public class TokenVerifierAspect
         checkOwner(userId, token);
     }
 
+    /**
+     * On 'delete user' call.
+     */
     @Before(
         value = """
             @annotation(der.eingeweihte.newsportal.aspect.annotation.Authenticate)
