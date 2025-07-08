@@ -37,6 +37,7 @@ public abstract class UserMapper
         this.userRepository = userRepository;
     }
 
+    @Mapping(target = "id", expression = "java(null)")
     @Mapping(target = "email", expression = "java(createUserRequest.getEmail())")
     @Mapping(target = "username", expression = "java(createUserRequest.getUsername())")
     @Mapping(
@@ -47,6 +48,10 @@ public abstract class UserMapper
             )
         """
     )
+    @Mapping(target = "registrationDate", expression = "java(null)")
+    @Mapping(target = "newsPosts", expression = "java(null)")
+    @Mapping(target = "comments", expression = "java(null)")
+    @Mapping(target = "userAuthTokens", expression = "java(null)")
     public abstract UserEntity toEntity(CreateOrSignInUserRequest createUserRequest);
 
     @Mapping(target = "id", expression = "java(userEntity.getId().toString())")

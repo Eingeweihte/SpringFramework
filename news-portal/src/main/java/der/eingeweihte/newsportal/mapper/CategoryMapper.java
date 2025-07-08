@@ -36,6 +36,8 @@ public abstract class CategoryMapper
         this.categoryRepository = categoryRepository;
     }
 
+    @Mapping(target = "id", expression = "java(null)")
+    @Mapping(target = "news", expression = "java(null)")
     public abstract CategoryEntity toEntity(CreateOrUpdateCategoryRequest request);
 
     public CategoryEntity toUpdatableEntity(String id, CreateOrUpdateCategoryRequest requestDto)
