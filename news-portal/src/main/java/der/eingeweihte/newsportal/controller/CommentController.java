@@ -15,7 +15,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -24,11 +23,12 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.net.URI;
-
 import static org.springframework.hateoas.MediaTypes.HAL_JSON_VALUE;
+import static org.springframework.http.HttpStatus.CREATED;
+import static org.springframework.http.HttpStatus.NO_CONTENT;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 @RestController
@@ -71,18 +71,12 @@ public class CommentController
         )
     })
     @PostMapping(path = "/new", produces = { HAL_JSON_VALUE, APPLICATION_JSON_VALUE })
-    public ResponseEntity<GetCommentResponse> createComment(
+    @ResponseStatus(CREATED)
+    public GetCommentResponse createComment(
         @RequestBody CreateCommentRequest requestDto
     )
     {
-        var responseDto = commentService.createComment(requestDto);
-        var uri = URI.create(
-            responseDto.getLink("self")
-                .orElseThrow()
-                .getHref()
-        );
-
-        return ResponseEntity.created(uri).body(responseDto);
+        return commentService.createComment(requestDto);
     }
 
     @Operation(
@@ -116,12 +110,11 @@ public class CommentController
         )
     })
     @GetMapping(produces = { HAL_JSON_VALUE, APPLICATION_JSON_VALUE })
-    public ResponseEntity<GetCommentResponse> getComment(
+    public GetCommentResponse getComment(
         @RequestParam @EntityId String id
     )
     {
-        var responseDto = commentService.getComment(id);
-        return ResponseEntity.ok(responseDto);
+        return commentService.getComment(id);
     }
 
     @Operation(
@@ -148,15 +141,14 @@ public class CommentController
         )
     })
     @GetMapping(path = "/list", produces = { HAL_JSON_VALUE, APPLICATION_JSON_VALUE })
-    public ResponseEntity<GetCommentsResponse> getComments(
+    public GetCommentsResponse getComments(
         @RequestParam(defaultValue = "1") @PageProp int page,
         @RequestParam(defaultValue = "50") @PageProp int size,
         @RequestParam(required = false) @EntityId(nullable = true) String postId,
         @RequestParam(required = false) @EntityId(nullable = true) String userId
     )
     {
-        var responseDto = commentService.getComments(page, size, postId, userId);
-        return ResponseEntity.ok(responseDto);
+        return commentService.getComments(page, size, postId, userId);
     }
 
     @Operation(
@@ -196,13 +188,13 @@ public class CommentController
         )
     })
     @PutMapping(produces = APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> updateComment(
+    @ResponseStatus(NO_CONTENT)
+    public void updateComment(
         @RequestParam @EntityId String id,
         @RequestBody UpdateCommentRequest requestDto
     )
     {
         commentService.updateComment(id, requestDto);
-        return ResponseEntity.noContent().build();
     }
 
     @Operation(
@@ -240,12 +232,12 @@ public class CommentController
         )
     })
     @DeleteMapping(produces = APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> deleteComment(
+    @ResponseStatus(NO_CONTENT)
+    public void deleteComment(
         @RequestParam @EntityId String id,
         @RequestBody WithAuthTokenRequest requestDto
     )
     {
         commentService.deleteComment(id, requestDto);
-        return ResponseEntity.noContent().build();
     }
 }
