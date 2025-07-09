@@ -69,6 +69,7 @@ public class NewsEntity
         this.header = header;
         this.body = body;
         this.author = author;
+        this.comments = List.of();
     }
 
     public NewsEntity(

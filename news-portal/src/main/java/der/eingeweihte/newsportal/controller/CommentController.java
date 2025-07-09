@@ -73,7 +73,7 @@ public class CommentController
     @PostMapping(path = "/new", produces = { HAL_JSON_VALUE, APPLICATION_JSON_VALUE })
     @ResponseStatus(CREATED)
     public GetCommentResponse createComment(
-        @RequestBody CreateCommentRequest requestDto
+        @RequestBody @Validated CreateCommentRequest requestDto
     )
     {
         return commentService.createComment(requestDto);
@@ -191,7 +191,7 @@ public class CommentController
     @ResponseStatus(NO_CONTENT)
     public void updateComment(
         @RequestParam @EntityId String id,
-        @RequestBody UpdateCommentRequest requestDto
+        @RequestBody @Validated UpdateCommentRequest requestDto
     )
     {
         commentService.updateComment(id, requestDto);
@@ -235,7 +235,7 @@ public class CommentController
     @ResponseStatus(NO_CONTENT)
     public void deleteComment(
         @RequestParam @EntityId String id,
-        @RequestBody WithAuthTokenRequest requestDto
+        @RequestBody @Validated WithAuthTokenRequest requestDto
     )
     {
         commentService.deleteComment(id, requestDto);

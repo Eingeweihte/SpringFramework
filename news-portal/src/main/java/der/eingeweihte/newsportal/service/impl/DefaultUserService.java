@@ -110,8 +110,12 @@ public class DefaultUserService implements UserService
     @Authenticate
     public void updateUser(String id, UpdateUserRequest updateUserReq) throws EntityNotFoundException
     {
-        var persistUser = userMapper.toUpdatableEntity(id, updateUserReq);
-        userRepository.save(persistUser);
+        var uuid = UUID.fromString(id);
+        var persistUser = userRepository.findById(uuid)
+                              .orElseThrow(() -> getDefMessageENFException(id));
+
+        var mappedUser = userMapper.toUpdatableEntity(updateUserReq, persistUser);
+        userRepository.save(mappedUser);
     }
 
     @Override

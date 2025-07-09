@@ -62,7 +62,11 @@ public class DefaultCategoryService implements CategoryService
     @Override
     public void updateCategory(String id, CreateOrUpdateCategoryRequest requestDto) throws EntityNotFoundException
     {
-        var persistCategoryEntity = categoryMapper.toUpdatableEntity(id, requestDto);
+        var uuid = UUID.fromString(id);
+        var persistCategoryEntity = categoryRepository.findById(uuid)
+                                        .orElseThrow(() -> getDefMessageENFException(id));
+        persistCategoryEntity.setCategory(requestDto.getCategory());
+
         categoryRepository.save(persistCategoryEntity);
     }
 

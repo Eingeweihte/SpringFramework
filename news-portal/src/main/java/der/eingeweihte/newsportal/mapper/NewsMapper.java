@@ -6,23 +6,19 @@ import der.eingeweihte.newsportal.dto.news.request.UpdateNewsRequest;
 import der.eingeweihte.newsportal.dto.news.response.GetNewsListResponse;
 import der.eingeweihte.newsportal.dto.news.response.GetNewsPostAsListResponse;
 import der.eingeweihte.newsportal.dto.news.response.GetNewsPostResponse;
+import der.eingeweihte.newsportal.entity.CategoryEntity;
 import der.eingeweihte.newsportal.entity.NewsEntity;
+import der.eingeweihte.newsportal.entity.UserEntity;
 import der.eingeweihte.newsportal.exception.EntityNotFoundException;
-import der.eingeweihte.newsportal.repository.CategoryRepository;
-import der.eingeweihte.newsportal.repository.NewsRepository;
-import der.eingeweihte.newsportal.repository.UserAuthTokenRepository;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
 import org.mapstruct.MappingConstants.ComponentModel;
 import org.mapstruct.NullValueCheckStrategy;
 import org.mapstruct.NullValuePropertyMappingStrategy;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import java.time.Instant;
 import java.util.List;
-import java.util.UUID;
 
 @Mapper(
     componentModel = ComponentModel.SPRING,
@@ -33,69 +29,43 @@ import java.util.UUID;
 @FieldDefaults(level = AccessLevel.PROTECTED)
 public abstract class NewsMapper
 {
-    CategoryRepository categoryRepository;
-    UserAuthTokenRepository userAuthTokenRepository;
-    NewsRepository newsRepository;
     CommentMapper commentMapper;
 
     @Autowired
-    private void setProps(
-        CategoryRepository categoryRepository,
-        UserAuthTokenRepository userAuthTokenRepository,
-        NewsRepository newsRepository,
-        CommentMapper commentMapper
-    )
+    private void setProps(CommentMapper commentMapper)
     {
-        this.categoryRepository = categoryRepository;
-        this.userAuthTokenRepository = userAuthTokenRepository;
-        this.newsRepository = newsRepository;
         this.commentMapper = commentMapper;
     }
 
-    public NewsEntity toEntity(CreateNewsRequest requestDto) throws EntityNotFoundException
+    public NewsEntity toEntity(CreateNewsRequest requestDto, CategoryEntity categoryEntity, UserEntity userEntity)
     {
-        if (requestDto == null)
-            return null;
-
-        var persistCategory = categoryRepository.findByCategory(requestDto.getCategory())
-                                  .orElseThrow(() -> getDefMessageENFException("Category", requestDto.getCategory()));
-
-        var userId = UUID.fromString(requestDto.getAuthorAuthToken());
-        var persistUser = userAuthTokenRepository.findById(userId)
-                              .orElseThrow(
-                                  () -> getDefMessageENFException("User token", requestDto.getAuthorAuthToken())
-                              )
-                              .getUser();
-
         return new NewsEntity(
-            persistCategory,
+            categoryEntity,
             requestDto.getHeader(),
             requestDto.getBody(),
-            persistUser,
-            List.of()
+            userEntity
         );
     }
 
-    public NewsEntity toUpdatableEntity(String id, UpdateNewsRequest requestDto) throws EntityNotFoundException
+    public NewsEntity toUpdatableEntity(
+        UpdateNewsRequest requestDto,
+        NewsEntity newsEntity,
+        CategoryEntity categoryEntity
+    ) throws EntityNotFoundException
     {
-        if (id == null || requestDto == null)
+        if (requestDto == null || newsEntity == null)
             return null;
 
-        var uuid = UUID.fromString(id);
-        var persistNews = newsRepository.findById(uuid)
-                              .orElseThrow(() -> getDefMessageENFException("News post", id));
+        if (categoryEntity != null)
+            newsEntity.setCategory(categoryEntity);
 
-        var persistCategory = categoryRepository.findByCategory(requestDto.getCategory())
-                                  .orElseThrow(() -> getDefMessageENFException("Category", requestDto.getCategory()));
+        if (requestDto.getHeader() != null)
+            newsEntity.setHeader(requestDto.getHeader());
 
-        if (requestDto.getCategory() != null && !requestDto.getCategory().isBlank())
-            persistNews.setCategory(persistCategory);
-        if (requestDto.getHeader() != null && !requestDto.getHeader().isBlank())
-            persistNews.setHeader(requestDto.getHeader());
-        if (requestDto.getBody() != null && !requestDto.getBody().isBlank())
-            persistNews.setBody(requestDto.getBody());
+        if (requestDto.getBody() != null)
+            newsEntity.setBody(requestDto.getBody());
 
-        return persistNews;
+        return newsEntity;
     }
 
     public GetNewsPostResponse toResponse(NewsEntity newsEntity)
@@ -103,6 +73,8 @@ public abstract class NewsMapper
         if (newsEntity == null)
             return null;
 
+        var category = newsEntity.getCategory();
+        var lastUpdated = newsEntity.getLastModificationDate();
         var commentsDto = new GetCommentsResponse(
             newsEntity.getComments()
                 .stream()
@@ -110,28 +82,45 @@ public abstract class NewsMapper
                 .toList()
         );
 
-        Instant lastUpdated;
         return new GetNewsPostResponse(
             newsEntity.getId().toString(),
-            newsEntity.getCategory().getCategory(),
+            category == null
+                ? "none"
+                : category.getCategory(),
             newsEntity.getHeader(),
             newsEntity.getBody(),
             newsEntity.getAuthor().getId().toString(),
             newsEntity.getCreationDate().toString(),
-            (lastUpdated = newsEntity.getLastModificationDate()) == null
+            lastUpdated == null
                 ? "none"
                 : lastUpdated.toString(),
             commentsDto
         );
     }
 
-    @Mapping(target = "id", expression = "java(newsEntity.getId().toString())")
-    @Mapping(target = "category", expression = "java(newsEntity.getCategory().getCategory())")
-    @Mapping(target = "authorId", expression = "java(newsEntity.getAuthor().getId().toString())")
-    @Mapping(target = "createdAt", source = "creationDate")
-    @Mapping(target = "updatedAt", source = "lastModificationDate", defaultValue = "none")
-    @Mapping(target = "comments", expression = "java(newsEntity.getComments().size())")
-    public abstract GetNewsPostAsListResponse toAsListResponse(NewsEntity newsEntity);
+    public GetNewsPostAsListResponse toAsListResponse(NewsEntity newsEntity)
+    {
+        if (newsEntity == null)
+            return null;
+
+        var category = newsEntity.getCategory();
+        var lastUpdated = newsEntity.getLastModificationDate();
+
+        return new GetNewsPostAsListResponse(
+            newsEntity.getId().toString(),
+            category == null
+                ? "none"
+                : category.getCategory(),
+            newsEntity.getHeader(),
+            newsEntity.getBody(),
+            newsEntity.getAuthor().getId().toString(),
+            newsEntity.getCreationDate().toString(),
+            lastUpdated == null
+                ? "none"
+                : lastUpdated.toString(),
+            newsEntity.getComments().size()
+        );
+    }
 
     public GetNewsListResponse toNewsListResponse(List<NewsEntity> newsEntities)
     {
@@ -143,10 +132,5 @@ public abstract class NewsMapper
                 .map(this::toAsListResponse)
                 .toList()
         );
-    }
-
-    private EntityNotFoundException getDefMessageENFException(String entity, String id)
-    {
-        return new EntityNotFoundException(entity + " with id '" + id + "' is not found");
     }
 }

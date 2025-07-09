@@ -12,7 +12,9 @@ import der.eingeweihte.newsportal.dto.news.response.GetNewsPostResponse;
 import der.eingeweihte.newsportal.entity.NewsEntity;
 import der.eingeweihte.newsportal.exception.EntityNotFoundException;
 import der.eingeweihte.newsportal.mapper.NewsMapper;
+import der.eingeweihte.newsportal.repository.CategoryRepository;
 import der.eingeweihte.newsportal.repository.NewsRepository;
+import der.eingeweihte.newsportal.repository.UserAuthTokenRepository;
 import der.eingeweihte.newsportal.service.NewsService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -35,13 +37,25 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class DefaultNewsService implements NewsService
 {
+    CategoryRepository categoryRepository;
+    UserAuthTokenRepository authTokenRepository;
     NewsRepository newsRepository;
     NewsMapper newsMapper;
 
     @Override
     public GetNewsPostResponse createNewsPost(CreateNewsRequest requestDto) throws EntityNotFoundException
     {
-        var newsEntity = newsMapper.toEntity(requestDto);
+        var persistCategory = categoryRepository.findByCategory(requestDto.getCategory())
+                                  .orElseThrow(() -> getDefMessageENFException("Category", requestDto.getCategory()));
+
+        var userId = UUID.fromString(requestDto.getAuthorAuthToken());
+        var persistUser = authTokenRepository.findById(userId)
+                              .orElseThrow(
+                                  () -> getDefMessageENFException("User token", requestDto.getAuthorAuthToken())
+                              )
+                              .getUser();
+
+        var newsEntity = newsMapper.toEntity(requestDto, persistCategory, persistUser);
         var persistNews = newsRepository.save(newsEntity);
         var responseDto = newsMapper.toResponse(persistNews);
 
@@ -53,7 +67,7 @@ public class DefaultNewsService implements NewsService
     {
         var uuid = UUID.fromString(id);
         var persistNews = newsRepository.findById(uuid)
-                              .orElseThrow(() -> getDefMessageENFException(id));
+                              .orElseThrow(() -> getDefMessageENFException("News post", id));
         var responseDto = newsMapper.toResponse(persistNews);
 
         return addLinks(responseDto);
@@ -86,7 +100,21 @@ public class DefaultNewsService implements NewsService
     @Override
     public void updateNewsPost(String id, UpdateNewsRequest requestDto) throws EntityNotFoundException
     {
-        var newsEntity = newsMapper.toUpdatableEntity(id, requestDto);
+        var newsId = UUID.fromString(id);
+        var persistNews = newsRepository.findById(newsId)
+                              .orElseThrow(() -> getDefMessageENFException("News post", id));
+
+        var category = requestDto.getCategory();
+        var persistCategory = category == null
+                                  ? null
+                                  : categoryRepository.findByCategory(category)
+                                        .orElseThrow(
+                                            () -> new EntityNotFoundException(
+                                                "Category '" + category + "' is not found"
+                                            )
+                                        );
+
+        var newsEntity = newsMapper.toUpdatableEntity(requestDto, persistNews, persistCategory);
         newsRepository.save(newsEntity);
     }
 
@@ -96,14 +124,14 @@ public class DefaultNewsService implements NewsService
     {
         var uuid = UUID.fromString(id);
         var persistNews = newsRepository.findById(uuid)
-                              .orElseThrow(() -> getDefMessageENFException(requestDto.getAuthToken()));
+                              .orElseThrow(() -> getDefMessageENFException("News post", id));
 
         newsRepository.delete(persistNews);
     }
 
-    private EntityNotFoundException getDefMessageENFException(String id)
+    private EntityNotFoundException getDefMessageENFException(String entity, String id)
     {
-        return new EntityNotFoundException("News post with id '" + id + "' is not found");
+        return new EntityNotFoundException(entity + " with id '" + id + "' is not found");
     }
 
     private GetNewsPostResponse addLinks(GetNewsPostResponse responseDto)
