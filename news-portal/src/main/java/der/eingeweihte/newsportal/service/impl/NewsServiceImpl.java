@@ -35,7 +35,7 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class DefaultNewsService implements NewsService
+public class NewsServiceImpl implements NewsService
 {
     CategoryRepository categoryRepository;
     UserAuthTokenRepository authTokenRepository;

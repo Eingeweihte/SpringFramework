@@ -33,7 +33,7 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class DefaultCommentService implements CommentService
+public class CommentServiceImpl implements CommentService
 {
     NewsRepository newsRepository;
     UserAuthTokenRepository authTokenRepository;

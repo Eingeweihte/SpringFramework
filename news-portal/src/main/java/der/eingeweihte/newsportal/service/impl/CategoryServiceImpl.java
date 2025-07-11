@@ -22,7 +22,7 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class DefaultCategoryService implements CategoryService
+public class CategoryServiceImpl implements CategoryService
 {
     CategoryRepository categoryRepository;
     CategoryMapper categoryMapper;

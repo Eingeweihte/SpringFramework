@@ -35,7 +35,7 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class DefaultUserService implements UserService
+public class UserServiceImpl implements UserService
 {
     UserRepository userRepository;
     UserAuthTokenRepository userAuthTokenRepository;
