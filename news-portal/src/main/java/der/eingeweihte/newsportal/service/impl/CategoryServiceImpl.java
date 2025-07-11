@@ -8,9 +8,7 @@ import der.eingeweihte.newsportal.exception.EntityNotFoundException;
 import der.eingeweihte.newsportal.mapper.CategoryMapper;
 import der.eingeweihte.newsportal.repository.CategoryRepository;
 import der.eingeweihte.newsportal.service.CategoryService;
-import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
@@ -21,11 +19,10 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
 @Service
 @RequiredArgsConstructor
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class CategoryServiceImpl implements CategoryService
 {
-    CategoryRepository categoryRepository;
-    CategoryMapper categoryMapper;
+    private final CategoryRepository categoryRepository;
+    private final CategoryMapper categoryMapper;
 
     @Override
     public GetCategoryResponse createCategory(CreateOrUpdateCategoryRequest requestDto)

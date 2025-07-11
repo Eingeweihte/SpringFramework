@@ -1,14 +1,17 @@
 package der.eingeweihte.newsportal.specification;
 
 import der.eingeweihte.newsportal.entity.News;
-import lombok.experimental.UtilityClass;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.util.UUID;
 
-@UtilityClass
-public class NewsSpecification
+public final class NewsSpecification
 {
+    private NewsSpecification()
+    {
+        throw new UnsupportedOperationException();
+    }
+
     public static Specification<News> hasCategory(String category)
     {
         return (root, query, criteriaBuilder) ->

@@ -5,12 +5,10 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
-import lombok.AccessLevel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
-import lombok.experimental.FieldDefaults;
 import org.hibernate.annotations.Generated;
 import org.hibernate.generator.EventType;
 
@@ -22,41 +20,40 @@ import java.util.UUID;
 @Table(name = "users")
 @Data
 @NoArgsConstructor
-@FieldDefaults(level = AccessLevel.PRIVATE)
 public class User
 {
     @Id
     @Generated(event = EventType.INSERT)
     @Column(name = "id", insertable = false, updatable = false, nullable = false)
-    UUID id;
+    private UUID id;
 
     @Column(name = "email", length = 60)
-    String email;
+    private String email;
 
     @Column(name = "username", length = 60, nullable = false)
-    String username;
+    private String username;
 
     @Column(name = "password_hash", columnDefinition = "bpchar", length = 60, nullable = false)
-    String passwordHash;
+    private String passwordHash;
 
     @Column(name = "registration_date", insertable = false, updatable = false, nullable = false)
     @Generated(event = EventType.INSERT)
-    Instant registrationDate;
+    private Instant registrationDate;
 
     @OneToMany(mappedBy = "author")
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
-    List<News> newsPosts;
+    private List<News> newsPosts;
 
     @OneToMany(mappedBy = "author")
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
-    List<Comment> comments;
+    private List<Comment> comments;
 
     @OneToMany(mappedBy = "user")
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
-    List<UserAuthToken> userAuthTokens;
+    private List<UserAuthToken> userAuthTokens;
 
     public User(String email, String username, String passwordHash)
     {

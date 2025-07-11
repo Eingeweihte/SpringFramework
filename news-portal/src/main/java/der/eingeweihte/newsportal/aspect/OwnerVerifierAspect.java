@@ -9,9 +9,7 @@ import der.eingeweihte.newsportal.exception.EntityNotFoundException;
 import der.eingeweihte.newsportal.repository.CommentRepository;
 import der.eingeweihte.newsportal.repository.NewsRepository;
 import der.eingeweihte.newsportal.repository.UserAuthTokenRepository;
-import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.springframework.stereotype.Component;
@@ -24,12 +22,11 @@ import java.util.UUID;
 @Aspect
 @Component
 @RequiredArgsConstructor
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class OwnerVerifierAspect
 {
-    CommentRepository commentRepository;
-    UserAuthTokenRepository authTokenRepository;
-    NewsRepository newsRepository;
+    private final CommentRepository commentRepository;
+    private final UserAuthTokenRepository authTokenRepository;
+    private final NewsRepository newsRepository;
 
     /**
      * On 'update comment' call.

@@ -10,16 +10,14 @@ import der.eingeweihte.newsportal.dto.user.request.UpdateUserRequest;
 import der.eingeweihte.newsportal.dto.user.response.GetUserResponse;
 import der.eingeweihte.newsportal.dto.user.response.GetUsersResponse;
 import der.eingeweihte.newsportal.dto.user.response.SignInUserResponse;
-import der.eingeweihte.newsportal.entity.UserAuthToken;
 import der.eingeweihte.newsportal.entity.User;
+import der.eingeweihte.newsportal.entity.UserAuthToken;
 import der.eingeweihte.newsportal.exception.EntityNotFoundException;
 import der.eingeweihte.newsportal.mapper.UserMapper;
 import der.eingeweihte.newsportal.repository.UserAuthTokenRepository;
 import der.eingeweihte.newsportal.repository.UserRepository;
 import der.eingeweihte.newsportal.service.UserService;
-import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -34,12 +32,11 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
 @Service
 @RequiredArgsConstructor
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class UserServiceImpl implements UserService
 {
-    UserRepository userRepository;
-    UserAuthTokenRepository userAuthTokenRepository;
-    UserMapper userMapper;
+    private final UserRepository userRepository;
+    private final UserAuthTokenRepository userAuthTokenRepository;
+    private final UserMapper userMapper;
 
     @Transactional
     @Override

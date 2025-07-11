@@ -14,9 +14,7 @@ import der.eingeweihte.newsportal.repository.CommentRepository;
 import der.eingeweihte.newsportal.repository.NewsRepository;
 import der.eingeweihte.newsportal.repository.UserAuthTokenRepository;
 import der.eingeweihte.newsportal.service.CommentService;
-import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
@@ -32,13 +30,12 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
 @Service
 @RequiredArgsConstructor
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class CommentServiceImpl implements CommentService
 {
-    NewsRepository newsRepository;
-    UserAuthTokenRepository authTokenRepository;
-    CommentRepository commentRepository;
-    CommentMapper commentMapper;
+    private final NewsRepository newsRepository;
+    private final UserAuthTokenRepository authTokenRepository;
+    private final CommentRepository commentRepository;
+    private final CommentMapper commentMapper;
 
     @Override
     public GetCommentResponse createComment(CreateCommentRequest requestDto) throws EntityNotFoundException

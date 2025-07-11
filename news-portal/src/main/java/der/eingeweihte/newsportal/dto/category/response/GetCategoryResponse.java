@@ -1,20 +1,17 @@
 package der.eingeweihte.newsportal.dto.category.response;
 
-import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import org.springframework.hateoas.RepresentationModel;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@FieldDefaults(level = AccessLevel.PRIVATE)
 @EqualsAndHashCode(callSuper = false)
 public class GetCategoryResponse extends RepresentationModel<GetCategoryResponse>
 {
-    String id;
-    String name;
+    private String id;
+    private String name;
 }

@@ -16,9 +16,7 @@ import der.eingeweihte.newsportal.repository.CategoryRepository;
 import der.eingeweihte.newsportal.repository.NewsRepository;
 import der.eingeweihte.newsportal.repository.UserAuthTokenRepository;
 import der.eingeweihte.newsportal.service.NewsService;
-import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
@@ -34,13 +32,12 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
 @Service
 @RequiredArgsConstructor
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class NewsServiceImpl implements NewsService
 {
-    CategoryRepository categoryRepository;
-    UserAuthTokenRepository authTokenRepository;
-    NewsRepository newsRepository;
-    NewsMapper newsMapper;
+    private final CategoryRepository categoryRepository;
+    private final UserAuthTokenRepository authTokenRepository;
+    private final NewsRepository newsRepository;
+    private final NewsMapper newsMapper;
 
     @Override
     public GetNewsPostResponse createNewsPost(CreateNewsRequest requestDto) throws EntityNotFoundException

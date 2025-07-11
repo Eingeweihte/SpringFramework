@@ -6,8 +6,6 @@ import der.eingeweihte.newsportal.dto.user.request.UpdateUserRequest;
 import der.eingeweihte.newsportal.dto.user.response.SignInUserResponse;
 import der.eingeweihte.newsportal.entity.User;
 import der.eingeweihte.newsportal.entity.UserAuthToken;
-import lombok.AccessLevel;
-import lombok.experimental.FieldDefaults;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingConstants.ComponentModel;
@@ -21,7 +19,6 @@ import org.springframework.stereotype.Component;
     nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE
 )
 @Component
-@FieldDefaults(level = AccessLevel.PROTECTED)
 public abstract class UserMapper
 {
     @Mapping(target = "id", expression = "java(null)")

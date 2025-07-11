@@ -1,14 +1,17 @@
 package der.eingeweihte.newsportal.specification;
 
 import der.eingeweihte.newsportal.entity.Comment;
-import lombok.experimental.UtilityClass;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.util.UUID;
 
-@UtilityClass
-public class CommentSpecification
+public final class CommentSpecification
 {
+    private CommentSpecification()
+    {
+        throw new UnsupportedOperationException();
+    }
+
     public static Specification<Comment> hasBelongToPost(String postId)
     {
         var uuid = UUID.fromString(postId);

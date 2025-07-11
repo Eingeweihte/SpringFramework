@@ -7,12 +7,10 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
-import lombok.AccessLevel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
-import lombok.experimental.FieldDefaults;
 import org.hibernate.annotations.Generated;
 import org.hibernate.generator.EventType;
 
@@ -24,44 +22,43 @@ import java.util.UUID;
 @Table(name = "news")
 @Data
 @NoArgsConstructor
-@FieldDefaults(level = AccessLevel.PRIVATE)
 public class News
 {
     @Id
     @Generated(event = EventType.INSERT)
     @Column(name = "id", insertable = false, updatable = false, nullable = false)
-    UUID id;
+    private UUID id;
 
     @ManyToOne
     @JoinColumn(name = "category_id")
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
-    Category category;
+    private Category category;
 
     @Column(name = "header", length = 60, nullable = false)
-    String header;
+    private String header;
 
     @Column(name = "body", length = 2000, nullable = false)
-    String body;
+    private String body;
 
     @Column(name = "creation_date", insertable = false, updatable = false, nullable = false)
     @Generated(event = EventType.INSERT)
-    Instant creationDate;
+    private Instant creationDate;
 
     @Column(name = "last_modification_date", insertable = false, updatable = false)
     @Generated(event = EventType.UPDATE)
-    Instant lastModificationDate;
+    private Instant lastModificationDate;
 
     @ManyToOne
     @JoinColumn(name = "user_id")
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
-    User author;
+    private User author;
 
     @OneToMany(mappedBy = "newsPost")
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
-    List<Comment> comments;
+    private List<Comment> comments;
 
     public News(Category category, String header, String body, User author)
     {

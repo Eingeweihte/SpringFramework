@@ -4,27 +4,24 @@ import der.eingeweihte.newsportal.validation.annotation.AuthToken;
 import der.eingeweihte.newsportal.validation.annotation.CategoryName;
 import der.eingeweihte.newsportal.validation.annotation.NewsBody;
 import der.eingeweihte.newsportal.validation.annotation.NewsHeader;
-import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.experimental.FieldDefaults;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@FieldDefaults(level = AccessLevel.PRIVATE)
 public class UpdateNewsRequest
 {
     @CategoryName(nullable = true)
-    String category;
+    private String category;
 
     @NewsHeader(nullable = true)
-    String header;
+    private String header;
 
     @NewsBody(nullable = true)
-    String body;
+    private String body;
 
     @AuthToken
-    String authorAuthToken;
+    private String authorAuthToken;
 }

@@ -10,8 +10,6 @@ import der.eingeweihte.newsportal.entity.Category;
 import der.eingeweihte.newsportal.entity.News;
 import der.eingeweihte.newsportal.entity.User;
 import der.eingeweihte.newsportal.exception.EntityNotFoundException;
-import lombok.AccessLevel;
-import lombok.experimental.FieldDefaults;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingConstants.ComponentModel;
 import org.mapstruct.NullValueCheckStrategy;
@@ -26,10 +24,9 @@ import java.util.List;
     nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE,
     uses = CommentMapper.class
 )
-@FieldDefaults(level = AccessLevel.PROTECTED)
 public abstract class NewsMapper
 {
-    CommentMapper commentMapper;
+    protected CommentMapper commentMapper;
 
     @Autowired
     private void setProps(CommentMapper commentMapper)
