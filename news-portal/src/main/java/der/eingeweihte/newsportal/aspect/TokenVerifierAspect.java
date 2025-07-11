@@ -27,7 +27,8 @@ public class TokenVerifierAspect
      */
     @Before(
         value = """
-            @annotation(der.eingeweihte.newsportal.aspect.annotation.VerifyAuthToken)
+            target(der.eingeweihte.newsportal.service.UserService)
+                && @annotation(der.eingeweihte.newsportal.aspect.annotation.VerifyAuthToken)
                 && args(.., withAuthTokenDto)
         """,
         argNames = "withAuthTokenDto"
@@ -44,7 +45,8 @@ public class TokenVerifierAspect
      */
     @Before(
         value = """
-            @annotation(der.eingeweihte.newsportal.aspect.annotation.Authenticate)
+            target(der.eingeweihte.newsportal.service.UserService)
+                && @annotation(der.eingeweihte.newsportal.aspect.annotation.Authenticate)
                 && args(id, updateUserDto)
         """,
         argNames = "id, updateUserDto"
@@ -62,7 +64,8 @@ public class TokenVerifierAspect
      */
     @Before(
         value = """
-            @annotation(der.eingeweihte.newsportal.aspect.annotation.Authenticate)
+            target(der.eingeweihte.newsportal.service.UserService)
+                && @annotation(der.eingeweihte.newsportal.aspect.annotation.Authenticate)
                 && args(id, withAuthTokenDto)
         """,
         argNames = "id, withAuthTokenDto"

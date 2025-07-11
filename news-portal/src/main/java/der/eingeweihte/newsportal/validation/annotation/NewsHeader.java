@@ -18,7 +18,7 @@ import java.lang.annotation.Target;
 @Size(max = 60, message = "Header must have no more than 60 characters")
 public @interface NewsHeader
 {
-    String message() default "";
+    String message() default "Header is invalid";
 
     String onNullMessage() default "Attribute 'header' must be specified";
 

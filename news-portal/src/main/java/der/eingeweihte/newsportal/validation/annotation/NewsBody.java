@@ -18,7 +18,7 @@ import java.lang.annotation.Target;
 @Size(max = 2000, message = "Body must have no more than 2000 characters")
 public @interface NewsBody
 {
-    String message() default "";
+    String message() default "Body is invalid";
 
     String onNullMessage() default "Attribute 'body' must be specified";
 

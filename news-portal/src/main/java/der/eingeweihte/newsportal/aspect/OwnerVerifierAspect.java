@@ -36,7 +36,8 @@ public class OwnerVerifierAspect
      */
     @Before(
         value = """
-            @annotation(der.eingeweihte.newsportal.aspect.annotation.Authenticate)
+            target(der.eingeweihte.newsportal.service.CommentService)
+                && @annotation(der.eingeweihte.newsportal.aspect.annotation.Authenticate)
                 && args(id, requestDto)
         """,
         argNames = "id, requestDto"
@@ -52,7 +53,8 @@ public class OwnerVerifierAspect
      */
     @Before(
         value = """
-            @annotation(der.eingeweihte.newsportal.aspect.annotation.Authenticate)
+            target(der.eingeweihte.newsportal.service.CommentService)
+                && @annotation(der.eingeweihte.newsportal.aspect.annotation.Authenticate)
                 && args(id, requestDto)
         """,
         argNames = "id, requestDto"
@@ -68,7 +70,8 @@ public class OwnerVerifierAspect
      */
     @Before(
         value = """
-            @annotation(der.eingeweihte.newsportal.aspect.annotation.Authenticate)
+            target(der.eingeweihte.newsportal.service.NewsService)
+                && @annotation(der.eingeweihte.newsportal.aspect.annotation.Authenticate)
                 && args(id, requestDto)
         """,
         argNames = "id, requestDto"
@@ -84,7 +87,8 @@ public class OwnerVerifierAspect
      */
     @Before(
         value = """
-            @annotation(der.eingeweihte.newsportal.aspect.annotation.Authenticate)
+            target(der.eingeweihte.newsportal.service.NewsService)
+                && @annotation(der.eingeweihte.newsportal.aspect.annotation.Authenticate)
                 && args(id, requestDto)
         """,
         argNames = "id, requestDto"

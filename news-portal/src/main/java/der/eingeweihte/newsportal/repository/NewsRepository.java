@@ -14,7 +14,7 @@ import java.util.UUID;
 @Repository
 public interface NewsRepository extends JpaRepository<NewsEntity, UUID>
 {
-    @EntityGraph(attributePaths = { "comments", "category" })
+    @EntityGraph(attributePaths = { "comments", "category", "author" })
     Optional<NewsEntity> findById(UUID id);
 
     @EntityGraph(attributePaths = { "comments", "category" })
