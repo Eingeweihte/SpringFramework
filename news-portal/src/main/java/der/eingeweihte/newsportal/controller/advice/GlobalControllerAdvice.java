@@ -1,4 +1,4 @@
-package der.eingeweihte.newsportal.controller;
+package der.eingeweihte.newsportal.controller.advice;
 
 import der.eingeweihte.newsportal.dto.error.ErrorResponse;
 import der.eingeweihte.newsportal.dto.error.MatterError;
