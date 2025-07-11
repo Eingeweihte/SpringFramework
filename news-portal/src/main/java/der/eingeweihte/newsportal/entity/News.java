@@ -55,7 +55,7 @@ public class News
     @ToString.Exclude
     private User author;
 
-    @OneToMany(mappedBy = "newsPost")
+    @OneToMany(mappedBy = "newsPost", orphanRemoval = true)
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
     private List<Comment> comments;
