@@ -42,7 +42,7 @@ public class Comment
     Instant lastModificationDate;
 
     @ManyToOne
-    @JoinColumn(name = "news_id")
+    @JoinColumn(name = "news_id", nullable = false)
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
     News newsPost;
