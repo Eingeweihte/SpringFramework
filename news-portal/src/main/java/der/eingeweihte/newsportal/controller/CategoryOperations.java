@@ -4,7 +4,6 @@ import der.eingeweihte.newsportal.dto.category.request.CreateOrUpdateCategoryReq
 import der.eingeweihte.newsportal.dto.category.response.GetCategoriesResponse;
 import der.eingeweihte.newsportal.dto.category.response.GetCategoryResponse;
 import der.eingeweihte.newsportal.dto.error.ErrorResponse;
-import der.eingeweihte.newsportal.service.CategoryService;
 import der.eingeweihte.newsportal.validation.annotation.EntityId;
 import der.eingeweihte.newsportal.validation.annotation.PageProp;
 import io.swagger.v3.oas.annotations.Operation;
@@ -12,7 +11,6 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
-import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,21 +20,16 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
 
 import static org.springframework.hateoas.MediaTypes.HAL_JSON_VALUE;
 import static org.springframework.http.HttpStatus.CREATED;
 import static org.springframework.http.HttpStatus.NO_CONTENT;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
-@RestController
 @RequestMapping("/api/v1/category")
-@RequiredArgsConstructor
 @Validated
-public class CategoryController
+public interface CategoryOperations
 {
-    private final CategoryService categoryService;
-
     @Operation(
         summary = "Create a new category",
         description = "A category name must be match with '^[a-zA-Z\\d]+([\\-_][a-zA-Z\\d]+)*+$' regex " +
@@ -62,12 +55,9 @@ public class CategoryController
     })
     @PostMapping(path = "/new", produces = { HAL_JSON_VALUE, APPLICATION_JSON_VALUE })
     @ResponseStatus(CREATED)
-    public GetCategoryResponse createCategory(
+    GetCategoryResponse createCategory(
         @RequestBody @Validated CreateOrUpdateCategoryRequest requestDto
-    )
-    {
-        return categoryService.createCategory(requestDto);
-    }
+    );
 
     @Operation(
         summary = "Get category by ID",
@@ -100,12 +90,9 @@ public class CategoryController
         )
     })
     @GetMapping(produces = { HAL_JSON_VALUE, APPLICATION_JSON_VALUE })
-    public GetCategoryResponse getCategory(
+    GetCategoryResponse getCategory(
         @RequestParam @EntityId String id
-    )
-    {
-        return categoryService.getCategory(id);
-    }
+    );
 
     @Operation(
         summary = "Get list of all categories",
@@ -130,13 +117,10 @@ public class CategoryController
         )
     })
     @GetMapping(path = "/list", produces = { HAL_JSON_VALUE, APPLICATION_JSON_VALUE })
-    public GetCategoriesResponse getCategories(
+    GetCategoriesResponse getCategories(
         @RequestParam(defaultValue = "1") @PageProp int page,
         @RequestParam(defaultValue = "50") @PageProp int size
-    )
-    {
-        return categoryService.getCategories(page, size);
-    }
+    );
 
     @Operation(
         summary = "Update category by ID",
@@ -168,13 +152,10 @@ public class CategoryController
     })
     @PutMapping(produces = APPLICATION_JSON_VALUE)
     @ResponseStatus(NO_CONTENT)
-    public void updateCategory(
+    void updateCategory(
         @RequestParam @EntityId String id,
         @RequestBody @Validated CreateOrUpdateCategoryRequest requestDto
-    )
-    {
-        categoryService.updateCategory(id, requestDto);
-    }
+    );
 
     @Operation(
         summary = "Delete category by ID",
@@ -204,10 +185,7 @@ public class CategoryController
     })
     @DeleteMapping(produces = APPLICATION_JSON_VALUE)
     @ResponseStatus(NO_CONTENT)
-    public void deleteCategory(
+    void deleteCategory(
         @RequestParam @EntityId String id
-    )
-    {
-        categoryService.deleteCategory(id);
-    }
+    );
 }

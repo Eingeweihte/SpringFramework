@@ -1,8 +1,8 @@
 package der.eingeweihte.newsportal.service.impl;
 
 import der.eingeweihte.newsportal.aspect.annotation.Authenticate;
-import der.eingeweihte.newsportal.controller.CommentController;
-import der.eingeweihte.newsportal.controller.NewsController;
+import der.eingeweihte.newsportal.controller.impl.CommentController;
+import der.eingeweihte.newsportal.controller.impl.NewsController;
 import der.eingeweihte.newsportal.dto.WithAuthTokenRequest;
 import der.eingeweihte.newsportal.dto.news.request.CreateNewsRequest;
 import der.eingeweihte.newsportal.dto.news.request.UpdateNewsRequest;

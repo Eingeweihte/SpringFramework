@@ -1,6 +1,6 @@
 package der.eingeweihte.newsportal.service.impl;
 
-import der.eingeweihte.newsportal.controller.CategoryController;
+import der.eingeweihte.newsportal.controller.impl.CategoryController;
 import der.eingeweihte.newsportal.dto.category.request.CreateOrUpdateCategoryRequest;
 import der.eingeweihte.newsportal.dto.category.response.GetCategoriesResponse;
 import der.eingeweihte.newsportal.dto.category.response.GetCategoryResponse;

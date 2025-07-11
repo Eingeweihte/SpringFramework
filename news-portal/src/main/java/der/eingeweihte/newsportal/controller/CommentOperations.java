@@ -1,12 +1,11 @@
 package der.eingeweihte.newsportal.controller;
 
 import der.eingeweihte.newsportal.dto.WithAuthTokenRequest;
+import der.eingeweihte.newsportal.dto.comment.request.CreateCommentRequest;
+import der.eingeweihte.newsportal.dto.comment.request.UpdateCommentRequest;
+import der.eingeweihte.newsportal.dto.comment.response.GetCommentResponse;
+import der.eingeweihte.newsportal.dto.comment.response.GetCommentsResponse;
 import der.eingeweihte.newsportal.dto.error.ErrorResponse;
-import der.eingeweihte.newsportal.dto.news.request.CreateNewsRequest;
-import der.eingeweihte.newsportal.dto.news.request.UpdateNewsRequest;
-import der.eingeweihte.newsportal.dto.news.response.GetNewsListResponse;
-import der.eingeweihte.newsportal.dto.news.response.GetNewsPostResponse;
-import der.eingeweihte.newsportal.service.NewsService;
 import der.eingeweihte.newsportal.validation.annotation.EntityId;
 import der.eingeweihte.newsportal.validation.annotation.PageProp;
 import io.swagger.v3.oas.annotations.Operation;
@@ -14,7 +13,6 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
-import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -24,41 +22,33 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
 
 import static org.springframework.hateoas.MediaTypes.HAL_JSON_VALUE;
 import static org.springframework.http.HttpStatus.CREATED;
 import static org.springframework.http.HttpStatus.NO_CONTENT;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
-@RestController
-@RequestMapping(path = "/api/v1/news")
-@RequiredArgsConstructor
+@RequestMapping("/api/v1/comment")
 @Validated
-public class NewsController
+public interface CommentOperations
 {
-    private final NewsService newsService;
-
     @Operation(
-        summary = "Create a new news post",
-        description = "A category must be match with '^[a-zA-Z\\d]+([\\-_][a-zA-Z\\d]+)*+$' regex " +
-                          "and have no more then 20 characters; " +
-                          "a header must be match with '^[\\w\\s-]+$' regex and have no more then 60 characters; " +
-                          "a body must be match with '^[\\w\\s-]+$' regex and have no more then 2000 characters; " +
-                          "an author auth token must be correct UUID"
+        summary = "Create a new comment",
+        description = "A comment must be non-blank and have no more than 200 characters; " +
+                          "post ID and author auth token must be correct UUID"
     )
     @ApiResponses(value = {
         @ApiResponse(
             responseCode = "201",
-            description = "The new news post was created; return that",
+            description = "The new comment was created; return that",
             content = @Content(
                 mediaType = HAL_JSON_VALUE,
-                schema = @Schema(implementation = GetNewsPostResponse.class)
+                schema = @Schema(implementation = GetCommentResponse.class)
             )
         ),
         @ApiResponse(
             responseCode = "400",
-            description = "At least one of the news post's properties is not valid",
+            description = "At least one of the comment properties is not valid",
             content = @Content(
                 mediaType = APPLICATION_JSON_VALUE,
                 schema = @Schema(implementation = ErrorResponse.class)
@@ -66,7 +56,7 @@ public class NewsController
         ),
         @ApiResponse(
             responseCode = "404",
-            description = "User auth token is not found",
+            description = "At least one of the IDs is not found",
             content = @Content(
                 mediaType = APPLICATION_JSON_VALUE,
                 schema = @Schema(implementation = ErrorResponse.class)
@@ -75,29 +65,26 @@ public class NewsController
     })
     @PostMapping(path = "/new", produces = { HAL_JSON_VALUE, APPLICATION_JSON_VALUE })
     @ResponseStatus(CREATED)
-    public GetNewsPostResponse createNewsPost(
-        @RequestBody @Validated CreateNewsRequest requestDto
-    )
-    {
-        return newsService.createNewsPost(requestDto);
-    }
+    GetCommentResponse createComment(
+        @RequestBody @Validated CreateCommentRequest requestDto
+    );
 
     @Operation(
-        summary = "Get news post by ID",
+        summary = "Get comment by ID",
         description = "ID must be correct UUID"
     )
     @ApiResponses(value = {
         @ApiResponse(
             responseCode = "200",
-            description = "The news post by id was found; return that",
+            description = "The comment by id was found; return that",
             content = @Content(
                 mediaType = HAL_JSON_VALUE,
-                schema = @Schema(implementation = GetNewsPostResponse.class)
+                schema = @Schema(implementation = GetCommentResponse.class)
             )
         ),
         @ApiResponse(
             responseCode = "400",
-            description = "The news post ID is not valid",
+            description = "The comment ID is not valid",
             content = @Content(
                 mediaType = APPLICATION_JSON_VALUE,
                 schema = @Schema(implementation = ErrorResponse.class)
@@ -105,7 +92,7 @@ public class NewsController
         ),
         @ApiResponse(
             responseCode = "404",
-            description = "The news post ID is not found",
+            description = "The comment ID is not found",
             content = @Content(
                 mediaType = APPLICATION_JSON_VALUE,
                 schema = @Schema(implementation = ErrorResponse.class)
@@ -113,25 +100,22 @@ public class NewsController
         )
     })
     @GetMapping(produces = { HAL_JSON_VALUE, APPLICATION_JSON_VALUE })
-    public GetNewsPostResponse getNewsPost(
+    GetCommentResponse getComment(
         @RequestParam @EntityId String id
-    )
-    {
-        return newsService.getNewsPost(id);
-    }
+    );
 
     @Operation(
-        summary = "Get list of all news posts",
+        summary = "Get list of all comments",
         description = "Returns pageable result, 'page' and 'size' params must be greater than 0; " +
-                          "'postedBy' param must be a valid UUID"
+                          "'postId' and 'userId' params must be a valid UUID"
     )
     @ApiResponses(value = {
         @ApiResponse(
             responseCode = "200",
-            description = "Return list of all news posts or empty list if nothing there",
+            description = "Return list of all categories or empty list if nothing there",
             content = @Content(
                 mediaType = HAL_JSON_VALUE,
-                schema = @Schema(implementation = GetNewsListResponse.class)
+                schema = @Schema(implementation = GetCommentsResponse.class)
             )
         ),
         @ApiResponse(
@@ -144,33 +128,27 @@ public class NewsController
         )
     })
     @GetMapping(path = "/list", produces = { HAL_JSON_VALUE, APPLICATION_JSON_VALUE })
-    public GetNewsListResponse getAllNewsPosts(
+    GetCommentsResponse getComments(
         @RequestParam(defaultValue = "1") @PageProp int page,
         @RequestParam(defaultValue = "50") @PageProp int size,
-        @RequestParam(required = false) String hasCategory,
-        @RequestParam(required = false) @EntityId(nullable = true) String postedBy
-    )
-    {
-        return newsService.getAllNewsPosts(page, size, hasCategory, postedBy);
-    }
+        @RequestParam(required = false) @EntityId(nullable = true) String postId,
+        @RequestParam(required = false) @EntityId(nullable = true) String userId
+    );
 
     @Operation(
-        summary = "Update news post by ID",
+        summary = "Update comment by ID",
         description = "ID and user auth token must be correct UUID; " +
-                          "a category must be match with '^[a-zA-Z\\d]+([\\-_][a-zA-Z\\d]+)*+$' regex " +
-                          "and have no more then 20 characters; " +
-                          "a header must be match with '^[\\w\\s-]+$' regex and have no more then 60 characters; " +
-                          "a body must be match with '^[\\w\\s-]+$' regex and have no more then 2000 characters. " +
-                          "Only author might to update the news post"
+                          "a comment text must be non-blank and have no more than 200 characters. " +
+                          "Only author might to edit comment"
     )
     @ApiResponses(value = {
         @ApiResponse(
             responseCode = "204",
-            description = "The news post was updated"
+            description = "The comment was updated"
         ),
         @ApiResponse(
             responseCode = "400",
-            description = "At least one of the news post's properties is not valid",
+            description = "At least one of the comment properties is not valid",
             content = @Content(
                 mediaType = APPLICATION_JSON_VALUE,
                 schema = @Schema(implementation = ErrorResponse.class)
@@ -178,7 +156,7 @@ public class NewsController
         ),
         @ApiResponse(
             responseCode = "401",
-            description = "The user is not the author of this post",
+            description = "The user is not the author of this comment",
             content = @Content(
                 mediaType = APPLICATION_JSON_VALUE,
                 schema = @Schema(implementation = ErrorResponse.class)
@@ -195,26 +173,23 @@ public class NewsController
     })
     @PutMapping(produces = APPLICATION_JSON_VALUE)
     @ResponseStatus(NO_CONTENT)
-    public void updateNewsPost(
+    void updateComment(
         @RequestParam @EntityId String id,
-        @RequestBody @Validated UpdateNewsRequest requestDto
-    )
-    {
-        newsService.updateNewsPost(id, requestDto);
-    }
+        @RequestBody @Validated UpdateCommentRequest requestDto
+    );
 
     @Operation(
-        summary = "Delete news post by ID",
-        description = "ID must be correct UUID. Only author might to delete the news post"
+        summary = "Delete comment by ID",
+        description = "ID must be correct UUID. Only author might to delete comment"
     )
     @ApiResponses(value = {
         @ApiResponse(
             responseCode = "204",
-            description = "The news post was deleted"
+            description = "The comment was deleted"
         ),
         @ApiResponse(
             responseCode = "400",
-            description = "The news post ID is not valid",
+            description = "The comment ID is not valid",
             content = @Content(
                 mediaType = APPLICATION_JSON_VALUE,
                 schema = @Schema(implementation = ErrorResponse.class)
@@ -222,7 +197,7 @@ public class NewsController
         ),
         @ApiResponse(
             responseCode = "401",
-            description = "The user is not the author of this post",
+            description = "The user is not the author of this comment",
             content = @Content(
                 mediaType = APPLICATION_JSON_VALUE,
                 schema = @Schema(implementation = ErrorResponse.class)
@@ -230,7 +205,7 @@ public class NewsController
         ),
         @ApiResponse(
             responseCode = "404",
-            description = "At least one of the IDs is not found",
+            description = "The comment ID is not found",
             content = @Content(
                 mediaType = APPLICATION_JSON_VALUE,
                 schema = @Schema(implementation = ErrorResponse.class)
@@ -239,11 +214,8 @@ public class NewsController
     })
     @DeleteMapping(produces = APPLICATION_JSON_VALUE)
     @ResponseStatus(NO_CONTENT)
-    public void deleteNewsPost(
+    void deleteComment(
         @RequestParam @EntityId String id,
         @RequestBody @Validated WithAuthTokenRequest requestDto
-    )
-    {
-        newsService.deleteNewsPost(id, requestDto);
-    }
+    );
 }

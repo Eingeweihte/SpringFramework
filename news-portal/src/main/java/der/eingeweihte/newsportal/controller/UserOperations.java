@@ -7,7 +7,6 @@ import der.eingeweihte.newsportal.dto.user.request.UpdateUserRequest;
 import der.eingeweihte.newsportal.dto.user.response.GetUserResponse;
 import der.eingeweihte.newsportal.dto.user.response.GetUsersResponse;
 import der.eingeweihte.newsportal.dto.user.response.SignInUserResponse;
-import der.eingeweihte.newsportal.service.UserService;
 import der.eingeweihte.newsportal.validation.annotation.EntityId;
 import der.eingeweihte.newsportal.validation.annotation.PageProp;
 import der.eingeweihte.newsportal.validation.annotation.UserSignIn;
@@ -17,7 +16,6 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
-import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -27,21 +25,16 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
 
 import static org.springframework.hateoas.MediaTypes.HAL_JSON_VALUE;
 import static org.springframework.http.HttpStatus.CREATED;
 import static org.springframework.http.HttpStatus.NO_CONTENT;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
-@RestController
 @RequestMapping(path = "/api/v1/user")
-@RequiredArgsConstructor
 @Validated
-public class UserController
+public interface UserOperations
 {
-    private final UserService userService;
-
     @Operation(
         summary = "Create a new user",
         description = "An email must be match with " +
@@ -72,12 +65,9 @@ public class UserController
     })
     @PostMapping(path = "/register", produces = { HAL_JSON_VALUE, APPLICATION_JSON_VALUE })
     @ResponseStatus(CREATED)
-    public SignInUserResponse createUser(
+    SignInUserResponse createUser(
         @RequestBody @Validated CreateOrSignInUserRequest createUserReq
-    )
-    {
-        return userService.createUser(createUserReq);
-    }
+    );
 
     @Operation(
         summary = "Get user by ID",
@@ -118,13 +108,10 @@ public class UserController
         )
     })
     @GetMapping(produces = { HAL_JSON_VALUE, APPLICATION_JSON_VALUE })
-    public GetUserResponse getUser(
+    GetUserResponse getUser(
         @RequestParam @EntityId String id,
         @RequestBody @Validated WithAuthTokenRequest withAuthTokenReq
-    )
-    {
-        return userService.getUser(id, withAuthTokenReq);
-    }
+    );
 
     @Operation(
         summary = "Get list of all users",
@@ -159,15 +146,12 @@ public class UserController
         ),
     })
     @GetMapping(path = "/list", produces = { HAL_JSON_VALUE, APPLICATION_JSON_VALUE })
-    public GetUsersResponse getUsers(
+    GetUsersResponse getUsers(
         @RequestParam(defaultValue = "1") @PageProp int page,
         @RequestParam(defaultValue = "50") @PageProp int size,
         @RequestParam(defaultValue = "username") @UsersSortCriteria String sortBy,
         @RequestBody @Validated WithAuthTokenRequest withAuthTokenReq
-    )
-    {
-        return userService.getUsers(page, size, sortBy, withAuthTokenReq);
-    }
+    );
 
     @Operation(
         summary = "User sign in: get a new user auth token using username/email and password",
@@ -206,12 +190,9 @@ public class UserController
         )
     })
     @GetMapping(path = "/sign_in", produces = { HAL_JSON_VALUE, APPLICATION_JSON_VALUE })
-    public SignInUserResponse signInUser(
+    SignInUserResponse signInUser(
         @RequestBody @UserSignIn CreateOrSignInUserRequest signInUserReq
-    )
-    {
-        return userService.signInUser(signInUserReq);
-    }
+    );
 
     @Operation(
         summary = "Update user by ID",
@@ -256,13 +237,10 @@ public class UserController
     })
     @PutMapping(produces = APPLICATION_JSON_VALUE)
     @ResponseStatus(NO_CONTENT)
-    public void updateUser(
+    void updateUser(
         @RequestParam @EntityId String id,
         @RequestBody @Validated UpdateUserRequest updateUserReq
-    )
-    {
-        userService.updateUser(id, updateUserReq);
-    }
+    );
 
     @Operation(
         summary = "Delete user by ID",
@@ -300,11 +278,8 @@ public class UserController
     })
     @DeleteMapping(produces = APPLICATION_JSON_VALUE)
     @ResponseStatus(NO_CONTENT)
-    public void deleteUser(
+    void deleteUser(
         @RequestParam @EntityId String id,
         @RequestBody @Validated WithAuthTokenRequest withAuthTokenReq
-    )
-    {
-        userService.deleteUser(id, withAuthTokenReq);
-    }
+    );
 }

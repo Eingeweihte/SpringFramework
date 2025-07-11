@@ -3,7 +3,7 @@ package der.eingeweihte.newsportal.service.impl;
 import at.favre.lib.crypto.bcrypt.BCrypt;
 import der.eingeweihte.newsportal.aspect.annotation.Authenticate;
 import der.eingeweihte.newsportal.aspect.annotation.VerifyAuthToken;
-import der.eingeweihte.newsportal.controller.UserController;
+import der.eingeweihte.newsportal.controller.impl.UserController;
 import der.eingeweihte.newsportal.dto.WithAuthTokenRequest;
 import der.eingeweihte.newsportal.dto.user.request.CreateOrSignInUserRequest;
 import der.eingeweihte.newsportal.dto.user.request.UpdateUserRequest;
