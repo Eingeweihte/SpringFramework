@@ -3,7 +3,7 @@ package der.eingeweihte.newsportal.aspect;
 import der.eingeweihte.newsportal.dto.WithAuthTokenRequest;
 import der.eingeweihte.newsportal.dto.comment.request.UpdateCommentRequest;
 import der.eingeweihte.newsportal.dto.news.request.UpdateNewsRequest;
-import der.eingeweihte.newsportal.entity.UserEntity;
+import der.eingeweihte.newsportal.entity.User;
 import der.eingeweihte.newsportal.exception.AuthenticationException;
 import der.eingeweihte.newsportal.exception.EntityNotFoundException;
 import der.eingeweihte.newsportal.repository.CommentRepository;
@@ -121,7 +121,7 @@ public class OwnerVerifierAspect
             throw new AuthenticationException("Invalid token");
     }
 
-    private UserEntity getUserEntity(String authToken)
+    private User getUserEntity(String authToken)
     {
         var authorTokenUuid = UUID.fromString(authToken);
         return authTokenRepository.findById(authorTokenUuid)

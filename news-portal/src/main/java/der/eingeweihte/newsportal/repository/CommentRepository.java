@@ -1,6 +1,6 @@
 package der.eingeweihte.newsportal.repository;
 
-import der.eingeweihte.newsportal.entity.CommentEntity;
+import der.eingeweihte.newsportal.entity.Comment;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.UUID;
 
 @Repository
-public interface CommentRepository extends JpaRepository<CommentEntity, UUID>
+public interface CommentRepository extends JpaRepository<Comment, UUID>
 {
-    List<CommentEntity> findAll(Specification<CommentEntity> specification, Pageable pageable);
+    List<Comment> findAll(Specification<Comment> specification, Pageable pageable);
 }

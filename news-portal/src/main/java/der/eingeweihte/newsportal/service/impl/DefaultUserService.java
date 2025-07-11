@@ -10,8 +10,8 @@ import der.eingeweihte.newsportal.dto.user.request.UpdateUserRequest;
 import der.eingeweihte.newsportal.dto.user.response.GetUserResponse;
 import der.eingeweihte.newsportal.dto.user.response.GetUsersResponse;
 import der.eingeweihte.newsportal.dto.user.response.SignInUserResponse;
-import der.eingeweihte.newsportal.entity.UserAuthTokenEntity;
-import der.eingeweihte.newsportal.entity.UserEntity;
+import der.eingeweihte.newsportal.entity.UserAuthToken;
+import der.eingeweihte.newsportal.entity.User;
 import der.eingeweihte.newsportal.exception.EntityNotFoundException;
 import der.eingeweihte.newsportal.mapper.UserMapper;
 import der.eingeweihte.newsportal.repository.UserAuthTokenRepository;
@@ -47,7 +47,7 @@ public class DefaultUserService implements UserService
     {
         var userEntity = userMapper.toEntity(createUserReq);
         var persistUserEntity = userRepository.save(userEntity);
-        var persistToken = userAuthTokenRepository.save(new UserAuthTokenEntity(persistUserEntity));
+        var persistToken = userAuthTokenRepository.save(new UserAuthToken(persistUserEntity));
         var responseDto = userMapper.toSignInUserResponse(persistUserEntity, persistToken);
 
         return addLinks(responseDto);
@@ -84,7 +84,7 @@ public class DefaultUserService implements UserService
     @Override
     public SignInUserResponse signInUser(CreateOrSignInUserRequest signInUserReq) throws EntityNotFoundException
     {
-        List<UserEntity> persistUserEntityList = List.of();
+        List<User> persistUserEntityList = List.of();
 
         if (signInUserReq.getUsername() != null)
             persistUserEntityList = userRepository.findByUsername(signInUserReq.getUsername());
@@ -100,7 +100,7 @@ public class DefaultUserService implements UserService
                                     )
                                     .findFirst()
                                     .orElseThrow(() -> new EntityNotFoundException("User is not found"));
-        var persistToken = userAuthTokenRepository.save(new UserAuthTokenEntity(persistUserEntity));
+        var persistToken = userAuthTokenRepository.save(new UserAuthToken(persistUserEntity));
         var response = userMapper.toSignInUserResponse(persistUserEntity, persistToken);
 
         return addLinks(response);

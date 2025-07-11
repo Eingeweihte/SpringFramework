@@ -1,6 +1,6 @@
 package der.eingeweihte.newsportal.repository;
 
-import der.eingeweihte.newsportal.entity.CategoryEntity;
+import der.eingeweihte.newsportal.entity.Category;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
@@ -10,9 +10,9 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Repository
-public interface CategoryRepository extends JpaRepository<CategoryEntity, UUID>
+public interface CategoryRepository extends JpaRepository<Category, UUID>
 {
-    Optional<CategoryEntity> findByCategory(String name);
+    Optional<Category> findByCategory(String name);
 
-    List<CategoryEntity> findAllByOrderByCategoryAsc(Pageable pageable);
+    List<Category> findAllByOrderByCategoryAsc(Pageable pageable);
 }

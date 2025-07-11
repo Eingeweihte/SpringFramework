@@ -19,29 +19,44 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Entity
-@Table(name = "user_auth_tokens")
+@Table(name = "comments")
 @Data
 @NoArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class UserAuthTokenEntity
+public class Comment
 {
     @Id
     @Generated(event = EventType.INSERT)
-    @Column(name = "token", insertable = false, updatable = false, nullable = false)
-    UUID token;
+    @Column(name = "id", insertable = false, updatable = false, nullable = false)
+    UUID id;
 
-    @Column(name = "expiry_date", insertable = false, updatable = false, nullable = false)
+    @Column(name = "text", length = 200, nullable = false)
+    String text;
+
+    @Column(name = "creation_date", insertable = false, updatable = false, nullable = false)
     @Generated(event = EventType.INSERT)
-    Instant expiryDate;
+    Instant creationDate;
+
+    @Column(name = "last_modification_date", insertable = false, updatable = false)
+    @Generated(event = EventType.UPDATE)
+    Instant lastModificationDate;
 
     @ManyToOne
-    @JoinColumn(name = "user_id", nullable = false)
+    @JoinColumn(name = "news_id")
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
-    UserEntity user;
+    News newsPost;
 
-    public UserAuthTokenEntity(UserEntity user)
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    @EqualsAndHashCode.Exclude
+    @ToString.Exclude
+    User author;
+
+    public Comment(String text, News newsPost, User author)
     {
-        this.user = user;
+        this.text = text;
+        this.newsPost = newsPost;
+        this.author = author;
     }
 }

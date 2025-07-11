@@ -5,6 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.Data;
@@ -16,22 +17,32 @@ import org.hibernate.annotations.Generated;
 import org.hibernate.generator.EventType;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
-@Table(name = "comments")
+@Table(name = "news")
 @Data
 @NoArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class CommentEntity
+public class News
 {
     @Id
     @Generated(event = EventType.INSERT)
     @Column(name = "id", insertable = false, updatable = false, nullable = false)
     UUID id;
 
-    @Column(name = "text", length = 200, nullable = false)
-    String text;
+    @ManyToOne
+    @JoinColumn(name = "category_id")
+    @EqualsAndHashCode.Exclude
+    @ToString.Exclude
+    Category category;
+
+    @Column(name = "header", length = 60, nullable = false)
+    String header;
+
+    @Column(name = "body", length = 2000, nullable = false)
+    String body;
 
     @Column(name = "creation_date", insertable = false, updatable = false, nullable = false)
     @Generated(event = EventType.INSERT)
@@ -42,21 +53,37 @@ public class CommentEntity
     Instant lastModificationDate;
 
     @ManyToOne
-    @JoinColumn(name = "news_id")
-    @EqualsAndHashCode.Exclude
-    @ToString.Exclude
-    NewsEntity newsPost;
-
-    @ManyToOne
     @JoinColumn(name = "user_id")
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
-    UserEntity author;
+    User author;
 
-    public CommentEntity(String text, NewsEntity newsPost, UserEntity author)
+    @OneToMany(mappedBy = "newsPost")
+    @EqualsAndHashCode.Exclude
+    @ToString.Exclude
+    List<Comment> comments;
+
+    public News(Category category, String header, String body, User author)
     {
-        this.text = text;
-        this.newsPost = newsPost;
+        this.category = category;
+        this.header = header;
+        this.body = body;
         this.author = author;
+        this.comments = List.of();
+    }
+
+    public News(
+        Category category,
+        String header,
+        String body,
+        User author,
+        List<Comment> comments
+    )
+    {
+        this.category = category;
+        this.header = header;
+        this.body = body;
+        this.author = author;
+        this.comments = comments;
     }
 }

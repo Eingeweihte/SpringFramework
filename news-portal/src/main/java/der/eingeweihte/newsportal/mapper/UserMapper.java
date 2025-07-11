@@ -4,8 +4,8 @@ import at.favre.lib.crypto.bcrypt.BCrypt;
 import der.eingeweihte.newsportal.dto.user.request.CreateOrSignInUserRequest;
 import der.eingeweihte.newsportal.dto.user.request.UpdateUserRequest;
 import der.eingeweihte.newsportal.dto.user.response.SignInUserResponse;
-import der.eingeweihte.newsportal.entity.UserAuthTokenEntity;
-import der.eingeweihte.newsportal.entity.UserEntity;
+import der.eingeweihte.newsportal.entity.User;
+import der.eingeweihte.newsportal.entity.UserAuthToken;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import org.mapstruct.Mapper;
@@ -39,14 +39,14 @@ public abstract class UserMapper
     @Mapping(target = "newsPosts", expression = "java(null)")
     @Mapping(target = "comments", expression = "java(null)")
     @Mapping(target = "userAuthTokens", expression = "java(null)")
-    public abstract UserEntity toEntity(CreateOrSignInUserRequest createUserRequest);
+    public abstract User toEntity(CreateOrSignInUserRequest createUserRequest);
 
     @Mapping(target = "id", expression = "java(userEntity.getId().toString())")
     @Mapping(target = "username", expression = "java(userEntity.getUsername())")
     @Mapping(target = "authToken", expression = "java(userAuthToken.getToken().toString())")
-    public abstract SignInUserResponse toSignInUserResponse(UserEntity userEntity, UserAuthTokenEntity userAuthToken);
+    public abstract SignInUserResponse toSignInUserResponse(User userEntity, UserAuthToken userAuthToken);
 
-    public UserEntity toUpdatableEntity(UpdateUserRequest updateUserReq, UserEntity userEntity)
+    public User toUpdatableEntity(UpdateUserRequest updateUserReq, User userEntity)
     {
         if (updateUserReq == null || userEntity == null)
             return null;

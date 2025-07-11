@@ -22,7 +22,7 @@ import java.util.UUID;
 @Data
 @NoArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class CategoryEntity
+public class Category
 {
     @Id
     @Generated(event = EventType.INSERT)
@@ -35,14 +35,14 @@ public class CategoryEntity
     @OneToMany(mappedBy = "category")
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
-    List<NewsEntity> news;
+    List<News> news;
 
-    public CategoryEntity(String category)
+    public Category(String category)
     {
         this.category = category;
     }
 
-    public CategoryEntity(String category, List<NewsEntity> news)
+    public Category(String category, List<News> news)
     {
         this.category = category;
         this.news = news;

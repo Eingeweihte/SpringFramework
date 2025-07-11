@@ -1,6 +1,6 @@
 package der.eingeweihte.newsportal.repository;
 
-import der.eingeweihte.newsportal.entity.NewsEntity;
+import der.eingeweihte.newsportal.entity.News;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.EntityGraph;
@@ -12,11 +12,11 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Repository
-public interface NewsRepository extends JpaRepository<NewsEntity, UUID>
+public interface NewsRepository extends JpaRepository<News, UUID>
 {
     @EntityGraph(attributePaths = { "comments", "category", "author" })
-    Optional<NewsEntity> findById(UUID id);
+    Optional<News> findById(UUID id);
 
     @EntityGraph(attributePaths = { "comments", "category" })
-    List<NewsEntity> findAll(Specification<NewsEntity> specification, Pageable pageable);
+    List<News> findAll(Specification<News> specification, Pageable pageable);
 }

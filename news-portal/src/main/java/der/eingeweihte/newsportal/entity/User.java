@@ -23,7 +23,7 @@ import java.util.UUID;
 @Data
 @NoArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class UserEntity
+public class User
 {
     @Id
     @Generated(event = EventType.INSERT)
@@ -46,32 +46,32 @@ public class UserEntity
     @OneToMany(mappedBy = "author")
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
-    List<NewsEntity> newsPosts;
+    List<News> newsPosts;
 
     @OneToMany(mappedBy = "author")
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
-    List<CommentEntity> comments;
+    List<Comment> comments;
 
     @OneToMany(mappedBy = "user")
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
-    List<UserAuthTokenEntity> userAuthTokens;
+    List<UserAuthToken> userAuthTokens;
 
-    public UserEntity(String email, String username, String passwordHash)
+    public User(String email, String username, String passwordHash)
     {
         this.email = email;
         this.username = username;
         this.passwordHash = passwordHash;
     }
 
-    public UserEntity(
+    public User(
         String email,
         String username,
         String passwordHash,
-        List<NewsEntity> newsPosts,
-        List<CommentEntity> comments,
-        List<UserAuthTokenEntity> userAuthTokens
+        List<News> newsPosts,
+        List<Comment> comments,
+        List<UserAuthToken> userAuthTokens
     )
     {
         this.email = email;

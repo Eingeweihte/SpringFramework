@@ -3,7 +3,7 @@ package der.eingeweihte.newsportal.mapper;
 import der.eingeweihte.newsportal.dto.category.request.CreateOrUpdateCategoryRequest;
 import der.eingeweihte.newsportal.dto.category.response.GetCategoriesResponse;
 import der.eingeweihte.newsportal.dto.category.response.GetCategoryResponse;
-import der.eingeweihte.newsportal.entity.CategoryEntity;
+import der.eingeweihte.newsportal.entity.Category;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingConstants.ComponentModel;
@@ -23,12 +23,12 @@ public abstract class CategoryMapper
 {
     @Mapping(target = "id", expression = "java(null)")
     @Mapping(target = "news", expression = "java(null)")
-    public abstract CategoryEntity toEntity(CreateOrUpdateCategoryRequest request);
+    public abstract Category toEntity(CreateOrUpdateCategoryRequest request);
 
     @Mapping(source = "category", target = "name")
-    public abstract GetCategoryResponse toResponse(CategoryEntity categoryEntity);
+    public abstract GetCategoryResponse toResponse(Category categoryEntity);
 
-    public GetCategoriesResponse toListResponse(List<CategoryEntity> categoryEntities)
+    public GetCategoriesResponse toListResponse(List<Category> categoryEntities)
     {
         if (categoryEntities == null)
             return null;

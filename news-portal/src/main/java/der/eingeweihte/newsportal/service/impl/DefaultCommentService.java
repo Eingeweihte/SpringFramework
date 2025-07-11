@@ -7,7 +7,7 @@ import der.eingeweihte.newsportal.dto.comment.request.CreateCommentRequest;
 import der.eingeweihte.newsportal.dto.comment.request.UpdateCommentRequest;
 import der.eingeweihte.newsportal.dto.comment.response.GetCommentResponse;
 import der.eingeweihte.newsportal.dto.comment.response.GetCommentsResponse;
-import der.eingeweihte.newsportal.entity.CommentEntity;
+import der.eingeweihte.newsportal.entity.Comment;
 import der.eingeweihte.newsportal.exception.EntityNotFoundException;
 import der.eingeweihte.newsportal.mapper.CommentMapper;
 import der.eingeweihte.newsportal.repository.CommentRepository;
@@ -54,7 +54,7 @@ public class DefaultCommentService implements CommentService
                               )
                               .getUser();
 
-        var commentEntity = new CommentEntity(requestDto.getText(), persistPost, persistUser);
+        var commentEntity = new Comment(requestDto.getText(), persistPost, persistUser);
         var persistComment = commentRepository.save(commentEntity);
         var responseDto = commentMapper.toResponse(persistComment);
 
@@ -76,7 +76,7 @@ public class DefaultCommentService implements CommentService
     public GetCommentsResponse getComments(int page, int size, String postId, String userId)
         throws EntityNotFoundException
     {
-        Specification<CommentEntity> specification = Specification.where(null);
+        Specification<Comment> specification = Specification.where(null);
         if (postId != null)
             specification = specification.and(hasBelongToPost(postId));
         if (userId != null)

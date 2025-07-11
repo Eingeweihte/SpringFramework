@@ -9,7 +9,7 @@ import der.eingeweihte.newsportal.dto.news.request.UpdateNewsRequest;
 import der.eingeweihte.newsportal.dto.news.response.GetNewsListResponse;
 import der.eingeweihte.newsportal.dto.news.response.GetNewsPostAsListResponse;
 import der.eingeweihte.newsportal.dto.news.response.GetNewsPostResponse;
-import der.eingeweihte.newsportal.entity.NewsEntity;
+import der.eingeweihte.newsportal.entity.News;
 import der.eingeweihte.newsportal.exception.EntityNotFoundException;
 import der.eingeweihte.newsportal.mapper.NewsMapper;
 import der.eingeweihte.newsportal.repository.CategoryRepository;
@@ -77,7 +77,7 @@ public class DefaultNewsService implements NewsService
     public GetNewsListResponse getAllNewsPosts(int page, int size, String category, String author)
         throws EntityNotFoundException
     {
-        Specification<NewsEntity> specification = Specification.where(null);
+        Specification<News> specification = Specification.where(null);
         if (category != null)
             specification = specification.and(hasCategory(category));
         if (author != null)

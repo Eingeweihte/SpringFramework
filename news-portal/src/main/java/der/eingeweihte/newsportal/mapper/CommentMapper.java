@@ -2,7 +2,7 @@ package der.eingeweihte.newsportal.mapper;
 
 import der.eingeweihte.newsportal.dto.comment.response.GetCommentResponse;
 import der.eingeweihte.newsportal.dto.comment.response.GetCommentsResponse;
-import der.eingeweihte.newsportal.entity.CommentEntity;
+import der.eingeweihte.newsportal.entity.Comment;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingConstants.ComponentModel;
@@ -24,9 +24,9 @@ public abstract class CommentMapper
     @Mapping(target = "authorId", expression = "java(commentEntity.getAuthor().getId().toString())")
     @Mapping(source = "creationDate", target = "createdAt")
     @Mapping(source = "lastModificationDate", target = "updatedAt", defaultValue = "none")
-    public abstract GetCommentResponse toResponse(CommentEntity commentEntity);
+    public abstract GetCommentResponse toResponse(Comment commentEntity);
 
-    public GetCommentsResponse toListResponse(List<CommentEntity> commentList)
+    public GetCommentsResponse toListResponse(List<Comment> commentList)
     {
         if (commentList == null)
             return null;

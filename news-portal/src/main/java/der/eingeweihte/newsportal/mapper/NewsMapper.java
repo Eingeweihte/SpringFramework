@@ -6,9 +6,9 @@ import der.eingeweihte.newsportal.dto.news.request.UpdateNewsRequest;
 import der.eingeweihte.newsportal.dto.news.response.GetNewsListResponse;
 import der.eingeweihte.newsportal.dto.news.response.GetNewsPostAsListResponse;
 import der.eingeweihte.newsportal.dto.news.response.GetNewsPostResponse;
-import der.eingeweihte.newsportal.entity.CategoryEntity;
-import der.eingeweihte.newsportal.entity.NewsEntity;
-import der.eingeweihte.newsportal.entity.UserEntity;
+import der.eingeweihte.newsportal.entity.Category;
+import der.eingeweihte.newsportal.entity.News;
+import der.eingeweihte.newsportal.entity.User;
 import der.eingeweihte.newsportal.exception.EntityNotFoundException;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -37,9 +37,9 @@ public abstract class NewsMapper
         this.commentMapper = commentMapper;
     }
 
-    public NewsEntity toEntity(CreateNewsRequest requestDto, CategoryEntity categoryEntity, UserEntity userEntity)
+    public News toEntity(CreateNewsRequest requestDto, Category categoryEntity, User userEntity)
     {
-        return new NewsEntity(
+        return new News(
             categoryEntity,
             requestDto.getHeader(),
             requestDto.getBody(),
@@ -47,10 +47,10 @@ public abstract class NewsMapper
         );
     }
 
-    public NewsEntity toUpdatableEntity(
+    public News toUpdatableEntity(
         UpdateNewsRequest requestDto,
-        NewsEntity newsEntity,
-        CategoryEntity categoryEntity
+        News newsEntity,
+        Category categoryEntity
     ) throws EntityNotFoundException
     {
         if (requestDto == null || newsEntity == null)
@@ -68,7 +68,7 @@ public abstract class NewsMapper
         return newsEntity;
     }
 
-    public GetNewsPostResponse toResponse(NewsEntity newsEntity)
+    public GetNewsPostResponse toResponse(News newsEntity)
     {
         if (newsEntity == null)
             return null;
@@ -98,7 +98,7 @@ public abstract class NewsMapper
         );
     }
 
-    public GetNewsPostAsListResponse toAsListResponse(NewsEntity newsEntity)
+    public GetNewsPostAsListResponse toAsListResponse(News newsEntity)
     {
         if (newsEntity == null)
             return null;
@@ -122,7 +122,7 @@ public abstract class NewsMapper
         );
     }
 
-    public GetNewsListResponse toNewsListResponse(List<NewsEntity> newsEntities)
+    public GetNewsListResponse toNewsListResponse(List<News> newsEntities)
     {
         if (newsEntities == null)
             return null;
